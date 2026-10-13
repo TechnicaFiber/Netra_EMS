@@ -1,0 +1,161 @@
+{
+  "site_id": "technicafiber-hq",
+  "version": 1,
+  "pipeline": {
+    "ai_fps": 15,
+    "queue_mode": "full",
+    "queue_size": 1,
+    "tracker_config": "config/tracker_nvdeepsort.yml",
+    "debug_overlay": true,
+    "blur": false
+  },
+  "rooms": [
+    {
+      "room_id": "R1",
+      "name": "Room 1",
+      "start_occupancy": 0,
+      "doors": [
+        {
+          "door_id": "R1-D1",
+          "name": "Door 1 (camera1)",
+          "cameras": [
+            {
+              "camera_id": "CAM-23",
+              "name": "camera1",
+              "rtsp_url": "rtsp://192.168.1.23/cam/realmonitor?channel=1&subtype=1",
+              "login": "cpplus_old",
+              "line": {
+                "x1": 0.34335787296295167,
+                "y1": 0.9437245686848958,
+                "x2": 0.48714938163757326,
+                "y2": 0.9430201212565105
+              },
+              "invert": true
+            }
+          ]
+        },
+        {
+          "door_id": "R1-D2",
+          "name": "Door 2 (camera7)",
+          "cameras": [
+            {
+              "camera_id": "CAM-56",
+              "name": "camera7",
+              "rtsp_url": "rtsp://192.168.1.56:554/video/live?channel=1&subtype=1&unicast=true&proto=Onvif",
+              "login": "cpplus_new",
+              "line": {
+                "x1": 0.5682313442230225,
+                "y1": 0.6447057723999023,
+                "x2": 0.8858074188232422,
+                "y2": 0.7111789067586263
+              },
+              "invert": false
+            }
+          ]
+        },
+        {
+          "door_id": "R1-D3",
+          "name": "Door 3 (camera3)",
+          "cameras": [
+            {
+              "camera_id": "CAM-21",
+              "name": "camera3",
+              "rtsp_url": "rtsp://192.168.1.21/cam/realmonitor?channel=1&subtype=0",
+              "login": "cpplus_old",
+              "line": {
+                "x1": 0.3617906093597412,
+                "y1": 0.30691588719685875,
+                "x2": 0.21817915439605712,
+                "y2": 0.3288586934407552
+              },
+              "invert": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "room_id": "R2",
+      "name": "Room 2",
+      "start_occupancy": 0,
+      "doors": [
+        {
+          "door_id": "R2-D1",
+          "name": "Door 1 (camera2)",
+          "cameras": [
+            {
+              "camera_id": "CAM-22",
+              "name": "camera2",
+              "rtsp_url": "rtsp://192.168.1.22/cam/realmonitor?channel=1&subtype=1",
+              "login": "cpplus_old",
+              "line": {
+                "x1": 0.2713474273681641,
+                "y1": 0.8301399866739909,
+                "x2": 0.8502172470092774,
+                "y2": 0.5865402221679688
+              },
+              "invert": true
+            }
+          ]
+        },
+        {
+          "door_id": "R2-D2",
+          "name": "Door 2 (camera4)",
+          "cameras": [
+            {
+              "camera_id": "CAM-51",
+              "name": "camera4",
+              "rtsp_url": "rtsp://192.168.1.51:554/video/live?channel=1&subtype=1&unicast=true&proto=Onvif",
+              "login": "cpplus_new",
+              "line": {
+                "x1": 0.645312,
+                "y1": 0.756944,
+                "x2": 0.867969,
+                "y2": 0.729167
+              },
+              "invert": true
+            }
+          ]
+        },
+        {
+          "door_id": "R2-D3",
+          "name": "Door 3 (camera5)",
+          "cameras": [
+            {
+              "camera_id": "CAM-52",
+              "name": "camera5",
+              "rtsp_url": "rtsp://192.168.1.52:554/video/live?channel=1&subtype=1&unicast=true&proto=Onvif",
+              "login": "cpplus_new",
+              "line": {
+                "x1": 0.34363231658935545,
+                "y1": 0.7723335266113281,
+                "x2": 0.6681729316711426,
+                "y2": 0.7520203272501628
+              },
+              "invert": true
+            }
+          ]
+        },
+        {
+          "door_id": "R2-D4",
+          "name": "Door 4 (camera6)",
+          "cameras": [
+            {
+              "camera_id": "CAM-53",
+              "name": "camera6",
+              "rtsp_url": "rtsp://192.168.1.53:554/video/live?channel=1&subtype=1&unicast=true&proto=Onvif",
+              "login": "cpplus_new",
+              "line": {
+                "x1": 0.43364658355712893,
+                "y1": 0.5997800827026367,
+                "x2": 0.8550203323364258,
+                "y2": 0.6408847173055013
+              },
+              "invert": true
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
