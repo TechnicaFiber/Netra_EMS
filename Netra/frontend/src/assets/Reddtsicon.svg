@@ -1,0 +1,33 @@
+<svg width="50" height="49" viewBox="0 0 50 49" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Group 134">
+<g id="&#240;&#159;&#166;&#134; icon &#34;thermometer&#34;">
+<path id="Vector" d="M35.4452 9.20381C35.8347 9.59323 36.1437 10.0556 36.3545 10.5644C36.5654 11.0733 36.6739 11.6187 36.6739 12.1695C36.6739 12.7203 36.5654 13.2658 36.3545 13.7746C36.1437 14.2835 35.8347 14.7458 35.4452 15.1353L23.5822 26.9982H17.6508V21.0667L29.5137 9.20381C29.9031 8.81427 30.3655 8.50526 30.8743 8.29443C31.3832 8.08361 31.9286 7.9751 32.4794 7.9751C33.0303 7.9751 33.5757 8.08361 34.0845 8.29443C34.5934 8.50526 35.0557 8.81427 35.4452 9.20381Z" stroke="black" stroke-width="2.96573" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="Vector_2" d="M30.9967 12.1696L28.7724 9.94531" stroke="black" stroke-width="2.96573" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="Vector_3" d="M26.5481 16.6181L24.3238 14.3938" stroke="black" stroke-width="2.96573" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="Vector_4" d="M22.0995 21.0668L19.8752 18.8425" stroke="black" stroke-width="2.96573" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="Vector_5" d="M17.6508 26.9983L13.2022 31.4469" stroke="black" stroke-width="2.96573" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g id="Ellipse 18" filter="url(#filter0_d_1487_1248)">
+<circle cx="25" cy="20.5" r="20.5" fill="#F53B13"/>
+</g>
+<g id="&#240;&#159;&#166;&#134; icon &#34;thermometer&#34;_2">
+<path id="Vector_6" d="M35.4452 9.20381C35.8347 9.59323 36.1437 10.0556 36.3545 10.5644C36.5654 11.0733 36.6739 11.6187 36.6739 12.1695C36.6739 12.7203 36.5654 13.2658 36.3545 13.7746C36.1437 14.2835 35.8347 14.7458 35.4452 15.1353L23.5822 26.9982H17.6508V21.0667L29.5137 9.20381C29.9031 8.81427 30.3655 8.50526 30.8743 8.29443C31.3832 8.08361 31.9286 7.9751 32.4794 7.9751C33.0303 7.9751 33.5757 8.08361 34.0845 8.29443C34.5934 8.50526 35.0557 8.81427 35.4452 9.20381Z" stroke="white" stroke-width="2.96573" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="Vector_7" d="M30.9967 12.1696L28.7724 9.94531" stroke="white" stroke-width="2.96573" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="Vector_8" d="M26.5481 16.6181L24.3238 14.3938" stroke="white" stroke-width="2.96573" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="Vector_9" d="M22.0995 21.0668L19.8752 18.8425" stroke="white" stroke-width="2.96573" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="Vector_10" d="M17.6508 26.9983L13.2022 31.4469" stroke="white" stroke-width="2.96573" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</g>
+<defs>
+<filter id="filter0_d_1487_1248" x="0.5" y="0" width="49" height="49" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="4"/>
+<feGaussianBlur stdDeviation="2"/>
+<feComposite in2="hardAlpha" operator="out"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0.557741 0 0 0 0 0.666729 0 0 0 0 0.767334 0 0 0 0.36 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_1487_1248"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_1487_1248" result="shape"/>
+</filter>
+</defs>
+</svg>

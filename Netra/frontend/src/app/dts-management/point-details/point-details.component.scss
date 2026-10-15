@@ -1,0 +1,94 @@
+.container-fluid{
+  overflow: none;
+}
+
+.close-icon {
+  background-color: #F4F7FE;
+  width: 30px;
+  height: 30px;
+  margin-right: 0%;
+  display: flex;
+  border-color: transparent;
+  justify-content: center;
+  align-self: flex-end;
+  position: absolute;
+  top: 0;
+  right: 0;
+}
+  .closeimg {
+    width: 25px;
+    height: 25px;
+  }
+  .heading{
+    display: flex;
+    font-size: 20px;
+    color: #364045;
+    margin-top: 3px;
+    margin-left: 1px;
+      font-weight: 500;
+
+  }
+
+  .addbtn{
+    background-color: #22304A;
+    border-radius: 16px;
+    border: 1px solid #FFF;
+    width: 120px;
+    height: 45px;
+    padding: 8px 12px;
+    justify-content: center;
+    align-items: center;
+    color: #fff;
+    margin-right: 10px;
+    font-size: 12px;
+  }
+  .closebtn{
+    background-color: #fff;
+    border-radius: 16px;
+    border: 1px solid #22304A;
+    width: 120px;
+    height: 45px;
+    padding: 8px 12px;
+    justify-content: center;
+    align-items: center;
+    color: black;
+        font-size: 12px;
+
+  }
+  .boxhead{
+    color:#2B3674;
+    font-size:12px;
+  }
+  .formdiv{
+    max-height: 600px;
+    overflow-y:scroll;
+    overflow-x: hidden;
+  padding-left: 5px;
+  padding-right: 5px;
+  }
+  .mdc-dialog__surface {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 0;
+    flex-shrink: 0;
+    box-sizing: border-box;
+    max-width: 100%;
+    max-height: 100%;
+    pointer-events: auto;
+     overflow-y: none;
+  }
+  .inout-input {
+    max-width: 70px;  
+    padding: 4px;
+    font-size: 12px;
+    text-align: center; 
+  }
+  .input{
+        font-size: 12px;
+
+  }
+  .tabheader{
+    font-size: 12px;
+    // color: red;
+  }

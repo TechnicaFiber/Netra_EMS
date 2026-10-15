@@ -1,0 +1,29 @@
+version: "3.8"
+
+networks:
+  ems:
+    driver: bridge
+
+volumes:
+  pgdata:
+
+services:
+  postgresql:
+    image: postgres:alpine
+    container_name: postgresql
+    environment:
+      POSTGRES_USER: root
+      POSTGRES_PASSWORD: 2yTHPv1OMILr8b9iVwkg
+      POSTGRES_DB: ems
+      PGDATA: /var/lib/postgresql/data
+    volumes:
+      - "pgdata:/var/lib/postgresql/data"
+    ports:
+      - "127.0.0.1:5432:5432"
+    restart: unless-stopped
+    networks:
+      - ems
+
+  # The "frontend" service (prebuilt ems_fe image) is removed here: that image is x86_64-only
+  # (confirmed via its OCI config) and won't run on the Jetson's ARM64 CPU. The Angular
+  # frontend is instead built from source and served via natively-installed nginx (Stage 4).

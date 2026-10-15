@@ -1,0 +1,101 @@
+<div class="container">
+    <div class="row">
+        <div class="col-12">
+            <div class="title">
+                <div class="heading pt-2">
+                    <span>Humidity Sensor</span>
+                </div>
+                <button class="close-icon " [mat-dialog-close]="true" >
+                    <img src="../../../assets/closeicon_blue.png" alt="" class="closeimg" >
+                </button>
+
+            </div>
+
+            <form [formGroup]="sensorForm">
+              <div class="field pt-3">
+                <label class="boxhead">Name of the sensor</label>
+                <input type="text" class="input-field-id" formControlName="sensorName">
+                <small *ngIf="sensorForm.controls.sensorName.touched && sensorForm.controls.sensorName.invalid" class="text-danger">
+                  <span *ngIf="sensorForm.controls.sensorName.errors?.['required']">Sensor name is required.</span>
+                </small>
+              </div>
+            
+              <fieldset class="border rounded-3 p-3">
+                <legend class="connectivity-details float-none w-auto px-2">Connectivity Details</legend>
+            
+                <div class="url-content d-flex">
+                  <div class="col-4 p-0">
+                    <span class="boxhead">IP Address</span>
+                  </div>
+                  <input type="text" class="input-field-id" formControlName="ipAddress"  (keypress)="restrictIpInput($event)">
+                </div>
+                <small *ngIf="sensorForm.controls.ipAddress.touched && sensorForm.controls.ipAddress.invalid" class="text-danger">
+                  <span *ngIf="sensorForm.controls.ipAddress.errors?.['required']">IP Address is required.</span>
+                  <span *ngIf="sensorForm.controls.ipAddress.errors?.['invalidIp']">Invalid IP Address format.</span>
+                </small>
+            
+                <div class="username-content d-flex pt-2">
+                  <div class="col-4 p-0">
+                    <span class="boxhead">Port</span>
+                  </div>
+                  <input type="number" class="input-field-id" formControlName="port" min="1" max="65535">
+                </div>
+                <small *ngIf="sensorForm.controls.port.touched && sensorForm.controls.port.invalid" class="text-danger">
+                  <span *ngIf="sensorForm.controls.port.errors?.['required']">Port is required.</span>
+                  <span *ngIf="sensorForm.controls.port.errors?.['min']">Port must be at least 1.</span>
+                  <span *ngIf="sensorForm.controls.port.errors?.['max']">Port must be less than or equal to 65535.</span>
+                </small>
+              </fieldset>
+            
+              <fieldset class="border rounded-3 p-3">
+                <legend class="connectivity-details float-none w-auto px-2">Threshold Values</legend>
+            
+                <div class="url-content d-flex">
+                  <div class="col-4 p-0">
+                    <span class="boxhead">Temperature (°C)</span>
+                  </div>
+            
+                  <select formControlName="tempUnit" class="input-field-unit">
+                    <option *ngFor="let option of dropdownOptions" [value]="option.value">
+                      {{ option.display }}
+                    </option>
+                  </select>
+                 
+                  <input type="number" class="input-field-id ml-1" formControlName="temperatureThreshold">
+                </div>
+                <small *ngIf="sensorForm.controls.temperatureThreshold.touched && sensorForm.controls.temperatureThreshold.invalid" class="text-danger">
+                  Temperature threshold is required.
+                </small>
+                <small *ngIf="sensorForm.controls.tempUnit.touched && sensorForm.controls.tempUnit.invalid" class="text-danger">
+                  Temperature operator is required.
+                </small>
+                <div class="username-content d-flex pt-2">
+                  <div class="col-4 p-0">
+                    <span class="boxhead">Humidity (% RH)</span>
+                  </div>
+            
+                  <select formControlName="humidityUnit" class="input-field-unit">
+                    <option *ngFor="let option of dropdownOptions" [value]="option.value">
+                      {{ option.display }}
+                    </option>
+                  </select>
+            
+                  <input type="number" class="input-field-id ml-1" formControlName="humidityThreshold" >
+                </div>
+                <small *ngIf="sensorForm.controls.humidityThreshold.touched && sensorForm.controls.humidityThreshold.invalid" class="text-danger">
+                  Humidity threshold is required.
+                </small>
+                <small *ngIf="sensorForm.controls.humidityUnit.touched && sensorForm.controls.humidityUnit.invalid" class="text-danger">
+                  Humidity operator is required.
+                </small>
+              </fieldset>
+            
+              <div class="actionbtn pt-3 pb-3 d-flex">
+                <button class="savebtn" (click)="savebtn()" >Save</button>
+                <button class="cancelbtn" [mat-dialog-close]="true">Cancel</button>
+              </div>
+            </form>
+            
+        </div>
+    </div>
+</div>

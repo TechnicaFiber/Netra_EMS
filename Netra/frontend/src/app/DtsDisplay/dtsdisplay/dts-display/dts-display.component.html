@@ -1,0 +1,105 @@
+<mat-drawer-container class="usermanagement">
+  <div class="container-fluid pl-0 layout-row">
+      
+         
+             <div class="sidebar" [class.collapsed]="!sidebarOpen">
+              <app-dts-side-panel (sidebarToggled)="onSidebarToggled($event)"></app-dts-side-panel>
+            </div>
+    
+            <div class="main"
+            >
+              <app-dts-header [pageTitle]="currentTab"></app-dts-header>
+              
+              <div class="col-12 p-0 label">
+                <div class="col-12 d-flex justify-content-end">
+                  <div class="d-flex align-items-center mr-3">
+                    <div class="red-circle"></div>
+                    <div class="ml-1">Alarm</div> 
+                  </div>
+                  <div class="d-flex align-items-center mr-3">
+                    <div class="green-circle"></div>
+                    <div class="ml-1">Normal</div> 
+                  </div>
+                  <div class="d-flex align-items-center">
+                    <div class="grey-circle"></div>
+                    <div class="ml-1">Connection Failure</div> 
+                  </div>
+                </div>
+              </div>
+              
+
+              <div class="rooms-container">
+                <ng-container *ngFor="let room of dts">
+                
+                    <div class="room-title">
+                    <button class="borderless-button" (click)="roomdialog(room,'dts')"
+                      [matTooltip]="room.buildingName + '/' + room.floorName"
+    matTooltipPosition="above"> {{ room.roomName }}</button> 
+                    </div>
+                
+                  <ng-container *ngIf="room.fibreBreaks && room.fibreBreaks.length > 0">
+                    <div class="fiberbreak-cell" *ngFor="let fibreBreak of room.fibreBreaks"
+                     [ngClass]="{'status-normal': fibreBreak.status === 'Normal', 'status-connection-failure': fibreBreak.status === 'Connection Failure',
+                           'status-alarm': fibreBreak.status !== 'Normal' && fibreBreak.status !== 'Connection Failure'}">
+                      <div class="fiberbreak-channel"> {{ fibreBreak.channelName }}</div>
+                      <div class="zone-title">{{fibreBreak.dtsName}}</div>
+
+                      <div class="fiberbreak-position">{{fibreBreak.status}} at {{ fibreBreak.alarmPosition }}m</div>
+                    </div>
+                  </ng-container>
+
+              
+                  <ng-container *ngFor="let zone of room.zones">
+<div class="zone-cell"
+   [ngClass]="{
+     'status-normal': !zone.status || (!isAlarmArray(zone.status) && zone.status !== 'Connection Failure'),
+     'status-connection-failure': zone.status === 'Connection Failure',
+     'status-alarm': isAlarmArray(zone.status) && zone.status.length > 0
+   }">
+
+<div class="zone-title" [title]="zone.zoneName">
+  {{ zone.zoneName | slice:0:10 }} {{ zone.zoneName.length > 10 ? '...' : '' }}
+  - {{ zone.channelName }}
+</div>
+<div class="zone-title">{{ zone.dtsName }}</div>
+<div class="zone-temp" *ngIf="zone.maximumTemperature">Maximum Temperature - {{ zone.maximumTemperature }}°C</div>
+
+<div class="zone-temp" *ngIf="zone.AverageTemperatureValue">Average Temperature - {{ zone.AverageTemperatureValue }}°C</div>
+
+<!-- Case 1: Connection Failure -->
+<div class="zone-temp" *ngIf="zone.status === 'Connection Failure'">
+  <span>{{ zone.status }}</span>
+</div>
+
+<!-- Case 2: Alarm Array -->
+<div class="zone-temp" *ngIf="isAlarmArray(zone.status) && zone.status.length > 0">
+  <ng-container *ngFor="let s of zone.status">
+    <span *ngIf="s.alarmType === 'Maximum Temperature Alarm'">
+      {{ s.alarmType }} at {{ s.alarmPosition }}m
+    </span>
+    <span *ngIf="s.alarmType === 'Minimum Temperature Alarm'">
+      {{ s.alarmType }} at {{ s.alarmPosition }}m
+    </span>
+    <span *ngIf="s.alarmType === 'Rate Alarm'">
+      Rate: {{ zone.rateValue }}
+    </span>
+    <span *ngIf="s.alarmType === 'Deviation Alarm'">
+      Deviation: {{ zone.deviationValue }}
+    </span>
+  </ng-container>
+</div>
+
+
+</div>
+
+
+                  </ng-container>
+             
+                </ng-container>
+              </div>
+              
+
+       
+      </div>
+  </div>
+</mat-drawer-container>

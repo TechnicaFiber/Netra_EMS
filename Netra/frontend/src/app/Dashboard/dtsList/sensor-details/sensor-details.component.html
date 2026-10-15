@@ -1,0 +1,124 @@
+<div class="container">
+  <div class="row title">
+
+    <div class="col-11 pt-2">
+    </div>
+    <div class="closebtndiv col-1 pt-2 pl-10">
+        <button class="close-icon" (click)="onClose()">
+            <img src="../../../assets/closeicon_blue.png" alt="" class="closeimg" >
+        </button>
+    </div>
+  </div>
+  <div *ngIf="data?.sensorDetails" class="m-0">
+    <div class="pt-2">
+      <div class="main pb-2">
+        <div *ngIf="data.sensorDetails.sensorData; else noDataAvailable">
+        <div class="humidityname d-flex pl-2">
+          <span class="col-6 p-0">Sensor Name</span>
+          <span>: {{data.sensorDetails.sensorData.name}}</span>
+        </div>
+        <div class="humidityname d-flex pl-2">
+          <span class="col-6 p-0">Sensor Status</span>
+          <span>: {{data.sensorDetails.sensorData.status}}</span>
+        </div>
+  
+        <!--  smoke sensor -->
+        <div *ngIf="data.sensorDetails.type === 'smoke'">
+          <div class="humidityname d-flex pl-2">
+            <span class="col-6 p-0">Panel Name</span>
+            <span>: {{data.sensorDetails.sensorData.panel.name || 'N/A'}}</span>
+          </div>
+       
+          <div class="humidityname d-flex pl-2">
+            <span class="col-6 p-0">Mains Status</span>
+            <span>: {{data.sensorDetails.sensorData.panel.MainsStatus || 'N/A'}}</span>
+          </div>
+          <div class="humidityname d-flex pl-2">
+            <span class="col-6 p-0">Battery Status</span>
+            <span>: {{data.sensorDetails.sensorData.panel.BatteryStatus || 'N/A'}}</span>
+          </div>
+          <div class="humidityname d-flex pl-2">
+            <span class="col-6 p-0">Charger Status</span>
+            <span>: {{data.sensorDetails.sensorData.panel.ChargerStatus || 'N/A'}}</span>
+          </div>
+          <div class="humidityname d-flex pl-2">
+            <span class="col-6 p-0">NAC1 Status</span>
+            <span>: {{data.sensorDetails.sensorData.panel.NAC1Status || 'N/A'}}</span>
+          </div>
+          <div class="humidityname d-flex pl-2">
+            <span class="col-6 p-0">NAC2 Status</span>
+            <span>: {{data.sensorDetails.sensorData.panel.NAC2Status || 'N/A'}}</span>
+          </div>
+        </div>
+  
+        <!-- humidity sensor -->
+        <div *ngIf="data.sensorDetails.type === 'humidity'">
+          <div class="humidityname d-flex pl-2">
+            <span class="col-6 p-0">Latest Temperature</span>
+            <span>: {{data.sensorDetails.sensorData.latestTemperature || 'N/A'}}</span>
+          </div>
+          <div class="humidityname d-flex pl-2">
+            <span class="col-6 p-0">Temperature Threshold</span>
+            <span>: {{data.sensorDetails.sensorData.temperatureThreshold || 'N/A'}}</span>
+          </div>
+          <div class="humidityname d-flex pl-2">
+            <span class="col-6 p-0">Temperature Compare</span>
+            <span>: {{data.sensorDetails.sensorData.temperatureCompare || 'N/A'}}</span>
+          </div>
+          <div class="humidityname d-flex pl-2">
+            <span class="col-6 p-0">Latest Humidity</span>
+            <span>: {{data.sensorDetails.sensorData.latestHumidity || 'N/A'}}</span>
+          </div>
+          <div class="humidityname d-flex pl-2">
+            <span class="col-6 p-0">Humidity Threshold</span>
+            <span>: {{data.sensorDetails.sensorData.humidityThreshold || 'N/A'}}</span>
+          </div>
+          <div class="humidityname d-flex pl-2">
+            <span class="col-6 p-0">Humidity Compare</span>
+            <span>: {{data.sensorDetails.sensorData.humidityCompare || 'N/A'}}</span>
+          </div>
+          <div class="humidityname d-flex pl-2">
+            <span class="col-6 p-0">Temperature Alarm</span>
+            <span>: {{data.sensorDetails.sensorData.temperatureAlarm || 'N/A'}}</span>
+          </div>
+          <div class="humidityname d-flex pl-2">
+            <span class="col-6 p-0">Humidity Alarm</span>
+            <span>: {{data.sensorDetails.sensorData.humidityAlarm || 'N/A'}}</span>
+          </div>
+        </div>
+  
+        <!-- camera sensor -->
+        <div *ngIf="data.sensorDetails.type === 'camera'">
+          <div class="humidityname d-flex pl-2">
+            <span class="col-6 p-0">Camera Type</span>
+            <span>: {{data.sensorDetails.sensorData.Type || 'N/A'}}</span>
+          </div>
+          <div class="humidityname d-flex pl-2">
+            <span class="col-6 p-0">Max Temp</span>
+            <span>: {{data.sensorDetails.sensorData.MaxTemp || 'N/A'}}</span>
+          </div>
+          <div class="humidityname d-flex pl-2">
+            <span class="col-6 p-0">Min Temp</span>
+            <span>: {{data.sensorDetails.sensorData.MinTemp || 'N/A'}}</span>
+          </div>
+          <div class="humidityname d-flex pl-2">
+            <span class="col-6 p-0">Average Temp</span>
+            <span>: {{data.sensorDetails.sensorData.AverageTemp || 'N/A'}}</span>
+          </div>
+        </div>
+  
+  
+      </div>
+    </div>
+    <ng-template #noDataAvailable>
+      <div class="humidityname d-flex pl-2">
+        <span>No sensor data available</span>
+      </div>
+    </ng-template>
+  </div>
+   
+  </div>
+</div>
+
+
+

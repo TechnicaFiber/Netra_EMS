@@ -1,0 +1,187 @@
+<div class="container">
+  <div class="row title pb-2">
+    <div class="title ">
+      <button class="close-icon" [mat-dialog-close]="true">
+          <img src="../../../assets/closeicon_blue.png" alt="" class="closeimg" />
+      </button>
+      <div class="heading">
+      </div>
+  </div>
+  </div>
+  <div class="pt-4">
+    <mat-horizontal-stepper #stepper linear>
+      <!-- Step 1: Camera Sensor --> 
+        <button class="close-icon pt-2" [mat-dialog-close]="true" >
+                          <img src="../../../assets/closeicon_blue.png" alt="" class="closeimg" >
+                        </button>
+      <mat-step >
+        <ng-template matStepLabel>Camera</ng-template>
+    
+        <div class="container">
+          <div class="row">
+              <div class="col-12">
+                 
+                  <div class="field pt-3">
+                      <label class="boxhead">Name of the camera</label>
+                     <input type="text" class="input-field-id" [(ngModel)]="sensornameInput"(ngModelChange)="onSensorNameChange()" >
+                  </div>
+      
+                  <div class="field-set">
+                      <fieldset class="border rounded-3 p-3">
+                        <legend class="connectivity-details float-none w-auto px-2">
+                           Connectivity Details
+                        </legend>
+                      
+                    <div class="row">
+                          <div class="col-4">
+                            <input type="radio" id="type1" name="type" value="Camera" [(ngModel)]="type"  (change)="onConnectionTypeChange(type)">
+                            <label class="boxhead pl-1" for="ethernet">Camera</label>
+                            </div> 
+                            <div class="col-3 pl-0">
+                                <input type="radio" id="type2" name="type" value="nvr" [(ngModel)]="type" checked (change)="onConnectionTypeChange(type)">
+                                <label class="boxhead pl-1" for="RTU">NVR</label>
+                            </div>
+                        </div>
+                       
+                    <div class="url-content d-flex">
+                      <div class="col-4 p-0">
+                        <span class="boxhead">Channel</span>
+                      </div>
+                      <input type="number" class="input-field-id" [(ngModel)]="channelNo"   [disabled]="type === 'Camera'">
+                    </div>
+                        <div class="url-content d-flex pt-2">
+                          <div class="col-4 p-0">
+                            <span class="boxhead">IP Address</span>
+                          </div>
+                          <input type="text" class="input-field-id" [(ngModel)]="ipAddress" (ngModelChange)="validateIpAddress()" (blur)="validateIpAddress()" #ipField="ngModel" >
+                        </div>
+                        <div *ngIf="!isIpValid">
+                          <small class="text-danger">Invalid IP Address.</small>
+                        </div>
+                        <div class="port-content d-flex pt-2">
+                          <div class="col-4 p-0">
+                            <span class="boxhead">Port</span>
+                          </div>
+                          <input type="number" class="input-field-id" [(ngModel)]="port" min="1"  max="65535" #portField="ngModel" name="port" >
+                        </div>
+                        <small *ngIf="portField.invalid" class="text-danger">
+                          <span *ngIf="portField.errors?.['required']">Port is required.</span>
+                          <span *ngIf="portField.errors?.['min']">Port must be at least 1.</span>
+                          <span *ngIf="portField.errors?.['max']">Port must be less than or equal to 65535.</span>
+                        </small>
+      
+                        <div class="username-content d-flex pt-2">
+                          <div class="col-4 p-0">
+                            <span class="boxhead"> Username</span>
+                          </div>
+                          <input type="text" class="input-field-id" [(ngModel)]="username" >
+                        </div>
+                        <div class="username-content d-flex pt-2">
+                          <div class="col-4 p-0">
+                            <span class="boxhead">Password</span>
+                          </div>
+                          <input type="text" class="input-field-id" [(ngModel)]="password"  >
+                        </div>
+                         <div class="row pt-2">
+                          <div class="col-4">
+                            <input type="radio" id="type1" name="streamType" value="Main Stream" [(ngModel)]="streamType">
+                            <label class="boxhead pl-1" for="ethernet">Main Stream</label>
+                            </div> 
+                            <div class="col-3 pl-0">
+                                <input type="radio" id="type2" name="streamType" value="Assist Stream" [(ngModel)]="streamType" checked>
+                                <label class="boxhead pl-1" for="RTU">Assist Stream</label>
+                            </div>
+                        </div>
+                     </fieldset>
+                    </div>
+           
+                     <div class="actionbtn pt-3 pb-3 d-flex">
+                      <button class="savebtn" [disabled]="!isValid()" (click)="onNextClick()">Next</button>
+                      <button class="cancelbtn" [mat-dialog-close]="true">Cancel</button>
+                     </div>
+                  </div>
+              </div>
+          </div>
+      </mat-step>
+    
+      <!-- Step 2: Channel Details -->
+      <mat-step>
+        <ng-template matStepLabel>Channel Details</ng-template>
+    
+     
+        <div class="channel-popup">
+        
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Channel Id</th>
+                <th>Connection Type</th>
+                <th>PTZ Model</th>
+                <th>Zoom</th>
+                <th>Preset</th>
+                <th>RTSP URL</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let channel of channels">
+                <td>{{ channel.id }}</td>
+                <td><input  [(ngModel)]="channel.name"  class="name" [readonly]="type === 'Camera'"></td>
+                <td><input  [(ngModel)]="channel.channel"  class="preset"></td>
+                <td>
+                  <div class="radio-group">
+                    <input type="radio" name="connectionType{{channel.id}}" value="Onvif" [(ngModel)]="channel.connectionType" (change)="onConnectionChange(channel)"> ONVIF
+                    <input type="radio" name="connectionType{{channel.id}}" value="Api" [(ngModel)]="channel.connectionType" (change)="onConnectionChange(channel)"> API
+
+                  </div>
+                </td>
+        
+                <!-- PTZ Model Selection (Only if ONVIF is selected) -->
+                <td>
+                  <div class="radio-group">
+                    <input type="radio" name="ptzModel{{channel.id}}" [value]="true" [(ngModel)]="channel.ptzModel" (change)="onModelChange(channel)" > Yes
+                    <input type="radio" name="ptzModel{{channel.id}}" [value]="false" [(ngModel)]="channel.ptzModel" (change)="onModelChange(channel)" > No
+
+                  </div>
+                </td>
+        
+                <!-- Zoom Option (Visible for API or ONVIF without PTZ) -->
+                <td>
+                  <div class="radio-group">
+                    <input type="radio" name="zoom{{channel.id}}" [value]="true" [(ngModel)]="channel.zoom" [disabled]="channel.ptzModel"> Yes
+                    <input type="radio" name="zoom{{channel.id}}" [value]="false" [(ngModel)]="channel.zoom" [disabled]="channel.ptzModel"> No
+
+                  </div>
+                </td>
+        
+                <!-- Preset and RTSP URL Inputs -->
+                <td><input class="preset" [(ngModel)]="channel.preset" ></td>
+                <td><input [(ngModel)]="channel.rtspUrl"></td>
+                <td>
+                  <button mat-icon-button color="warn" (click)="deleteChannel(channel)" [disabled]="isEditing && type === 'Camera'">
+                    <mat-icon>delete</mat-icon>
+                  </button>
+                  </td>
+              </tr>
+            </tbody>
+          </table>
+        
+        </div>    
+        <div *ngIf="warningMessage" class="warning-message">
+          {{ warningMessage }}
+        </div>
+    
+        <div class="actionbtn pt-3 pb-3 d-flex">
+          <button  matStepperPrevious class="savebtn">Back</button>
+          <button class="savebtn"  (click)="saveChannels()">Save</button>
+          <button [mat-dialog-close]="true" class="cancelbtn">Cancel</button>
+    
+        </div>
+      </mat-step>
+    </mat-horizontal-stepper>
+  </div>
+</div>
+
+

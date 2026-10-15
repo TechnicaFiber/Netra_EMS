@@ -1,0 +1,80 @@
+<mat-drawer-container class="usermanagement">
+    <div class="container-fluid pl-0 layout-row">
+   
+        <div class="sidebar" [class.collapsed]="!sidebarOpen">
+          <app-dts-side-panel (sidebarToggled)="onSidebarToggled($event)"></app-dts-side-panel>
+        </div>
+
+        <div class="main"
+        >
+          
+            <app-dts-header [pageTitle]="currentTab"></app-dts-header>
+            <div class="container-fluid  shadow  bg-white rounded ">
+            
+                <div class="tabledata">
+                    <table mat-table [dataSource]="dataSource">
+                      <ng-container matColumnDef="name">
+                        <mat-header-cell *matHeaderCellDef class="headercell">DTS Module</mat-header-cell>
+                       
+                        <mat-cell *matCellDef="let data" class="dtsname" 
+                  [ngStyle]="{ 'padding-left.px': data.level ? (data.level === 3 ? 40 : data.level * 10) : 0 }"
+                  matTooltip="{{ data.name }}">
+                  <mat-icon class="mat-icon-rtl-mirror" 
+                            *ngIf="data.level < 3 && treeControl.isExpandable(data)" 
+                            [style.visibility]="treeControl.isExpandable(data) ? 'visible' : 'hidden'"
+                            (click)="toggleAllChildren(data)">
+                    {{ treeControl.isExpanded(data) ? 'expand_more' : 'chevron_right' }}
+                  </mat-icon>
+                  <img src="../../../assets/greendtsicon.svg" alt="DTS Image" class="dtsimage" />
+                  <span>{{ data.name }}</span>
+                  </mat-cell>
+                  
+                      </ng-container>
+                      <ng-container matColumnDef="channelCount">
+                        <mat-header-cell *matHeaderCellDef class="headercell">No of Channels</mat-header-cell>
+                        <mat-cell  class="datacell" *matCellDef="let data">{{ data.channelCount }}</mat-cell>
+                      </ng-container>
+                  
+                      <ng-container matColumnDef="count">
+                        <mat-header-cell *matHeaderCellDef class="headercell">No of Zones</mat-header-cell>
+                        <mat-cell  class="datacell" *matCellDef="let data">{{ data.count }}</mat-cell>
+                      </ng-container>
+                      <ng-container matColumnDef="subzoneCount">
+                        <mat-header-cell *matHeaderCellDef class="headercell">No of SubZones</mat-header-cell>
+                        <mat-cell class="datacell"  *matCellDef="let data">{{ data.subzoneCount }}</mat-cell>
+                      </ng-container>
+                      <ng-container matColumnDef="latestAlarmPosition">
+                        <mat-header-cell *matHeaderCellDef class="headercell">Alarm Position(m)</mat-header-cell>
+                        <mat-cell class="datacell" *matCellDef="let data">{{ data.latestAlarmPosition }}</mat-cell>
+                      </ng-container>
+                      <ng-container matColumnDef="status">
+                        <mat-header-cell *matHeaderCellDef class="headercell">Status</mat-header-cell>
+                        <mat-cell class="datacell" *matCellDef="let data">
+                          <img [src]="getImageForStatus(data.status)" class="status-image" />
+                          <span>{{ data.status }}</span>
+                        </mat-cell>
+                      </ng-container>
+                      <ng-container matColumnDef="action">
+                        <mat-header-cell *matHeaderCellDef class="headercell">Action</mat-header-cell>
+                        <mat-cell *matCellDef="let data" class="datacell">
+                          <button class="actionbtn" *ngIf="data.level === 0" (click)="profileClick(data)">
+                            View Profile
+                          </button>
+                        </mat-cell>
+                      </ng-container>
+                  
+                    
+                  
+                      <mat-header-row *matHeaderRowDef="['name', 'channelCount','count', 'subzoneCount', 'latestAlarmPosition', 'status', 'action']"></mat-header-row>
+                      <mat-row *matRowDef="let row; columns: ['name', 'channelCount', 'count', 'subzoneCount', 'latestAlarmPosition', 'status', 'action']"></mat-row>
+                    </table>
+                  </div>
+             </div>
+          
+  
+        
+      
+      </div>
+    </div>
+  </mat-drawer-container>
+

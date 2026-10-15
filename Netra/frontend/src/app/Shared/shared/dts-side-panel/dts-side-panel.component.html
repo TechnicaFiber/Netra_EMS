@@ -1,0 +1,227 @@
+
+<div class="sidenav" [ngClass]="{ 'collapsed': !isSidebarOpen }">
+  <button class="toggle-btn " (click)="toggleSidebar()">
+    <i class="fa" [ngClass]="isSidebarOpen ? 'fa-angle-left' : 'fa-angle-right'"></i>
+  </button>
+  
+  <div class="logo-nest pt-5">
+   
+    <div class="pl-2 d-flex flex-direction-row">
+      <div class="logotext d-flex">
+        <img class="logoimg" src="../../../../assets/logo.jpg" alt="" />
+        <div class="text-logo">
+          <p class="nest-logotext">TECHNICA</p>
+          <p class="nest-sub">FIBER TECH</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="main-content">
+    <ul class="navbar-nav">
+      <!-- Dashboard -->
+      <li class="nav-item">
+        <a [routerLink]="['/dashboard']" routerLinkActive="active-submenu" class="nav-link collapsed">
+          <i class="fa fa-home pr-1"></i>
+          <span class="sidename">Dashboard</span>
+        </a>
+      </li>
+
+      <!-- User Management -->
+      <li class="nav-item" *ngIf="roleId == '1'">
+        <a [routerLink]="['/user-management']" routerLinkActive="active-submenu" class="nav-link collapsed">
+          <i class="fa fa-user pr-2"></i>
+          <span class="sidename">User Management</span>
+        </a>
+      </li>
+
+      <!-- Device Management -->
+      <a class="nav-link collapsed" data-toggle="collapse" href="#devicemanagement"  *ngIf="roleId == '1' || roleId == '3'"
+      >
+        <i class="fa fa-cogs pr-1 pt-1"></i>
+        <span class="sidename">Device Management</span>
+        <i class="fa fa-angle-down fa-lg ml-1"></i>
+      </a>
+      <div class="collapse pl-1" id="devicemanagement"
+           [routerLinkActive]="['show']" [routerLinkActiveOptions]="{ exact: false }">
+        <ul class="device pl-4">
+          <!-- DTS Management -->
+          <a class="nav-link collapsed" data-toggle="collapse"   routerLinkActive="active-parent"href="#dtsmanagement">
+            DTS Management <i class="fa fa-angle-down fa-lg ml-2"></i>
+          </a>
+          <div class="collapse pl-3" id="dtsmanagement"
+               [routerLinkActive]="['show']" [routerLinkActiveOptions]="{ exact: false }">
+            <ul>
+              <li><a class="nav-link collapsed" [routerLink]="['/dtsmanagement/dtsList']" routerLinkActive="active-submenu"  [routerLinkActiveOptions]="{ exact: true }">DTS</a></li>
+              <li><a class="nav-link collapsed" [routerLink]="['/dtsmanagement/channelList']" routerLinkActive="active-submenu">Channels</a></li>
+              <li><a class="nav-link collapsed" [routerLink]="['/dtsmanagement/zoneList']" routerLinkActive="active-submenu">Zones</a></li>
+              <li><a class="nav-link collapsed" [routerLink]="['/dtsmanagement/subZoneList']" routerLinkActive="active-submenu">Sub Zones</a></li>
+            </ul>
+          </div>
+
+          <!-- Camera Management -->
+          <a class="nav-link collapsed" data-toggle="collapse"   routerLinkActive="active-parent" href="#cameramanagement">
+            Camera Management <i class="fa fa-angle-down fa-lg ml-2"></i>
+          </a>
+          <div class="collapse pl-3" id="cameramanagement"
+               [routerLinkActive]="['show']" [routerLinkActiveOptions]="{ exact: false }">
+            <ul>
+              <li><a class="nav-link collapsed" [routerLink]="['/camera']" routerLinkActive="active-submenu"[routerLinkActiveOptions]="{ exact: true }">Cameras & NVRs</a></li>
+              <li><a class="nav-link collapsed" [routerLink]="['/configuration/cameramapping']" routerLinkActive="active-submenu" 
+                [routerLinkActiveOptions]="{ exact: true }">Camera  Mapping</a></li>
+            </ul>
+          </div>
+
+          <!-- Vendor Management -->
+          <a class="nav-link collapsed" data-toggle="collapse" href="#vendormanagement">
+            Vendor Management <i class="fa fa-angle-down fa-lg ml-2"></i>
+          </a>
+          <div class="collapse pl-3" id="vendormanagement"
+               [routerLinkActive]="['show']" [routerLinkActiveOptions]="{ exact: false }">
+            <ul>
+              <li><a class="nav-link collapsed" [routerLink]="['/configuration']" routerLinkActive="active-submenu" [routerLinkActiveOptions]="{ exact: true }">Vendors</a></li>
+            </ul>
+          </div>
+
+          <!-- Sensor Management -->
+          <a class="nav-link collapsed" data-toggle="collapse" href="#sensormanagement">
+            Sensor Management <i class="fa fa-angle-down fa-lg ml-2"></i>
+          </a>
+          <div class="collapse pl-3" id="sensormanagement"
+               [routerLinkActive]="['show']" [routerLinkActiveOptions]="{ exact: false }">
+            <ul>
+              <li><a class="nav-link collapsed" [routerLink]="['/sensor']" routerLinkActive="active-submenu"
+                 [routerLinkActiveOptions]="{ exact: true }">Humidity Sensors</a></li>
+              <li><a class="nav-link collapsed"  [routerLink]="['/sensor/smokesensor']" routerLinkActive="active-submenu"
+                [routerLinkActiveOptions]="{ exact: true }">Smoke Sensors</a></li>
+              <li><a class="nav-link collapsed" [routerLink]="['/sensor/controlpanel']" routerLinkActive="active-submenu"
+                 [routerLinkActiveOptions]="{ exact: true }">Panels & Sensors</a></li>
+                   <li><a class="nav-link collapsed" [routerLink]="['/sensor/hooter']" routerLinkActive="active-submenu"
+                 [routerLinkActiveOptions]="{ exact: true }">Hooter</a></li>
+            </ul>
+          </div>
+
+          <!-- Room Management -->
+          <a class="nav-link collapsed" data-toggle="collapse" href="#roommanagement">
+            Room Management <i class="fa fa-angle-down fa-lg ml-2"></i>
+          </a>
+          <div class="collapse pl-3" id="roommanagement"
+               [routerLinkActive]="['show']" [routerLinkActiveOptions]="{ exact: false }">
+            <ul>
+              <li><a class="nav-link collapsed" [routerLink]="['/room']" routerLinkActive="active-submenu">Rooms</a></li>
+            </ul>
+          </div>
+        </ul>
+      </div>
+
+      <!-- Drawings -->
+      <a class="nav-link collapsed" data-toggle="collapse" href="#drawings"  *ngIf="roleId == '1' || roleId == '3'"
+      >
+        <i class="fa fa-pencil-square-o pr-1 pt-1"></i>
+        <span class="sidename">Drawings</span>
+        <i class="fa fa-angle-down fa-lg ml-1"></i>
+      </a>
+      <div class="collapse pl-3" id="drawings"
+           [routerLinkActive]="['show']" [routerLinkActiveOptions]="{ exact: false }">
+        <ul class="device pl-4">
+          <li><a class="nav-link collapsed" [routerLink]="['/dtsmanagement/pathDrawing']" routerLinkActive="active-submenu">Fiber Path and Sensors</a></li>
+        </ul>
+      </div>
+
+      <!-- Devices Monitor -->
+      <a class="nav-link collapsed" data-toggle="collapse" href="#devicesmonitor">
+        <i class="fa fa-desktop pr-1 pt-1"></i>
+        <span class="sidename">Device Monitor</span>
+        <i class="fa fa-angle-down fa-lg ml-1"></i>
+      </a>
+      <div class="collapse pl-3" id="devicesmonitor"
+           [routerLinkActive]="['show']" [routerLinkActiveOptions]="{ exact: false }">
+        <ul class="device pl-4">
+          <li><a class="nav-link collapsed" [routerLink]="['/dts']" routerLinkActive="active-submenu">DTS Display</a></li>
+          <li><a class="nav-link collapsed" [routerLink]="['/display']" routerLinkActive="active-submenu">Devices Display</a></li>
+        </ul>
+      </div>
+
+      <!-- VMS -->
+      <a class="nav-link collapsed" data-toggle="collapse" href="#vmsmenu"  *ngIf="roleId == '1' || roleId == '3'"
+      >
+        <i class="fa fa-video-camera pr-1 pt-1"></i>
+        <span class="sidename">Video Management (VMS)</span>
+        <i class="fa fa-angle-down fa-lg ml-1"></i>
+      </a>
+      <div class="collapse pl-3" id="vmsmenu"
+           [routerLinkActive]="['show']" [routerLinkActiveOptions]="{ exact: false }">
+        <ul class="device pl-4">
+          <li><a class="nav-link collapsed" [routerLink]="['/camera/monitoring']" routerLinkActive="active-submenu"
+            [routerLinkActiveOptions]="{ exact: true }">Camera Monitor</a></li>
+        </ul>
+      </div>
+
+      <!-- Crowd Counting -->
+      <a class="nav-link collapsed" data-toggle="collapse" href="#crowdcounting">
+        <i class="fa fa-users pr-1 pt-1"></i>
+        <span class="sidename">Crowd Counting</span>
+        <i class="fa fa-angle-down fa-lg ml-1"></i>
+      </a>
+      <div class="collapse pl-3" id="crowdcounting"
+           [routerLinkActive]="['show']" [routerLinkActiveOptions]="{ exact: false }">
+        <ul class="device pl-4">
+          <li><a class="nav-link collapsed" [routerLink]="['/crowd-counting/add-camera']" routerLinkActive="active-submenu"
+              [routerLinkActiveOptions]="{ exact: true }">Add Room & Camera</a></li>
+          <li><a class="nav-link collapsed" [routerLink]="['/crowd-counting']" routerLinkActive="active-submenu"
+              [routerLinkActiveOptions]="{ exact: true }">Live Counting</a></li>
+        </ul>
+      </div>
+
+      <!-- Alarms & History -->
+      <a class="nav-link collapsed" data-toggle="collapse" href="#alarms"
+      >
+        <i class="fa fa-bell pr-1 pt-1"></i>
+        <span class="sidename">Alarms & History</span>
+        <i class="fa fa-angle-down fa-lg ml-1"></i>
+      </a>
+      <div class="collapse pl-3" id="alarms"
+           [routerLinkActive]="['show']" [routerLinkActiveOptions]="{ exact: false }">
+        <ul class="device pl-4">
+          <li><a class="nav-link collapsed" [routerLink]="['/list']" routerLinkActive="active-submenu">Devices Profile</a></li>
+        </ul>
+      </div>
+
+      <!-- Reports -->
+      <a class="nav-link collapsed" data-toggle="collapse" href="#reports"  *ngIf="roleId != '4'"
+      >
+        <i class="fa fa-pie-chart pr-1 pt-1"></i>
+        <span class="sidename">Reports</span>
+        <i class="fa fa-angle-down fa-lg ml-1"></i>
+      </a>
+      <div class="collapse pl-3" id="reports"
+           [routerLinkActive]="['show']" [routerLinkActiveOptions]="{ exact: false }">
+        <ul class="device pl-4">
+           <li><a class="nav-link collapsed" [routerLink]="['/reports/alarmreport']" routerLinkActive="active-submenu"[routerLinkActiveOptions]="{ exact: true }">Alarm Report</a></li>
+           <li><a class="nav-link collapsed" [routerLink]="['/reports/temperaturereport']" routerLinkActive="active-submenu"[routerLinkActiveOptions]="{ exact: true }">Live Temperature </a></li>
+
+          <li><a class="nav-link collapsed" [routerLink]="['/reports/dtsreports']" routerLinkActive="active-submenu"[routerLinkActiveOptions]="{ exact: true }">DTS Reports</a></li>
+          <li><a class="nav-link collapsed" [routerLink]="['/reports']" routerLinkActive="active-submenu" [routerLinkActiveOptions]="{ exact: true }">DTS Alarm Type</a></li>
+          <li><a class="nav-link collapsed"  [routerLink]="['/reports/channelstatus']" routerLinkActive="active-submenu" [routerLinkActiveOptions]="{ exact: true }">Channel Alarm Type</a></li>
+          <li><a class="nav-link collapsed" [routerLink]="['/reports/zonestatus']" routerLinkActive="active-submenu" [routerLinkActiveOptions]="{ exact: true }">Zone Alarm Type</a></li>
+          <li><a class="nav-link collapsed" [routerLink]="['/reports/dtsalarmstatus']" routerLinkActive="active-submenu" [routerLinkActiveOptions]="{ exact: true }">DTS Alarm Status</a></li>
+          <li><a class="nav-link collapsed" [routerLink]="['/reports/channelalarmstatus']" routerLinkActive="active-submenu" [routerLinkActiveOptions]="{ exact: true }">Channel Alarm Status</a></li>
+          <li><a class="nav-link collapsed" [routerLink]="['/reports/zonealarmstatus']" routerLinkActive="active-submenu" [routerLinkActiveOptions]="{ exact: true }">Zone Alarm Status</a></li>
+          <li><a class="nav-link collapsed" 
+            [routerLink]="['/reports/alarmstatus']" routerLinkActive="active-submenu" [routerLinkActiveOptions]="{ exact: true }">Alarm Type</a></li>
+        </ul>
+      </div>
+
+      <!-- Logout -->
+     
+        <li class="nav-item">
+          <a (click)="logout()" href="#" class="icon-sidebar" routerLinkActive="active-submenu" class="nav-link collapsed">
+            <i class="fa fa-lock pr-2 "></i>
+            <span class="sidename">Logout</span>
+          </a>
+        </li>
+       
+    
+    </ul>
+  </div>
+</div>

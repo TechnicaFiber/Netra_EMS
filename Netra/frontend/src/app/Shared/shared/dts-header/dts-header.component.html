@@ -1,0 +1,68 @@
+
+
+  <nav class="navbar navbar-light header pl-1" >
+    <div class="container-fluid pl-0">
+      
+        <div class="col-8 pl-2 p-0">
+            <ng-container *ngIf="pageTitle" >
+                <p class="title pt-2" *ngIf="!isFullScreen">
+                    {{
+                        pageTitle.includes('DTS Management') ?
+                        pageTitle.split('DTS Management/')[1]?.trim() :
+                        pageTitle.includes('Dashboard/') ? pageTitle.split('-')[0].split('/')[1]?.trim() : pageTitle 
+
+                    }}  
+                </p>
+            </ng-container>
+        </div>
+        
+        <div class="side-header d-flex">
+
+            <div class="col-4 notification pt-1"  >
+                <button class="navbar alert-button " type="button" (click)="redirectToAlarmPage()"  [disabled]="roleId === '4'" >
+                    <i class="fa fa-bell-o" aria-hidden="true">
+                        <div class="notification-count" *ngIf="alarmcount > 0">{{alarmcount}}</div>
+                    </i>
+                </button>
+            </div>
+
+            <div class="col-4 d-flex">
+               
+                <div class="pt-2">
+                    <!-- Show image if available -->
+                    <ng-container *ngIf="imageUrl; else initialsBlock">
+                      <img class="user-image" [src]="imageUrl" alt="Profile Image">
+                    </ng-container>
+                  
+                    <!-- Show initials if no image -->
+                    <ng-template #initialsBlock>
+                      <div class="initials-circle">
+                        {{ userInitials }}                      </div>
+                    </ng-template>
+                  </div>
+                  
+                <div class="col-1">
+
+                    <ng-container >
+                        <button class="btn-name"(click)="userreset()" >
+                            <span class="welcome-text">Welcome</span>
+                            <span class="name">{{person}}</span>
+                        </button>
+                    </ng-container>
+                    <ng-template #texttemplate>
+                        <span class="welcome-text">Welcome</span>
+                        <div class="col-3 p-0">
+                            <span class="name">{{person}}</span>
+                        </div>
+                    </ng-template>
+                   
+                        
+                </div>
+                  
+            </div>
+        </div>
+        
+
+    </div>
+  </nav>
+

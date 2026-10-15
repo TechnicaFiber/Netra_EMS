@@ -1,0 +1,358 @@
+<mat-drawer-container class="usermanagement">
+  <div class="container-fluid pl-0 layout-row">
+     
+
+          <div class="sidebar" [class.collapsed]="!sidebarOpen">
+            <app-dts-side-panel (sidebarToggled)="onSidebarToggled($event)"></app-dts-side-panel>
+          </div>
+  
+          <div class="mainUi"
+          >
+
+              <app-dts-header [pageTitle]="currentTab"></app-dts-header>
+              <div class="main-content container-fluid  shadow  bg-white rounded ">
+                  <div class="row">
+                      <div class="col-2">
+                          <h3 class="title">Videos</h3>
+                        </div>
+                        <div class="col-8">
+                          <div class="boxicon pt-2">
+                            <i class="fa fa-arrows-alt" aria-hidden="true"  (click)="onSingleViewIconClick()"    title="Single View"></i>
+                            <i class="fa fa-th-large pl-3" aria-hidden="true" (click)="setBoxCount(4)"  title="4 View"></i>
+                            <i class="fa fa-th pl-3" aria-hidden="true" (click)="setBoxCount(16)"  title="16 View"></i>
+
+                            <div class="icon-wrapper1" (click)="setBoxCount(25)" title="25 View">
+                              <svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                                <g>
+                                  <ng-container *ngFor="let cell of grid25Cells">
+                                    <rect [attr.x]="cell.x" [attr.y]="cell.y" width="3" height="3" rx="0.5" ry="0.5" />
+                                  </ng-container>
+                                </g>
+                              </svg>
+                            </div>
+                            
+                          
+                            <div class="icon-wrapper" (click)="setBoxCount(36)" title="36 View">
+                              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <g>
+                                  <ng-container *ngFor="let cell of grid36Cells">
+                                    <rect [attr.x]="cell.x" [attr.y]="cell.y" width="3" height="3" rx="0.5" ry="0.5" />
+                                  </ng-container>
+                                </g>
+                              </svg>
+                            </div>
+                            
+                            
+                                                 </div>
+                        
+                        </div>
+                          <div class="col-2 filtericon d-flex ">
+                            </div>  
+                      </div>
+<!-- Next row -->
+                      <div class="col-12 p-0 d-flex main-content">
+                          <div class="left-rooms col-2 p-0">
+                                 <div class="main">
+                                  <span class="heading"> Video List</span>
+                                  
+                               
+                                    <mat-tree [dataSource]="treeDataSource" class="tree" [treeControl]="treeControl">
+    
+                                      <mat-tree-node *matTreeNodeDef="let node" matTreeNodeToggle matTreeNodePadding >
+                                        <span class="treenode"> 
+                                        <button mat-icon-button *ngIf="node.children && node.children.length">
+                                          <mat-icon>
+                                            {{ treeControl.isExpanded(node) ? 'expand_more' : 'chevron_right' }}
+                                          </mat-icon>
+                                        </button>
+                                        <div class="camera-item d-flex align-items-center pl-10">
+                                          <mat-checkbox
+                                          class="small-checkbox"
+                                          [checked]="isSelected(node)"
+                                          (change)="toggleSelection(node)">
+                                        </mat-checkbox>
+                                          <button class="eachcam" [ngClass]="{'select-camera': selectedCameraName === node.name}"
+                                                  (click)="selectCamera(node)">
+                                            <i class="fa fa-video-camera pr-2 mt-1" [ngClass]="isCameraStreaming(node) ? 'streaming' : 'not-streaming'"></i>
+                                            {{ node.name }}
+                                          </button>
+                                          <i class="fa fa-crop pl-2" aria-hidden="true" title="Configure counting line"
+                                             (click)="openCountingLineDialog(node, $event)"></i>
+                                        </div>
+                                      
+                                      </span>
+                                      </mat-tree-node>
+                                  
+                                      <mat-nested-tree-node *matTreeNodeDef="let node; when: hasChild">
+                                        <div matTreeNodePadding>
+                                          <span>
+                                          <button mat-icon-button matTreeNodeToggle>
+                                            <mat-icon>
+                                              {{ treeControl.isExpanded(node) ? 'expand_more' : 'chevron_right' }}
+                                            </mat-icon>
+                                          </button>
+                                          {{ node.name }}</span>
+                                        </div>
+                                        <div [class.child-node]="true" *ngIf="treeControl.isExpanded(node)">
+                                          <ng-container matTreeNodeOutlet></ng-container>
+                                        </div>
+                                      </mat-nested-tree-node>
+                                    </mat-tree>
+
+                                    <div class="camera-list mb-2">
+                                      <div *ngFor="let camera of standaloneCameras" class="mt-2">
+                                        <div class="camera-item d-flex align-items-center">
+                                          <mat-checkbox
+                                          class="small-checkbox"
+                                          [checked]="isSelected(camera)"
+                                          (change)="toggleSelection(camera)">
+                                        </mat-checkbox>
+                                         <button class="indicam"
+                                           [ngClass]="{'select-camera': selectedCameraName === camera.name}"
+                                           (click)="selectCamera(camera)">
+                                           <i class="fa fa-video-camera pr-2 mt-1"
+                                              [ngClass]="isCameraStreaming(camera) ? 'streaming' : 'not-streaming'">
+                                           </i>
+                                           {{ camera.name }}
+                                         </button>
+                                         <i class="fa fa-crop pl-2" aria-hidden="true" title="Configure counting line"
+                                            (click)="openCountingLineDialog(camera, $event)"></i>
+                                        </div>
+                                        
+                                      </div>
+                                    </div>
+
+
+<span class="heading ">Video Groups</span>
+<div class="p-2 border rounded">
+  <span class="heading">Create Group</span>
+  <span class="d-flex">
+    <input type="text" [(ngModel)]="newGroupName" placeholder="Group name" class="input form-control form-control-sm " />
+    <button class="createbtn ml-1" (click)="createGroupFromSelection()">Create</button>
+  </span>
+
+</div>
+
+<div *ngFor="let group of cameraGroups" class="mb-3 p-2 border rounded">
+  <div class="d-flex justify-content-between align-items-center">
+    <div class="d-flex align-items-center">
+      <!-- Expand/collapse toggle -->
+      <button class="expandbtn mr-2" (click)="toggleGroupExpansion(group)">
+        <mat-icon>{{ group.expanded ? 'expand_less' : 'expand_more' }}</mat-icon>
+      </button>
+
+      <!-- Edit group name -->
+      <ng-container *ngIf="group.editing; else displayGroupName">
+        <input type="text" [(ngModel)]="group.groupName" class="input form-control form-control-sm w-75" />
+      </ng-container>
+      <ng-template #displayGroupName>
+        <h5 class="m-0">{{ group.groupName }}</h5>
+      </ng-template>
+    </div>
+
+    <!-- Action buttons -->
+    <div class="btn-group btn-group-sm ml-2">
+      <button class="btn btn-outline-primary" (click)="toggleGroupEdit(group)">
+        <i class="fa fa-pencil" style="color: black;"></i>
+      </button>
+      <button class="btn btn-outline-primary" *ngIf="group.editing" (click)="saveEditedGroup(group)">
+        <i class="fa fa-save" style="color: black;"></i>
+      </button>
+      <button class="addbtn" (click)="deleteGroup(group)">
+        <img src="assets/deleteIcon.png" alt="Add" style="width: 16px; height: 16px;" />
+      </button>
+    </div>
+  </div>
+
+
+
+  <ul class="ml-4 mt-2 mb-0 list-unstyled" *ngIf="group.expanded">
+    <li *ngFor="let cam of group.items" class="d-flex align-items-center mb-1">
+  
+      <!-- Checkbox only when editing -->
+      <mat-checkbox *ngIf="group.editing"
+        [checked]="isCameraInGroup(group, cam)"
+        (change)="onCameraCheckboxChange($event, group, cam)">
+      </mat-checkbox>
+  
+      <!-- Video button reusing streaming logic -->
+      <button class="eachcam ml-2"
+              [ngClass]="{'select-camera': selectedCameraName === cam.name}" 
+              (click)="selectCamera(cam)">
+        <i class="fa fa-video-camera pr-2 mt-1"
+           [ngClass]="isCameraStreaming(cam) ? 'streaming' : 'not-streaming'">
+        </i>
+        {{ cam.name }}
+      </button>
+    </li>
+  </ul>
+  
+  
+  
+  
+</div>
+
+                                 </div>
+                               
+                          
+
+
+
+<div class="main mt-3">
+  <span class="heading">Video Views</span>
+
+  <div class="input-group input-group-sm mb-2">
+    <input type="text" class="input form-control" placeholder="New View Name" [(ngModel)]="newViewName">
+    <div class="input-group-append">
+      <button class="groupadd ml-1" (click)="saveCurrentView()">Save</button>
+    </div>
+  </div>
+
+  <ul class="list-group">
+    <li *ngFor="let view of views" class="list-group-item d-flex justify-content-between align-items-center">
+      <span (click)="loadView(view)" class="viewname" style="cursor: pointer;">{{ view.viewName }}</span>
+        <button class="addbtn" (click)="deleteView(view)">
+            <img src="assets/deleteIcon.png" alt="Add" style="width: 16px; height: 16px;" />      
+          </button>
+    </li>
+  </ul>
+</div>
+
+                                
+                          </div>
+                        
+                          
+<!-- live-camera -->
+                  
+<div class="live-camera col-8" [ngClass]="gridClass">
+<div class="box" [ngClass]="{'selected-box':selectedBoxIndex==i}" *ngFor="let box of displayedBoxes ; let i =index" 
+ (click)="onPaneClick(i)" (dblclick)="toggleSingleView(i)"> 
+  <video [id]="'video-' + i" #video class="camera-feed" muted playsinline autoplay></video>
+  <canvas [id]="'canvas-' + i"#canvas class="camera-feed" hidden></canvas>
+  <img [id]="'image-' + i"  #cameraImage  class="camera-feed" hidden>
+</div>
+
+</div>
+<div class="col-2 pl-4">
+
+<div class="pl-2 ptz-wrapper " >
+<div class="remote">
+  <button class="btnremote up" [disabled]="!slider"  [class.disabled-btn]="!slider" (click)="cameracontrol('Up')">
+    <i class="fa fa-chevron-up" aria-hidden="true"></i></button>
+
+  <button class="btnremote up-left" [disabled]="!slider"  [class.disabled-btn]="!slider" (click)="cameracontrol('LeftUp')">
+    <i class="fa fa-chevron-up" aria-hidden="true"></i></button>
+
+  <button class="btnremote up-right" [disabled]="!slider"  [class.disabled-btn]="!slider" (click)="cameracontrol('RightUp')">
+    <i class="fa fa-chevron-up" aria-hidden="true"></i></button>
+  
+  <button class="btnremote left" [disabled]="!slider"  (click)="cameracontrol('Left')"  [class.disabled-btn]="!slider">
+    <i class="fa fa-chevron-left" aria-hidden="true"></i></button>
+  <button class="btnremote right" [disabled]="!slider" (click)="cameracontrol('Right')"  [class.disabled-btn]="!slider">
+    <i class="fa fa-chevron-right" aria-hidden="true"></i></button>
+  
+  <button class="btnremote down-left" [disabled]="!slider"  [class.disabled-btn]="!slider" (click)="cameracontrol('LeftDown')">
+    <i class="fa fa-chevron-down" aria-hidden="true"></i></button>
+
+  <button class="btnremote down" [disabled]="!slider"  [class.disabled-btn]="!slider" (click)="cameracontrol('Down')">
+    <i class="fa fa-chevron-down" aria-hidden="true"></i></button>
+
+  <button class="btnremote down-right" [disabled]="!slider"  [class.disabled-btn]="!slider" (click)="cameracontrol('RightDown')">
+    <i class="fa fa-chevron-down" aria-hidden="true"></i></button>
+</div>
+<div class="slider  d-flex"  >
+  <span class="lens pr-2 pt-3">Speed</span>
+  <mat-slider min="1" max="8" step="1"  [disabled]="!slider" discrete (change)="onSliderChange($event)">
+    <input matSliderThumb value="1">
+  </mat-slider>
+</div>
+
+</div>
+
+<div class="slider d-flex zoomSlider pl-0" >
+  <span class="lens pt-2 ">Zoom</span>
+  <div class="pt-1">
+    <button class="btnzoom ml-2" [class.disabled-btn]="!(zoombtn || slider)" [disabled]="!(zoombtn || slider)" 
+      (click)="cameracontrol('ZoomTele')">
+      <i class="zoom fa fa-search-plus" aria-hidden="true"></i>
+    </button>
+    <button class="btnzoom ml-3" [class.disabled-btn]="!(zoombtn || slider)" [disabled]="!(zoombtn || slider)" 
+      (click)="cameracontrol('ZoomWide')">
+      <i class="zoom fa fa-search-minus" aria-hidden="true"></i>
+    </button>
+  </div>
+  
+</div>
+
+<div class="preset-panel pt-2">
+  <div class="preset-border">
+    <div class="preset-label">Presets</div>
+
+    <div class="preset-body">
+   
+
+      <div class="goto-row"  >
+        <input type="number" class="preset-input" [(ngModel)]="presetValue"  min="0" required [disabled]="!slider" />
+
+        <button class="btn-small goto-btn" (click)="cameracontrol('GotoPreset')" [disabled]="!slider">
+          Go To
+        </button>
+           <div class="fetch-wrap" *ngIf="!isNvrCameraSelected">
+        <button class="btn-pill fetch-btn" (click)="onSyncPreset()" [disabled]="!slider">
+          Fetch
+        </button>
+      </div>
+      </div>
+
+      <div class="preset-table-scroll" *ngIf="slider  && !isNvrCameraSelected" >
+        <table class="table-bordered preset-table text-center" >
+          <thead>
+            <tr>
+              <th style="width: 15%;">No</th>
+              <th style="width: 60%;">Preset Title</th>
+              <th style="width: 15%;">Save</th>
+              <th style="width: 10%;">
+                <button class="addbtn" (click)="addPreset()">
+                  <img src="assets/add blue.png" alt="Add" style="width: 14px; height: 14px;" />      
+                </button>
+              </th>
+            </tr>
+          </thead>
+           <tbody >
+              <tr *ngFor="let preset of presetList; let i = index">
+                <td style="width: 15%;">{{ preset.number }}</td>
+                <td style="width: 60%;">
+                  <input [(ngModel)]="preset.title" class="presetInput form-control-sm text-center" />
+                </td>
+                <td style="width: 15%;">
+                  <button class="btn-sm" (click)="savePreset(preset)">
+                    <img src="assets/save_blackIcon.jpg" alt="Save" style="width: 14px; height: 14px;" />      
+                  </button>
+                </td>
+                <td style="width: 10%;">
+                  <button class="addbtn" (click)="deletePreset(preset)">
+                    <img src="assets/deleteIcon.png" alt="Delete" style="width: 14px; height: 14px;border:none" />      
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+         
+        </table>
+      
+     
+       
+           
+      
+      </div>
+      
+    </div>
+  </div>
+</div>
+
+
+</div>
+      </div>
+
+
+  </div>
+

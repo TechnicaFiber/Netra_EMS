@@ -1,0 +1,139 @@
+.camera-live-feed {
+  width: 600px;
+  height: 385px;
+
+}
+#canvas {
+  width: 550px;
+  height: 360px;
+}
+.caminfo{
+ font-size: 14px;
+}
+.camera-feed {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.camera {
+  flex-grow: 1;
+}
+
+.closebtndiv {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.close-icon {
+  background: none;
+  border: none;
+}
+
+.closeimg {
+  width: 20px; 
+}
+
+.close-icon {
+    background-color: #F4F7FE;
+    width: 30px;
+    height:30px;
+    margin-right: 0%;
+    display: flex;
+    border-color: transparent;
+    border-radius: 8px;
+    justify-content: center;
+  }
+  .closeimg {
+    width: 25px;
+    height: 25px;
+  }
+ .closebtndiv{
+padding-left: 0;
+padding-right: 10px;
+display: flex;
+  justify-content: flex-end;
+  align-items: center; 
+  gap: 6px;        
+  }
+
+  .loading-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(255, 255, 255, 0.8); 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.cam-div{
+  font-size: 14px;
+}
+.cam-link{
+  // font-weight: 500;
+  color: darkblue;
+}
+
+
+.minmax-btn {
+  background-color: transparent;
+ 
+  border:none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 6px;
+  color:  #22304A;
+  cursor: pointer;
+  padding-bottom: 2px;
+  transition: background-color 0.2s ease;
+}
+
+.camera-live-feed {
+  transition: all 0.3s ease;
+}
+
+.minimized-taskbar {
+  position: fixed;
+  bottom: 10px;
+  right: 15px;
+  width: 180px;
+  height: 45px;
+  background: #f1f1f1;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.25);
+  color: #22304A;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  z-index: 9999;
+}
+
+.minimized-taskbar:hover {
+  background: #e6e6e6;
+  transform: translateY(-3px);
+}
+
+:host ::ng-deep .mat-dialog-container {
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+.minmax-btn mat-icon {
+  font-size: 28px;
+  color: #22304A;
+  margin-bottom: 25px;
+}
+.minmax-btn:focus,
+.minmax-btn:active,
+.minmax-btn:focus-visible {
+  outline: none !important;
+  box-shadow: none !important;
+  border: none !important;
+}

@@ -1,0 +1,279 @@
+<div class="container">
+  <div class="row">
+    <div class="col-12">
+      <div class="title">
+        <div class="heading pt-2" *ngIf="data.type == 'humidity'">
+          <span>Humidity Sensor</span>
+        </div>
+        <div class="heading pt-2" *ngIf="data.type == 'smoke'">
+          <span>Smoke Sensor</span>
+        </div>
+        <div class="heading pt-2" *ngIf="data.type == 'camera'">
+          <span>Camera Sensor</span>
+        </div>
+        <button class="close-icon pt-2" [mat-dialog-close]="true">
+          <img
+            src="../../../assets/closeicon_blue.png"
+            alt=""
+            class="closeimg"
+          />
+        </button>
+      </div>
+      <div class="field pt-3">
+        <label class="boxhead">Name of the sensor</label>
+        <input
+          type="text"
+          class="input-field-id"
+          [(ngModel)]="data.editData.name"
+        />
+      </div>
+
+      <div class="field-set">
+        <fieldset class="border rounded-3 p-3">
+          <legend class="connectivity-details float-none w-auto px-2">
+            Connectivity Details
+          </legend>
+          <div class="url-content d-flex">
+            <div class="col-4 p-0">
+              <span>IP Address</span>
+            </div>
+            <input
+              type="text"
+              class="input-field-id"
+              [(ngModel)]="data.editData.ip"
+              (ngModelChange)="validateIpAddress()"
+              (blur)="validateIpAddress()"
+              #ipField="ngModel"
+              (keypress)="restrictIpInput($event)"
+            />
+          </div>
+          <div *ngIf="!isIpValid">
+            <small class="text-danger">Invalid IP Address.</small>
+          </div>
+          <div class="username-content d-flex pt-2">
+            <div class="col-4 p-0">
+              <span>Port</span>
+            </div>
+            <input
+              type="number"
+              class="input-field-id"
+              [(ngModel)]="data.editData.port"
+              (ngModelChange)="validatePort()"
+              min="1"
+              max="65535"
+              #portField="ngModel"
+              name="port"
+            />
+          </div>
+          <small *ngIf="portField.invalid" class="text-danger">
+            <span *ngIf="portField.errors?.['required']"
+              >Port is required.</span
+            >
+            <span *ngIf="portField.errors?.['min']"
+              >Port must be at least 1.</span
+            >
+            <span *ngIf="portField.errors?.['max']"
+              >Port must be less than or equal to 65535.</span
+            >
+          </small>
+        </fieldset>
+      </div>
+
+      <div class="field-set pt-2" *ngIf="data.type == 'humidity'">
+        <fieldset class="border rounded-3 p-3">
+          <legend class="connectivity-details float-none w-auto px-2">
+            Threshold Values
+          </legend>
+          <div class="url-content d-flex">
+            <div class="col-4 p-0">
+              <span>Temperature</span>
+            </div>
+            <div class="dropdown">
+              <button
+                class="btn-drop dropdown-toggle"
+                id="temperatureDropdownButton"
+                [(ngModel)]="tempcompview"
+                type="button"
+                id="dropdownMenuButton"
+                data-toggle="dropdown"
+                aria-haspopup="true"
+                aria-expanded="false"
+              >
+                {{ tempcompview }}
+              </button>
+              <div
+                class="dropdown-menu"
+                aria-labelledby="temperatureDropdownButton"
+              >
+                <a
+                  class="dropdown-item"
+                  (click)="selecttemperature(option)"
+                  *ngFor="let option of dropdownOptions"
+                  >{{ option.display }}</a
+                >
+              </div>
+            </div>
+            <input
+              type="text"
+              class="input-field-id"
+              [(ngModel)]="data.editData.temperatureThreshold"
+            />
+          </div>
+          <div class="username-content d-flex pt-2">
+            <div class="col-4 p-0">
+              <span>Humidity</span>
+            </div>
+            <div class="dropdown">
+              <button
+                class="btn-drop dropdown-toggle"
+                id="humidityDropdownButton"
+                [(ngModel)]="humiditycompview"
+                type="button"
+                id="humidityDropdownButton"
+                data-toggle="dropdown"
+                aria-haspopup="true"
+                aria-expanded="false"
+              >
+                {{ humiditycompview }}
+              </button>
+              <div
+                class="dropdown-menu"
+                aria-labelledby="humidityDropdownButton"
+              >
+                <a
+                  class="dropdown-item"
+                  (click)="selecthumdity(option)"
+                  *ngFor="let option of dropdownOptions"
+                  >{{ option.display }}</a
+                >
+              </div>
+            </div>
+            <input
+              type="text"
+              class="input-field-id"
+              [(ngModel)]="data.editData.humidityThreshold"
+            />
+          </div>
+        </fieldset>
+      </div>
+
+      <div class="field-set pt-2" *ngIf="data.type == 'camera'">
+        <fieldset class="border rounded-3 p-3">
+          <legend class="connectivity-details float-none w-auto px-2">
+            Details
+          </legend>
+          <div class="row pb-2">
+            <div class="col-6">
+              <input
+                type="radio"
+                id="type1"
+                name="connectionType"
+                value="Onvif"
+                [(ngModel)]="data.editData.type"
+              />
+              <label class="boxhead pl-1" for="ethernet">ONVIF</label>
+            </div>
+            <div class="col-6">
+              <input
+                type="radio"
+                id="type2"
+                name="connectionType"
+                value="Api"
+                [(ngModel)]="data.editData.type"
+              />
+              <label class="boxhead pl-1" for="RTU">API</label>
+            </div>
+           
+          </div>
+
+          <div *ngIf="data.editData.type == 'Onvif'">
+            <div class="col-12 p-0 d-flex">
+              <span class="pr-3">PTZ model</span>
+              <div class="col-6">
+                <input
+                  type="radio"
+                  name="model"
+                  [value]="true"
+                  [(ngModel)]="data.editData.ptz"
+                />
+                <label class="boxhead pl-1 pr-4" for="yes">Yes</label>
+                <input
+                  type="radio"
+                  name="model"
+                  [value]="false"
+                  [(ngModel)]="data.editData.ptz"
+                />
+                <label class="boxhead pl-1" for="no">No</label>
+              </div>
+            </div>
+          </div>
+
+          <div *ngIf="data.editData.type == 'Api' || data.editData.type=='Onvif' && data.editData.ptz == false">
+            <div class="col-12 p-0 d-flex">
+              <span class="pr-5">Zoom</span>
+              <div class="col-6">
+                <input
+                  type="radio"
+                  name="zoom"
+                  [value]="true"
+                  [(ngModel)]="data.editData.zoom"
+                />
+                <label class="boxhead pl-1 pr-4" for="yes">Yes</label>
+                <input
+                  type="radio"
+                  name="zoom"
+                  [value]="false"
+                  [(ngModel)]="data.editData.zoom"
+                />
+                <label class="boxhead pl-1" for="no">No</label>
+              </div>
+            </div>
+          </div>
+
+          <div class="url-content">
+            <div class="d-flex">
+              <div class="col-4 p-0">
+                <span>Channel No</span>
+              </div>
+              <input type="number" class="input-field-id" [(ngModel)]="data.editData.channel"/>
+            </div>
+            <div class="d-flex pt-2">
+              <div class="col-4 p-0">
+                <span>Username</span>
+              </div>
+              <input
+                type="text"
+                class="input-field-id"
+                [(ngModel)]="data.editData.username"
+              />
+            </div>
+          </div>
+
+          <div class="username-content d-flex pt-2">
+            <div class="col-4 p-0">
+              <span>Password</span>
+            </div>
+            <input
+              type="text"
+              class="input-field-id"
+              [(ngModel)]="data.editData.password"
+            />
+          </div>
+        </fieldset>
+      </div>
+
+    
+    
+              <div class="actionbtn pt-3 pb-3 d-flex">
+        <button
+          class="savebtn"
+          [disabled]="!isIpValid || portField.invalid"
+          (click)="savebtn()"
+        >
+          Save
+        </button>
+        <button class="cancelbtn" [mat-dialog-close]="true">Cancel</button>
+      </div>
+    </div>
+  </div>
+</div>

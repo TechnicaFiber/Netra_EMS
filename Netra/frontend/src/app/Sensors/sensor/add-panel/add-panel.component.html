@@ -1,0 +1,193 @@
+<div class="container">
+    <div class="row">
+        <div class="col-12 ">
+             <div class="title">
+                <div class="heading pt-2">
+                    <span>Add Panels and Sensors</span>
+                </div>
+                <button class="close-icon " [mat-dialog-close]="true" >
+                    <img src="../../../assets/closeicon_blue.png" alt="" class="closeimg" >
+                </button>
+
+            </div>
+        </div>
+       
+<div class="col-12">
+    <mat-stepper linear #stepper>
+        <mat-step [stepControl]="firstFormGroup">
+            <form [formGroup]="firstFormGroup">
+                <ng-template matStepLabel>Panel Details</ng-template>
+                <div *ngIf="!isPanelSelected && !isSensorSelected" class="condition" >
+                    <div>
+                        Do we have a Panel to add or Sensor ?
+                    </div>
+                    <div class="d-flex p-0 pt-2">
+                      <div>
+                        <button class="btn-class" (click)="selectPanel()"> Panel </button>
+                      </div> 
+                      <div class="pl-3">
+                          <button class="btn-class"  (click)="selectSensor()">Sensor</button>
+                      </div>
+                    </div>
+                </div>
+                <div class="col-6 main">
+                    <div *ngIf="isPanelSelected">
+                       
+                        <div class="field pt-2">
+                            <div class="boxhead">
+                                Name of the Panel
+                                <label class="starlabel">*</label>
+                               </div>
+                               <div>
+                                <input type="text" formControlName="name">
+                               </div>
+                               <div class="error-message text-danger" 
+                               *ngIf="firstFormGroup.get('name')?.touched && firstFormGroup.get('name')?.invalid">
+                              Enter valid name
+                          </div>
+                        </div>
+
+<!-- Vendor Dropdown -->
+<div class="col-12 p-0 mt-1">
+  <div class="boxhead">
+   Vendor Name  <label class="starlabel">*</label>
+  </div>
+  <select class="form-select" formControlName="vendorName" (change)="onVendorChange()">
+    <option value="" disabled selected>Select Vendor</option>
+    <option *ngFor="let vendor of vendorNames" [value]="vendor">{{ vendor }}</option>
+  </select>
+  <div class="error-message text-danger"
+       *ngIf="firstFormGroup.get('vendorName')?.touched && firstFormGroup.get('vendorName')?.invalid">
+    Vendor Name is required
+  </div>
+</div>
+
+<!-- Model Dropdown -->
+<div class="col-12 p-0 mt-1">
+  <div class="boxhead">
+   Model Number<label class="starlabel">*</label>
+  </div>
+  <select class="form-select w-100" formControlName="model" [disabled]="!filteredModels.length">
+    <option value="" disabled selected>Select Model</option>
+    <option *ngFor="let model of filteredModels" [value]="model">{{ model }}</option>
+  </select>
+  <div class="error-message text-danger"
+  *ngIf="firstFormGroup.get('model')?.touched && firstFormGroup.get('model')?.invalid">
+Model Number is required
+</div>
+</div>
+
+                        <div class="field pt-2">
+                            <div class="boxhead">
+                                Slave ID<label class="starlabel">*</label>
+                               </div>
+                               <div>
+                                <input type="number" formControlName="slaveId">
+                               </div>
+                               <div class="error-message text-danger" 
+                               *ngIf="firstFormGroup.get('slaveId')?.touched && firstFormGroup.get('slaveId')?.invalid">
+                              Enter valid slaveId
+                          </div>
+                        </div>
+                        <div class="field pt-2">
+                            <div class="boxhead">
+                                Max No of Loops supported<label class="starlabel">*</label>
+                            </div>
+                            <div>
+                                <input type="number" formControlName="totalloopcard"> 
+                            </div>
+                            <div class="col-12 message p-0">
+                                <div class="error-message text-danger" 
+                                     *ngIf="firstFormGroup.get('totalloopcard')?.hasError('min') && firstFormGroup.get('totalloopcard')?.touched">
+                                    Loop Card should be at least 1
+                                </div>
+                                <div class="error-message text-danger" 
+                                     *ngIf="firstFormGroup.get('totalloopcard')?.hasError('max') && firstFormGroup.get('totalloopcard')?.touched">
+                                    Loop Card should not exceed 4
+                                </div>
+                                <div class="error-message text-danger" 
+                                     *ngIf="firstFormGroup.get('totalloopcard')?.hasError('required') && firstFormGroup.get('totalloopcard')?.touched">
+                                    Total Loop Card is required
+                                </div>
+                            </div>
+                        </div>   
+
+                          
+
+                        
+
+                    </div>
+                    <div *ngIf="isSensorSelected || isPanelSelected">
+
+                        <div class="field pt-2">
+                            <div class="boxhead">
+                                IP Address<label class="starlabel">*</label>
+                               </div>
+                               <div>
+                                <input id="ipAddress" type="text" formControlName="ipAddress"(keypress)="restrictIpInput($event)">
+                               </div>
+    
+                               <div class="col-12 message p-0 d-flex">
+                                <div class="error-message text-danger" *ngIf="firstFormGroup.get('ipAddress')?.hasError('invalidIP') && firstFormGroup.get('ipAddress')?.touched">
+                                 Invalid IP address.
+                                </div>
+                              </div>
+                        </div>
+                      
+                        <div class="field pt-2">
+                            <div class="boxhead">
+                                Port Number<label class="starlabel">*</label>
+                               </div>
+    
+                               <div>
+                                <input type="number" formControlName="port" (keypress)="restrictIpInput($event)">
+                               </div>
+                               <div class="error-messages text-danger"
+                               *ngIf="firstFormGroup.get('port')?.hasError('required') && firstFormGroup.get('port')?.touched">
+                            Port cannot be Empty
+                          </div>
+                          <div class="error-messages text-danger"
+                               *ngIf="firstFormGroup.get('port')?.hasError('min') && firstFormGroup.get('port')?.touched">
+                            Port number cannot be less than 1.
+                          </div>
+                          <div class="error-messages text-danger"
+                               *ngIf="firstFormGroup.get('port')?.hasError('max') && firstFormGroup.get('port')?.touched">
+                            Port number cannot exceed 65535.
+                          </div>
+                          
+                         
+                         
+                        </div>
+                          
+                    </div>
+                </div>
+                <div class="row ml-3">
+          <button  *ngIf=" isSensorSelected" class="btn-class" (click)="onNextClick(stepper)" mat-button matStepperNext>Next</button>
+          <button *ngIf="isPanelSelected" (click)="onSaveButtonClick(stepper)" class="btn-class"  >Save</button>
+
+                </div>
+
+
+          
+            </form>
+        </mat-step>
+    
+        <mat-step >
+            <ng-template matStepLabel>Sensors</ng-template>
+          <div>
+            <app-add-device [panelData]="panelData" (confirmData)="onAddDeviceConfirm($event)" (confirmsensorData)="handleSensorData($event)"></app-add-device>
+          <div class="row ml-4">
+            <button class="btn-class"   matStepperPrevious>Back</button>
+            <button class="btn-class ml-2" *ngIf="isSensorSelected" (click)="saveAll()" >Save</button>
+
+          </div>
+
+          </div> 
+        
+        </mat-step>
+      </mat-stepper>
+</div>
+ 
+
+    </div>
+</div>

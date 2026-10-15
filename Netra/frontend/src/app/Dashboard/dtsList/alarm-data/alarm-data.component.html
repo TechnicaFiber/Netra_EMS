@@ -1,0 +1,72 @@
+<div #popupContainer class="popup-container" (mousedown)="onBringToFront()">
+  <mat-dialog-content>
+    <!-- Sensor data section -->
+      <div class="closebtndiv ">
+            <button class="close-icon"  [mat-dialog-close]="true">
+                <img src="../../../assets/closeicon_blue.png" alt="" class="closeimg" >
+            </button>
+        </div>
+    <ng-container *ngIf="data.sensorData">
+      <p class="alarmdata">
+        Sensor Type:
+        {{
+          data.type
+            ? data.type.charAt(0).toUpperCase() + data.type.slice(1)
+            : 'N/A'
+        }}
+      </p>
+      
+      <p class="alarmdata">Sensor Name: {{ data.sensorData.name || 'N/A' }}</p>
+    </ng-container>
+
+<!--     
+    <ng-container  *ngIf="!data.sensorData">
+      <p class="alarmdata">
+        Temperature: 
+        {{ data.alarmValue !== null && data.alarmValue !== undefined ? (data.alarmValue + ' °C') : 'N/A' }}
+      </p>
+      <p class="alarmdata">
+        Zone: {{ data.zoneName || 'N/A' }}
+      </p>
+    </ng-container> -->
+
+    <ng-container *ngIf="!data.sensorData">
+
+  <!-- FIBRE BREAK ALARM -->
+  <ng-container *ngIf="data.alarmType === 'Fibre Break'; else normalAlarm">
+
+    <p class="alarmdata red-text">
+      Alarm Type: Fiber Break
+    </p>
+
+    <p class="alarmdata">
+      DTS Name: {{ data.dtsName || 'N/A' }}
+    </p>
+
+    <p class="alarmdata">
+      Channel Name: {{ data.channelName || 'N/A' }}
+    </p>
+
+    <p class="alarmdata">
+     Alarm Position: {{ data.alarmPosition }} m
+    </p>
+
+  </ng-container>
+
+  <!-- NORMAL ALARM -->
+  <ng-template #normalAlarm>
+    <p class="alarmdata">
+      Temperature: 
+      {{ data.alarmValue !== null && data.alarmValue !== undefined ? (data.alarmValue + ' °C') : 'N/A' }}
+    </p>
+
+    <p class="alarmdata">
+      Zone: {{ data.zoneName || 'N/A' }}
+    </p>
+  </ng-template>
+
+</ng-container>
+
+   
+  </mat-dialog-content>
+</div>

@@ -1,0 +1,78 @@
+<mat-drawer-container class="usermanagement">
+  <div class="container-fluid pl-0 layout-row">
+
+    <div class="sidebar" [class.collapsed]="!sidebarOpen">
+      <app-dts-side-panel (sidebarToggled)="onSidebarToggled($event)"></app-dts-side-panel>
+    </div>
+
+    <div class="main">
+      <div class="userheader">
+        <app-dts-header [pageTitle]="currentTab"></app-dts-header>
+        <div class="container-fluid shadow bg-white rounded ml-1">
+
+          <div class="row pt-2 pr-0">
+            <div class="col-8 pl-3">
+              <h3 class="heading">Live Crowd Count</h3>
+            </div>
+            <div class="col-4 mr-0 btn">
+              <span class="live-dot" [ngClass]="isConnected ? 'connected' : 'disconnected'"></span>
+              <span class="live-label">{{ isConnected ? 'Live' : 'Disconnected' }}</span>
+            </div>
+          </div>
+
+          <div class="roomsdata">
+            <div class="empty-state" *ngIf="rooms.length === 0">
+              No rooms configured yet. Add rooms and cameras from "Add Room & Camera" first.
+            </div>
+
+            <div class="room-card" *ngFor="let room of rooms">
+              <div class="room-title-row">
+                <span class="room-title">{{ room.name }}</span>
+              </div>
+
+              <table class="counttable">
+                <thead>
+                  <tr>
+                    <th class="headercell">Camera</th>
+                    <th class="headercell">IP Address</th>
+                    <th class="headercell">In</th>
+                    <th class="headercell">Out</th>
+                    <th class="headercell">Occupancy</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let camera of room.cameras" [ngClass]="{ 'inactive-row': !camera.active }">
+                    <td>{{ camera.name }}</td>
+                    <td>{{ camera.ip }}</td>
+                    <td class="incell">{{ camera.in }}</td>
+                    <td class="outcell">{{ camera.out }}</td>
+                    <td>{{ camera.occupancy }}</td>
+                  </tr>
+                </tbody>
+                <tfoot>
+                  <tr class="totalrow">
+                    <td colspan="2">Room Total
+                      <span class="room-base" *ngIf="room.baseSet">(Set occupancy: {{ room.base }})</span>
+                    </td>
+                    <td class="incell">{{ room.totalIn }}</td>
+                    <td class="outcell">{{ room.totalOut }}</td>
+                    <td>{{ room.totalOccupancy }}</td>
+                  </tr>
+                </tfoot>
+              </table>
+            </div>
+          </div>
+
+          <div class="reset-row">
+            <span class="reset-error" *ngIf="resetError">{{ resetError }}</span>
+            <button type="button" class="reset-btn" [disabled]="resetting || rooms.length === 0" (click)="resetCounts()">
+              {{ resetting ? 'Resetting...' : 'Reset Count' }}
+            </button>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+  </div>
+</mat-drawer-container>

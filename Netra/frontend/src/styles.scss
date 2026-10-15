@@ -1,0 +1,47 @@
+/* Global Reset */
+html, body {
+  height: 100%;
+  margin: 0;
+  font-family: Roboto, "Helvetica Neue", sans-serif;
+  background: #f5f7fa;
+}
+
+/* FIXED DESIGN WIDTH */
+app-root {
+  display: block;
+  max-width: 3840px;   /* Design width */
+    min-width: 1366px;
+  margin: 0 auto;      /* Center */
+  // background: #ffffff;
+  min-height: 100vh;
+  // box-shadow: 0 0 10px rgba(0,0,0,0.08);
+}
+
+/* Dropdown scroll */
+.dropdown-menu {
+  max-height: 13vh !important;
+  overflow: auto;
+  scroll-behavior: smooth;
+}
+
+.dropdown-menu::-webkit-scrollbar {
+  width: 8px;
+}
+
+.dropdown-menu::-webkit-scrollbar-thumb {
+  background-color: lightgray;
+  border-radius: 10px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+.mat-drawer-content {
+  overflow: hidden !important;
+  // height: 100% !important;
+  display: flex;
+  flex-direction: column;
+}
+
+.mat-drawer-container {
+  height: 100vh;
+  overflow: hidden;
+}

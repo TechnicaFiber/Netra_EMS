@@ -1,0 +1,209 @@
+<mat-drawer-container class="usermanagement">
+  <div class="container-fluid pl-0 layout-row">
+
+    <div class="sidebar" [class.collapsed]="!sidebarOpen">
+      <app-dts-side-panel (sidebarToggled)="onSidebarToggled($event)"></app-dts-side-panel>
+    </div>
+
+    <div class="main">
+      <div class="userheader">
+        <app-dts-header [pageTitle]="currentTab"></app-dts-header>
+        <div class="container-fluid shadow bg-white rounded ml-1">
+
+          <div class="row pt-2 pr-0">
+            <div class="col-7 pl-3">
+              <h3 class="heading">Add Room & Camera</h3>
+            </div>
+            <div class="col-5 mr-0 btn">
+              <span class="room-count pr-3">{{ rooms.length }}/15 Rooms</span>
+              <button class="addbtn" (click)="addRoom()" [disabled]="rooms.length >= 15">
+                <img src="../../../assets/plusicon.png" class="plusicon" alt="">Add Room</button>
+            </div>
+          </div>
+
+          <div class="roomsdata">
+            <div class="empty-state calib-error" *ngIf="loadError">
+              {{ loadError }}
+            </div>
+            <div class="empty-state" *ngIf="rooms.length === 0">
+              No rooms added yet. Click "Add Room" to get started.
+            </div>
+
+            <fieldset class="room-card" *ngFor="let room of rooms; let i = index">
+              <legend class="room-legend">
+                <span>Room {{ i + 1 }}</span>
+                <button class="removeroombtn" (click)="removeRoom(i)">
+                  <img src="../../../assets/deleteuser.svg" class="usericons pr-1" alt="">Remove Room
+                </button>
+              </legend>
+
+              <div class="row">
+                <div class="col-5">
+                  <div class="field pt-2">
+                    <label class="boxhead">Room Name</label>
+                    <input type="text" class="input-field-id" placeholder="e.g. Main Entrance"
+                      [(ngModel)]="room.name" name="roomName{{ i }}">
+                  </div>
+                </div>
+                <div class="col-4">
+                  <div class="field pt-2">
+                    <label class="boxhead">Number of Cameras</label>
+                    <select class="input-field-id" [(ngModel)]="room.cameraCount" name="cameraCount{{ i }}"
+                      (ngModelChange)="onCameraCountChange(room)">
+                      <option [value]="1">1</option>
+                      <option [value]="2">2</option>
+                      <option [value]="3">3</option>
+                      <option [value]="4">4</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+
+              <div class="row">
+                <div class="col-9">
+                  <div class="field pt-2">
+                    <label class="boxhead">People already inside this room</label>
+                    <div class="occ-row">
+                      <input type="number" min="0" step="1" class="input-field-id occ-input"
+                        [placeholder]="occupancyPlaceholder(room)"
+                        [(ngModel)]="room.occupancyDraft" name="occupancy{{ i }}">
+                      <button type="button" class="occbtn"
+                        [disabled]="!occupancyValid(room) || room.settingOccupancy" (click)="setOccupancy(room)">
+                        {{ room.settingOccupancy ? 'Setting...' : 'Set Occupancy' }}</button>
+                    </div>
+                    <div class="occ-current" *ngIf="hasOccupancy(room)">Currently set: {{ currentOccupancy[room.roomId] }}</div>
+                    <div class="occ-hint">Sets the room total to this number and resets IN / OUT to 0. Use it when
+                      people are already inside before counting starts.</div>
+                    <div class="occ-msg" [class.occ-msg-error]="room.occupancyMsgIsError" *ngIf="room.occupancyMsg">
+                      {{ room.occupancyMsg }}</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="camera-list-header pt-3 d-flex">
+                <span class="camera-list-title">Cameras ({{ room.cameras.length }}/{{ room.cameraCount }})</span>
+                <button class="addcamerabtn" (click)="startAddCamera(room)"
+                  *ngIf="!isEditingCamera(room) && room.cameras.length < room.cameraCount">
+                  <img src="../../../assets/plusicon.png" class="plusicon" alt="">Add Camera</button>
+              </div>
+
+              <!-- Already-saved cameras: a compact list, not an open form -->
+              <div class="camera-list pt-1" *ngIf="!isEditingCamera(room)">
+                <div class="empty-camera-state" *ngIf="room.cameras.length === 0">
+                  No cameras added yet.
+                </div>
+                <div class="camera-row" *ngFor="let camera of room.cameras; let j = index">
+                  <span class="camera-row-name">{{ camera.name || ('Camera ' + (j + 1)) }}</span>
+                  <span class="camera-row-ip">{{ camera.ip }}<span *ngIf="camera.port">:{{ camera.port }}</span></span>
+                  <span class="camera-row-actions">
+                    <!-- Configure Line is switched off: counting lines are set only in the AI program -->
+                    <button class="iconbtn" (click)="startEditCamera(room, j)" title="Edit">
+                      <img src="../../../assets/useredit.svg" class="usericons" alt="">
+                    </button>
+                    <button class="iconbtn" (click)="deleteCamera(room, j)" title="Delete">
+                      <img src="../../../assets/deleteuser.svg" class="usericons" alt="">
+                    </button>
+                  </span>
+                </div>
+              </div>
+
+              <!-- Add/Edit form -- only ONE camera open at a time, for the whole page.
+                   Picks from your already-registered Netra cameras instead of
+                   re-typing IP/credentials -- those live only in Camera/
+                   CameraDetails, never duplicated here. -->
+              <fieldset class="camera-card pt-1" *ngIf="isEditingCamera(room)">
+                <legend class="camera-legend">{{ room.editingIndex === -1 ? 'Add Camera' : 'Edit Camera' }}</legend>
+
+                <div class="row">
+                  <div class="col-6">
+                    <div class="field pt-2">
+                      <label class="boxhead">Camera</label>
+                      <select class="input-field-id" [(ngModel)]="room.draftCameraId" name="draftCameraId{{ i }}">
+                        <option [ngValue]="null" disabled>Select a camera...</option>
+                        <option *ngFor="let cam of unassignedCameras(room)" [ngValue]="cam.id">
+                          {{ cam.name }} ({{ cam.ip }}{{ cam.port ? ':' + cam.port : '' }})
+                        </option>
+                      </select>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="actionbtn pt-2 pb-1 d-flex">
+                  <button class="savebtn" [disabled]="room.draftCameraId == null" (click)="saveCameraDraft(room)">Save</button>
+                  <button class="cancelbtn" (click)="cancelCameraDraft(room)">Cancel</button>
+                </div>
+              </fieldset>
+
+              <div class="actionbtn pt-3 pb-3 d-flex">
+                <button class="savebtn" (click)="saveRoom(room, i)">Save Room</button>
+                <button class="cancelbtn" (click)="cancelRoom(room, i)">Cancel</button>
+              </div>
+            </fieldset>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Line calibration overlay -- one frame (not a live stream), click 2 points -->
+  <div class="calib-overlay" *ngIf="calibrating">
+    <div class="calib-panel">
+      <div class="calib-header">
+        <span>Configure Line{{ calibrating.name ? ' - ' + calibrating.name : '' }}</span>
+        <button class="closebtn" (click)="closeCalibration()">&#10005;</button>
+      </div>
+
+      <div class="calib-body">
+        <div class="calib-status" *ngIf="calibLoading">Loading snapshot...</div>
+        <div class="calib-status calib-error" *ngIf="calibError">{{ calibError }}</div>
+
+        <div class="calib-image-wrap" *ngIf="snapshotUrl">
+          <img #calibImg [src]="snapshotUrl" class="calib-image" alt="camera snapshot"
+            (click)="onImageClick($event, calibImg)" (load)="onCalibImageLoad()">
+          <div class="calib-dot" *ngFor="let pt of calibPoints"
+            [style.left.%]="pt.x * 100" [style.top.%]="pt.y * 100"></div>
+          <div class="calib-line" *ngIf="calibPoints.length === 2" [ngStyle]="lineStyle(calibImg)"></div>
+          <!-- arrows: from the middle of the line towards the IN side (the other side is OUT) -->
+          <svg class="calib-arrow-layer" [attr.width]="calibImg.clientWidth" [attr.height]="calibImg.clientHeight">
+            <ng-template #arrowTpl let-a let-cls="cls">
+              <line [attr.x1]="a.sx" [attr.y1]="a.sy" [attr.x2]="a.tx" [attr.y2]="a.ty" class="arrow-shaft" [ngClass]="cls"></line>
+              <polygon [attr.points]="a.head" class="arrow-head" [ngClass]="cls"></polygon>
+              <text [attr.x]="a.inX" [attr.y]="a.inY" class="arrow-label" [ngClass]="cls" text-anchor="middle">IN</text>
+              <text [attr.x]="a.outX" [attr.y]="a.outY" class="arrow-label arrow-label-out" [ngClass]="cls" text-anchor="middle">OUT</text>
+            </ng-template>
+            <ng-container *ngIf="savedLine && calibPoints.length === 0">
+              <ng-container *ngIf="arrowGeom(calibImg, savedLine.p1, savedLine.p2, savedLine.invert) as a">
+                <ng-container *ngTemplateOutlet="arrowTpl; context: { $implicit: a, cls: 'saved' }"></ng-container>
+              </ng-container>
+            </ng-container>
+            <ng-container *ngIf="calibPoints.length === 2">
+              <ng-container *ngIf="arrowGeom(calibImg, calibPoints[0], calibPoints[1], calibInvert) as a">
+                <ng-container *ngTemplateOutlet="arrowTpl; context: { $implicit: a, cls: 'fresh' }"></ng-container>
+              </ng-container>
+            </ng-container>
+          </svg>
+          <!-- the line already saved: shown until the first click of a new line -->
+          <div class="calib-line calib-line-saved" *ngIf="savedLine && calibPoints.length === 0" [ngStyle]="savedLineStyle(calibImg)"></div>
+        </div>
+
+        <p class="calib-hint" *ngIf="snapshotUrl">
+          <ng-container *ngIf="savedLine && calibPoints.length === 0">The blue line is the line saved now. </ng-container>
+          <ng-container *ngIf="savedLine && calibPoints.length === 0 || calibPoints.length === 2">The arrow points to the IN side{{ calibPoints.length === 2 ? ' (tick "Invert IN / OUT" to flip it)' : '' }}. </ng-container>
+          Click two points on the image to mark the counting line ({{ calibPoints.length }}/2 placed).
+          <ng-container *ngIf="savedLine && calibPoints.length === 0">Your first click removes the blue line so you can draw a new one.</ng-container>
+        </p>
+      </div>
+
+      <div class="actionbtn calib-actions pb-1 d-flex">
+        <label class="invert-toggle">
+          <input type="checkbox" [(ngModel)]="calibInvert" name="calibInvert"> Invert IN / OUT
+        </label>
+        <button class="cancelbtn" (click)="resetCalibPoints()" [disabled]="calibPoints.length === 0">Reset Points</button>
+        <button class="savebtn" [disabled]="calibPoints.length !== 2" (click)="saveCalibration()">Save Line</button>
+        <button class="cancelbtn" (click)="closeCalibration()">Cancel</button>
+      </div>
+    </div>
+  </div>
+</mat-drawer-container>

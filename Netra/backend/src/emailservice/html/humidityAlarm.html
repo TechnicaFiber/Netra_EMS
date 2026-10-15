@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Humidity Sensor Alarm Notification</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 40px; background-color: #f4f4f4; color: #333; }
+    .container { background-color: #fff; padding: 20px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+    .header { background-color: #0078D7; color: white; padding: 10px; text-align: center; border-radius: 8px 8px 0 0; }
+    .content { margin-top: 20px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>New Humidity Sensor Alarm Triggered</h1>
+    </div>
+    <div class="content">
+      <p>A humidity sensor alarm has been triggered with the following details:</p>
+      <ul>
+        <p>Sensor Name: {{sensorName}}</p>
+        <p>Alalrm Type: {{alarmType}}</p>
+        <p>Value: {{alarmValue}} °C</p>
+      </ul>
+      <p>Please take the necessary action to address this alarm.</p>
+    </div>
+  </div>
+</body>
+</html>

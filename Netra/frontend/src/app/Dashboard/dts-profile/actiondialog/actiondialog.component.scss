@@ -1,0 +1,65 @@
+  // Action
+  .field input, select, textarea {
+    line-height: 26px;
+    padding: 8px 16px;
+    padding-bottom: 2px;
+    width: 100%;
+    border: unset;
+    border-radius: 3px;
+    background-color: #ffffff;
+    box-shadow: rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px,
+      rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(60, 66, 87, 0.16) 0px 0px 0px 1px,
+      rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px,
+      rgba(0, 0, 0, 0) 0px 0px 0px 0px;
+    justify-content: right;  
+    font-size: 12px;
+    margin-bottom: 12px;
+  }
+  .button{
+    float:right;
+    justify-content:space-between;
+  }
+  .btn-save{
+    border:1px solid #22304A;
+    background-color: #ffffff;
+    color: black;
+    font-weight: 400;
+    border-radius: 10px;
+  }
+.boxhead{
+font-size: 12px;
+font-weight: 500;
+  }
+  .drop-down{
+    border: 1px solid black;
+    font-size: 12px;
+    margin-bottom: 12px;
+  }
+  .drop-down-option{
+    font-size: 12px;
+  }
+  .close-icon {
+    background-color: #F4F7FE;
+    width: 30px;
+    height:30px;
+    margin-right: 0%;
+    display: flex;
+    border-color: transparent;
+    border-radius: 8px;
+    justify-content: center;
+  }
+  .closeimg {
+    width: 25px;
+    height: 25px;
+  }
+  .closebtndiv{
+  padding-left: 0;
+  padding-right: 10px;
+  }
+  .first-heading{
+    justify-content: space-between;
+  }
+  .error-text{
+    color: red;
+    font-size: 10px;
+  }

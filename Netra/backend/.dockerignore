@@ -1,0 +1,13 @@
+# Ignore node_modules directory
+node_modules
+
+# Ignore docker-compose.yml file
+docker-compose.yml
+
+# Other common files/directories to ignore
+.git
+.gitignore
+.DS_Store
+npm-debug.log
+yarn-error.log
+*.swp

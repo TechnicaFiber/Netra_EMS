@@ -1,0 +1,54 @@
+
+
+    .maindiv {
+        position: relative;
+        width: 100%; 
+        height: 90vh; 
+    }
+
+   
+    
+    .logoimage {
+        height: 100vh;
+        min-width: 850px;
+       
+    }
+
+    .overlapimg{
+        position: absolute;
+        top: 45%;
+        left: 50%;
+        transform: translate(-20%, -50%);
+        width: 420px;
+        height: 420px;
+    }
+    .text-container {
+        position: absolute;
+        top: 85%; 
+        left: 70%;
+        transform: translateX(-50%);
+        text-align: center;
+        color: white; 
+        font-size: 45px;
+    }
+    .para{
+        left:60%;
+        position: absolute;
+        top: 90%; 
+        transform: translateX(-25%);
+        text-align: center;
+        color: white; 
+        font-size: 14px;
+    }
+    .texted{
+        left:65%;
+        position: absolute;
+        bottom: -10%; 
+        transform: translateX(-25%);
+        text-align: center;
+        color: white; 
+        font-size: 12px; 
+    }
+    .texted p {
+        margin-right: 30px; 
+    }

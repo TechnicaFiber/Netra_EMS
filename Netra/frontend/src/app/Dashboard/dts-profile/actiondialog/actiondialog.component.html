@@ -1,0 +1,47 @@
+ <!-- Action -->
+ <div class="container pt-2">
+    <div class="row">
+<div class="col-12">
+  <div class="first-heading d-flex">
+    <h2 class="pl-3 pt-2">Actions</h2>
+    <div class="closebtndiv col-1 pt-2 ">
+      <button class="close-icon" [mat-dialog-close]="true">
+          <img src="../../../assets/closeicon_blue.png" alt="" class="closeimg" >
+      </button>
+  </div>
+  </div>
+    <div class="field">
+        <label for="zoneInput" class="boxhead">Zone</label>
+       <input type="text" id="zoneInput" disabled class="input-field-id" [(ngModel)]="receiveddata">
+    </div>
+     
+      <div class="field" *ngIf="action==='Escalate'">
+        <label for="zoneInput1" class="boxhead">Person Assigned To</label>
+        <mat-select class="drop-down" id="zoneInput1"  [(ngModel)]="selectedpersonId"
+     
+         (selectionChange)="onPersonSelctionChange($event)">
+            <mat-option class="drop-down-option" *ngFor="let person of persons"  [value]="person.id">{{ person.userName }}</mat-option>
+        </mat-select>
+        <div class="error-text" *ngIf="isSaveAttempted && !selectedpersonId">
+          Please select a person to assign.
+        </div>
+    </div>
+    
+      <div class="field">
+        <label class="boxhead">Action Taken</label>
+        <input type="text" disabled [(ngModel)]="action">
+      </div>
+      <div class="field">
+        <label class="boxhead">Add Comments</label>
+        <div class="comment">
+            <textarea class=""[(ngModel)]="comment"></textarea>
+        </div>
+      </div>
+      <div class="button pb-2">
+        <button class="btn-save" (click)="savebtn()">Save</button>
+      </div>
+</div>
+        
+
+    </div>
+</div>

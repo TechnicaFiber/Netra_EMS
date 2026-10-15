@@ -1,0 +1,233 @@
+.field input,
+.dropdown {
+    height: 40px;
+    padding: 8px 16px;
+    width: 100%;
+    border: unset;
+    border-radius: 3px;
+    background-color: rgb(255, 255, 255);
+    box-shadow: rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px,
+        rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(60, 66, 87, 0.16) 0px 0px 0px 1px,
+        rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px,
+        rgba(0, 0, 0, 0) 0px 0px 0px 0px;
+    justify-content: right;
+    font-size: 12px;
+    margin-bottom: 12px; 
+    color:#2B3674;
+}
+.heading{
+  display: flex;
+  font-size: 18px;
+  color: #364045;
+  margin-top: 6px;
+  margin-left: 15px;
+}
+
+.close-icon {
+  background-color: #F4F7FE;
+  width: 30px;
+  height: 30px;
+  margin-right: 0%;
+  display: flex;
+  border-color: transparent;
+  justify-content: center;
+  align-self: flex-end;
+  position: absolute;
+  top: 0;
+  right: 0;
+}
+  .closeimg {
+    width: 25px;
+    height: 25px;
+  }
+  .addbtn{
+    background-color: #22304A;
+    border-radius: 16px;
+    border: 1px solid #FFF;
+    width: 190px;
+    height: 54px;
+    padding: 8px 12px;
+    justify-content: center;
+    align-items: center;
+    color: #fff;
+    margin-right: 10px;
+    font-size: 14px;
+  }
+  .closebtn{
+    background-color: #fff;
+    border-radius: 16px;
+    border: 1px solid #22304A;
+    width: 190px;
+    height: 54px;
+    padding: 8px 12px;
+    justify-content: center;
+    align-items: center;
+    color: black;
+        font-size: 14px;
+
+  }
+  .plusicon{
+    padding-right: 5px;
+  }
+  .field input[type="file"] {
+    display: none;
+}
+
+.field label[for="fileInput"] {
+    height: 40px;
+    padding: 8px 16px;
+    width: 100%;
+    border: unset;
+    border-radius: 3px;
+    background-color: rgb(255, 255, 255);
+    box-shadow: rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px,
+        rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(60, 66, 87, 0.16) 0px 0px 0px 1px,
+        rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px,
+        rgba(0, 0, 0, 0) 0px 0px 0px 0px;
+    justify-content: right;
+    font-size: 12px;
+    color:#2B3674;
+    cursor: pointer; 
+}
+.toggle-switch {
+  top: 3px;
+  font-size: 0.4em;
+  appearance: none;
+  -moz-appearance: none;
+   width: 6em;
+  height: 3em;
+  border-radius: 3em;
+  background-color: #8080806b;
+  outline: 0;
+  cursor: pointer;
+  transition: background-color 0.09s ease-in-out;
+  position: relative;
+}
+
+.toggle-switch:checked {
+  background-color: #000000;
+}
+
+.toggle-switch:after {
+  content: "";
+  width: 3em;
+  height: 3em;
+  background-color: #ffffff;
+  border-radius: 3em;
+  position: absolute;
+  transform: scale(0.8);
+  left: 0;
+  transition: left 0.09s ease-in-out;
+  box-shadow: 0.1em;
+}
+
+.toggle-switch:checked::after {
+  left: 3em;
+}
+.boxhead{
+  color:#2B3674;
+  font-size:12px;
+}
+.buttondiv{
+    justify-content: center;
+ 
+}
+.formdiv{
+  overflow-y:auto;
+  overflow-x:hidden !important;
+max-height:400px;
+padding-left: 5px;
+padding-right: 5px;
+}
+
+.progress-bar-container {
+  width: 30%; 
+  height: 30px;
+  border-radius: 10px;
+}
+.uploadedimg{
+  max-width: 90px;
+  max-height: 80px;
+}
+.removebtn{
+  background-color: #fff;
+  border-radius: 16px;
+  border: 1px solid #9F9F9F;
+  width: 100px;
+  height: 45px;
+  padding: 8px 12px;
+  justify-content: center;
+  align-items: center;
+  color: #000;
+}
+.error-message {
+  font-size: 10px;
+  color: #ff0000;
+  margin-top: 3px;
+}
+.saveerror-message{
+  font-size: 10px;
+  color: #ff0000;
+  margin-top: 3px;
+  text-align: center;
+}
+.closebtndiv{
+  padding-left: 0;
+  padding-right: 10px;
+    }
+    .starlabel{
+      color: red;
+      font-size: 16px;
+    }
+    .overlay-canvas {
+      position: absolute;
+      top: 0;
+      left: 0;
+      cursor: pointer;
+  }
+  .imge{
+    width: 400px;
+    height: 400px;
+  }
+  .tooltip {
+    position: absolute;
+    background-color: rgba(0, 0, 0, 0.8);
+    color: #fff;
+    padding: 5px;
+    border-radius: 3px;
+    pointer-events: none;
+}
+
+.coAddbn{
+  background-color: #4318FF;
+  border-radius: 10px;
+  border: 1px solid #FFF;
+  width: 70px;
+  height: 24px;
+  justify-content: center;
+  align-items: center;
+  color: #fff;
+}
+.btndiv{
+  display: flex;
+  justify-content: right;
+  margin-right:  5px;
+}
+.custom-tooltip {
+  position: fixed;
+  background-color: rgba(0, 0, 0, 0.8);
+  color: #fff;
+  padding: 5px;
+  border-radius: 3px;
+  pointer-events: none; 
+}
+.edit-btn{
+  background-color: #4318FF;
+  border-radius: 10px;
+  border: 1px solid #FFF;
+  width: 70px;
+  height: 24px;
+  justify-content: center;
+  align-items: center;
+  color: #fff;
+}

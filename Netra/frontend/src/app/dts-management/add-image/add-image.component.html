@@ -1,0 +1,117 @@
+
+<div class="container-fluid ">
+    <div class="row title">
+
+       
+        <div class="title">
+            <button class="close-icon" [mat-dialog-close]="true">
+                <img src="../../../assets/closeicon_blue.png" alt="" class="closeimg" />
+            </button>
+            <div class="heading">
+            </div>
+        </div>
+    </div>
+    <div class="formdiv pt-3">
+        <form [formGroup]="imageDetails">
+          
+            <div class="field ">
+                
+                    <label class="boxhead">Name </label><label class="starlabel">*</label><br><br>
+                    <input class="input" type="text" name = "name" 
+                        formControlName="name" >
+            
+                        <div *ngIf="imageDetails.get('name')?.touched && imageDetails.get('name')?.invalid"
+                        class="error-message">
+                         Please enter a Name
+                      </div>
+            </div>
+            <div class="field">
+                <label class="boxhead">Background Color</label><br>
+                <input class="input" type="color" name="backgroundColor" formControlName="backgroundColor">
+            </div>
+            <div class="field ">
+                
+                <label class="boxhead">Height </label><br>
+                <input class="input" type="number" name = "height" 
+                    formControlName="height" >
+        
+            
+        </div>
+        <div class="field ">
+                
+            <label class="boxhead">Width </label><br>
+            <input class="input" type="number" name = "width" 
+                formControlName="width" >
+    
+        
+    </div>
+          
+          <div class="field" >
+            <label class="boxhead">Upload Image</label><br>
+            <input type="file" id="fileInput" class="input" style="display: none;" 
+               accept="image/jpeg,image/png,.jpg,.jpeg,.png"
+            (change)="onFileSelected($event)">
+            <label for="fileInput" style="cursor: pointer;" >
+                <span class="display-flex ">{{ selectedFileName }}
+                <img src="../../../assets/UploadIcon.png" alt="Upload" class="uploadiocn" width="30" height="30">
+            </span>
+            </label>
+          
+    
+        </div>
+  
+
+        <div  *ngIf="imageUrl && !isEdit">
+            <div class= "progress-bar-container">
+                <mat-progress-bar
+                  mode="determinate"
+                 
+                  [value]="uploadProgress">
+                </mat-progress-bar>
+              </div>
+              <div class="row align-items-center">
+                <div class="col-auto">
+                    <img [src]="imageUrl"  class="uploadedimg" width="100" height="100">
+
+                 </div>
+                 <div class="col-auto">
+                  <button mat-icon-button color="warn" (click)="clearImage()">
+                      <mat-icon>delete</mat-icon>
+                  </button>
+                </div>
+              </div>
+           
+  
+        </div>
+      
+        <div *ngIf="isEdit && (imageUrl || data?.imageUrl)">
+            <div class="row align-items-center">
+              <div class="col-auto">
+                <img
+                  *ngIf="imageUrl || data?.imageUrl"
+                  [src]="imageUrl ? imageUrl : apiUrl + data.imageUrl"
+                  class="uploadedimg"
+                  width="100"
+                  height="100"
+                />
+              </div>
+              <div class="col-auto">
+                <button mat-icon-button color="warn" (click)="onDeleteImage()">
+                    <mat-icon>delete</mat-icon>
+                </button>
+              </div>
+            </div>
+          </div>
+           
+    
+    </form>
+    </div>   
+ <div class="row buttondiv pt-2 pb-3">
+                    <button class="addbtn" (click)="onSaveClick()">Save</button>
+                    <button class="closebtn" (click)="onCancel()" >Cancel</button>
+                   
+                  </div>
+   
+</div>
+
+

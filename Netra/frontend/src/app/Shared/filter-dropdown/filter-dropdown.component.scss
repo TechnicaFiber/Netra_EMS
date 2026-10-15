@@ -1,0 +1,67 @@
+// .dropdown-toggle {
+//     height: 35px;
+//     border: 1px solid #CED8E0;
+//     border-radius: 6px;
+//     font-size: 13px;
+//     background-color: #fff;
+//     color: #364045;
+//     // max-width:140px;
+//     width: 100px;
+//     text-align: left;  
+//   }
+  .dropdown-toggle{
+     height: 34px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  padding: 4px 8px;
+  background: white;
+  display: flex;
+  align-items: center;
+      width: 100px;
+    float: right;
+font-size: 12px;
+  }
+  .disabled {
+  pointer-events: none;
+  opacity: 0.5;
+}
+  .dropdown-toggle::after {
+    float: right;
+    // margin: 8px 0px;
+    margin-left: auto;
+    color: #757575;
+     content: '';
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+  border-top: 5px solid  #757575;
+;
+  }
+  
+  .drop-show {
+    padding: 4px;
+    width: max-content;
+    background-color: #FFF;
+    border: 1px solid #BABABA;
+    position: absolute;
+    z-index: 100;
+    margin-left: 1px;
+    -webkit-box-shadow: 0 6px 10px rgba(0, 0, 0, .15);
+    -moz-box-shadow: 0 6px 10px rgba(0, 0, 0, .15);
+    box-shadow: 0 6px 10px rgba(0, 0, 0, .15);
+    min-width: 130px;
+  }
+  
+  .drop-show label {
+    display: flex;
+    padding-left: 5px;
+    font-size: 13px;
+    cursor: pointer;
+  }
+  
+  .drop-show label input {
+    vertical-align: top;
+  }
+  
+  .drop-show label:hover {
+    background-color: #f7f7f7;
+  }

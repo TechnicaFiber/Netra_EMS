@@ -1,0 +1,142 @@
+
+   .heading{
+  display: flex;
+  font-size: 18px;
+  color: #364045;
+ 
+}
+    .close-icon {
+    background-color: #F4F7FE;
+  width: 30px;
+  height: 30px;
+  margin-right: 0%;
+  display: flex;
+  border-color: transparent;
+  justify-content: center;
+  align-self: flex-end;
+  position: absolute;
+  top: 0;
+  right: 0;
+      }
+      .closeimg {
+        width: 25px;
+        height: 25px;
+      }
+
+      .field input, select, textarea {
+        line-height: 26px;
+        padding: 8px 16px;
+        padding-bottom: 2px;
+        width: 100%;
+        border: unset;
+        border-radius: 3px;
+        background-color: #ffffff;
+        box-shadow: rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px,
+          rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(60, 66, 87, 0.16) 0px 0px 0px 1px,
+          rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px,
+          rgba(0, 0, 0, 0) 0px 0px 0px 0px;
+        justify-content: right;  
+        font-size: 12px;
+        margin-bottom: 12px;
+      }
+      .input-field-id {
+        width: 100%;      
+      }
+      input[type="number"] {
+        width: 100%; 
+      }
+      input.input-field-id:focus {
+        outline: none;
+      }
+    .boxhead{
+        font-size: 12px;
+            color:#2B3674;
+
+        
+    }
+    
+    .actionbtn{
+        justify-content: flex-end;
+      }
+       .savebtn{
+        background-color: #22304A;
+        border-radius: 16px;
+        width:100px;
+        height: 40px;
+        border: 1px solid #FFF;
+        padding: 8px 12px;
+        justify-content: center;
+        align-items: center;
+        color: #fff;
+        margin-right: 4px;
+        font-size: 12px;
+      }
+      .cancelbtn{
+        background-color: #fff;
+        border-radius: 16px;
+        border: 1px solid #22304A;
+        padding: 8px 12px;
+        justify-content: center;
+        align-items: center;
+        color: black;
+        margin-left: 5px;
+         width:100px;
+        height: 40px;
+                font-size: 12px;
+
+      }
+      
+      .btn-text{
+        background-color: none;
+        background-color: #4218ffe2;
+        border-radius: 16px;
+        border: 1px solid #FFF;
+        padding: 8px 12px;
+        justify-content: center;
+        align-items: center;
+        color: #fff;
+        margin-right: 4px;
+      }
+      .input-icon-wrapper {
+        position: relative;
+        width: 100%;
+      
+        .input-field-id {
+          width: 100%;
+          padding-right: 35px;
+        }
+      
+        .upload-icon {
+          position: absolute;
+          right: 10px;
+          top: 50%;
+          transform: translateY(-50%);
+          color: #007bff;
+          cursor: pointer;
+          z-index: 2;
+        }
+      
+        .file-input-overlay {
+          position: absolute;
+          top: 0;
+          right: 0;
+          height: 100%;
+          width: 35px;
+          opacity: 0;
+          cursor: pointer;
+          z-index: 3;
+        }
+      }
+      .error-msg {
+        color: red;
+        font-size: 10px;
+        margin-top: 4px;
+      }
+      .text-danger {
+        color: red;
+      }
+      .starlabel {
+        color: red;
+        font-size: 16px;
+        padding-left: 3px;
+      }

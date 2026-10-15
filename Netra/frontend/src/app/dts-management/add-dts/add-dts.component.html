@@ -1,0 +1,143 @@
+<div class="container ">
+    <div class="row title">
+
+        <div class="title">
+            <button class="close-icon" [mat-dialog-close]="true">
+                <img src="../../../assets/closeicon_blue.png" alt="" class="closeimg" />
+            </button>
+            <div class="heading">
+                <h3>{{title}}</h3>
+            </div>
+        </div>
+    </div>
+    <div class="formdiv">
+        <form [formGroup]="dtsInfo" >
+          
+            <span class="para">Choose a Connection type</span>
+            <div class="pt-3">
+                <div class="row pb-2">
+                      <div class="col-6">
+                    <input type="radio" id="ethernet" name="connectionType" value="Ethernet" formControlName="connectionType" (change)="onRadioChange('Ethernet')">
+                    <label class="boxhead pl-1" for="ethernet">Multi Channel DTS</label>
+                    </div> 
+                    <div class="col-6">
+                        <input type="radio" id="RTU" name="connectionType" value="RTU" formControlName="connectionType" (change)="onRadioChange('RTU')" checked>
+                        <label class="boxhead pl-1" for="RTU">Single Channel DTS</label>
+                    </div>
+                </div>
+                <div *ngIf="selectedConnectionType === 'RTU'" class="pb-2" >
+                <button class="scanbtn" (click)="onScanning()">
+                <img src="../../../assets/scanicon.png" class="scanicon">
+                 Scan
+                </button>
+               </div>
+          
+            <div *ngIf="selectedConnectionType === 'RTU'">
+                <div class="d-grid pt-2">
+                    <label class="boxhead">Select a COM port</label><label class="starlabel">*</label><br>
+                    <select class="dropdown mb-1" formControlName="com" (change)="changeComPort($event)">
+                        <option *ngFor="let i of comPort" [value]="i">{{i}}</option>
+                    </select>
+                    <div *ngIf="dtsInfo.get('com')?.touched && dtsInfo.get('com')?.invalid"
+                    class="error-message">
+                     Please select a COM port
+                  </div>
+                </div>
+                <div class="field ">
+                    <label class="boxhead">Enter Slave ID</label><label class="starlabel">*</label><br>
+                 
+                    <input class="input" type="number" formControlName="slaveId" min="1" (keydown)="preventNegativeInput($event)">
+                    <div *ngIf="dtsInfo.get('slaveId')?.touched && dtsInfo.get('slaveId')?.invalid"
+                    class="error-message">
+                     Please enter a SlaveId
+                  </div>
+                </div>
+               
+            </div>
+            <div *ngIf="selectedConnectionType === 'Ethernet'">
+               
+                    <div class="d-grid pt-2">
+                        <label class="boxhead">Select DTS Version</label><label class="starlabel">*</label><br>
+                        <select class="dropdown mb-1" formControlName="version" (change)="changeVersion($event)">
+                            <option *ngFor="let i of version" [value]="i">{{i}}</option>
+                        </select>
+                        <div *ngIf="dtsInfo.get('version')?.touched && dtsInfo.get('version')?.invalid"
+                        class="error-message">
+                         Please select a version 
+                      </div>
+                    </div>
+                  
+            
+                <div class="field">
+                    <label class="boxhead">Enter IP Address</label><label class="starlabel">*</label><br>
+                    <input class="input" type="text" name="ethernetInput1"  formControlName="ipAddress">
+                    <div *ngIf="dtsInfo.get('ipAddress')?.touched && dtsInfo.get('ipAddress')?.invalid"
+                    class="error-message">
+                     Please Enter IP Address.Expected format: 0.0.0.0
+                  </div>
+                </div>
+                <div class="field">
+                    <label class="boxhead">Enter Port Number</label><label class="starlabel">*</label><br>
+                    <input class="input" type="number" name="ethernetInput2"  formControlName="port" (keydown)="preventNegativeInput($event)">
+                    <div *ngIf="dtsInfo.get('port')?.touched && dtsInfo.get('port')?.invalid"
+                    class="error-message">
+                     Invalid port.Must be a number between 0-65535
+                  </div>
+                </div>
+            </div>
+                
+                  <div class="field">
+                    <label class="boxhead">Name of DTS</label><label class="starlabel">*</label><br>
+                    <input class="input" type="text" name = "name" 
+                        formControlName="dtsName">
+                        <div *ngIf="dtsInfo.get('dtsName')?.touched && dtsInfo.get('dtsName')?.invalid"
+                        class="error-message">
+                         Please Enter DTS Name
+                      </div>
+                </div>
+              
+                <div class="field" *ngIf="selectedConnectionType === 'RTU'">
+                    <label class="boxhead">Total Number of Channels</label><label class="starlabel">*</label><br>
+                    <input class="input" type="number" formControlName="channelCount" [disabled]="selectedConnectionType === 'RTU'" >
+                    <div *ngIf="dtsInfo.get('channelCount')?.touched && dtsInfo.get('channelCount')?.invalid" class="error-message">
+                        Please Enter Total no of Channels
+                    </div>
+                </div>
+                
+                <div class="d-grid pt-2" *ngIf="selectedConnectionType === 'Ethernet'">
+                    <label class="boxhead">Maximum Number of Channels Supported</label><label class="starlabel">*</label><br>
+                    <select  class="dropdown mb-1" name="name" formControlName="channelCount">
+                      <option *ngFor="let channel of availableChannels" [value]="channel">{{ channel }}</option>
+                    </select>
+                    <div *ngIf="dtsInfo.get('channelCount')?.touched && dtsInfo.get('channelCount')?.invalid" class="error-message">
+                      Please Enter Total no of Channels
+                    </div>
+                  </div>
+                  <div class="field">
+                    <label class="boxhead">Total Number of Zones</label><label class="starlabel">*</label><br>
+                    <input class="input" type="number" formControlName="totalZoneCount" min="1" (keydown)="preventNegativeInput($event)" >
+                    <div *ngIf="dtsInfo.get('totalZoneCount')?.touched && dtsInfo.get('totalZoneCount')?.invalid" class="error-message">
+                      <ng-container *ngIf="dtsInfo.get('totalZoneCount')?.errors?.['required']">
+                        Please Enter Total no of Zones
+                      </ng-container>
+                      <ng-container *ngIf="dtsInfo.get('totalZoneCount')?.errors?.['zoneLimitExceeded']">
+                        Maximum of 10 zones allowed for Single Channel DTS
+                      </ng-container>
+                    </div>
+                  </div>
+                    
+            </div>
+           
+        </form>
+ 
+    </div>
+    <div class="row buttondiv pb-2">
+        <button class="addbtn" (click)="onSaveClick()" >
+            <img src="../../../assets/plusicon.png" class="plusicon">{{title}}</button>
+        <button class="closebtn" (click)="onCancel()">Cancel</button>
+      
+      </div>
+      <div *ngIf="mandatoryFieldsError" class="error-messagelst justify-content-center">
+        Please fill in all mandatory fields.
+      </div>
+</div>

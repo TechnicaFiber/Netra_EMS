@@ -1,0 +1,171 @@
+<div class="container-fluid">
+  <div class="row pt-2">
+      <div class="col-12">
+          <div class="row pb-1 d-flex">
+
+            <div class="col-3 pl-3 p-0">
+              <div class=" dropdownspace ">
+                <div class="btn-group pt-3">
+                  <span class="heading-name pt-2 pr-2">DTS Name</span>
+                  <button type="button" class="btn btn-stream dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" title="{{dtsName}}"
+                
+                   >
+                    <img src="../../../../assets/greendtsicon.svg" alt="" class="dropdown-icon"> {{dtsName}}
+                  
+                  </button>
+                  <div class="dropdown-menu">
+                    <a *ngFor="let i of DTSlist" class="dropdown-item" (click)="selectDts(i)">
+                           {{i.dtsName }}
+                    </a>
+                </div>
+                </div>
+
+    
+            </div>
+            </div>
+            <div class="col-6 pt-3 date-selection">
+              <div class="col-12 d-flex">
+                <mat-form-field class="example-full-width d-flex p-0 ">
+                  <input matInput [matDatepicker]="picker1" placeholder="Start Date"  [value]="startDate"
+                     [max]="today" (dateChange)="addEvent('start',$event);fromDate = $event.value"                            >
+                  <mat-datepicker-toggle matSuffix [for]="picker1"></mat-datepicker-toggle>
+                  <mat-datepicker #picker1></mat-datepicker>
+              </mat-form-field>
+      
+              <mat-form-field class="example-full-width d-flex ml-2 p-0">
+                  <input matInput [matDatepicker]="picker2" placeholder="End Date" 
+                   [max]="today" [value]="endDate"
+    [min]="fromDate" (dateChange)="addEvent('end', $event)">
+                  <mat-datepicker-toggle matSuffix [for]="picker2"></mat-datepicker-toggle>
+                  <mat-datepicker #picker2></mat-datepicker>
+              </mat-form-field>
+      
+              <button class="gobtn ml-3 mt-3"(click)="applyDateRange()">Apply</button>
+
+              </div>
+             
+          </div>
+
+              <div class="col-1 filtericon d-flex "(click)="toggleFilter()">
+                <button class="filterbutton"><mat-icon>filter_list</mat-icon></button>
+               
+              </div>
+              <div class="col-1 d-flex">
+                
+                  <button class="downloadbutton dropdown-toggle" type="button" id="exportDropdown" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                    <i class="fa fa-download" aria-hidden="true"></i>
+                  </button>
+                  <div class="dropdown-menu" aria-labelledby="exportDropdown">
+                    <a class="dropdown-item" (click)="exportToPDF()">Export to PDF</a>
+                    <a class="dropdown-item" (click)="exportToExcel()">Export to Excel</a>
+                  </div>
+               
+              </div>
+              
+
+          </div>
+      </div>
+     
+    
+   
+  </div>
+<!-- Filter -->
+<div class="filter-controls p-2 d-flex" *ngIf="isFilterVisible">
+<div class="filter-contents d-flex">
+  <div class="dropdown">
+    <button class="btn btn-filter dropdown-toggle" type="button" id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+      <span class="placeholder-text"></span>
+        {{selectedChannel ? selectedChannel:'Channel'}}
+    </button>
+    <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
+        <a class="dropdown-item"  *ngFor="let channel of channels" (click)="selectedChannel = channel">{{ channel }}</a>
+    </div>
+</div>
+<div class="dropdown ml-2 mr-2">
+  <button class="btn btn-filter dropdown-toggle" type="button" id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+    <span class="placeholder-text"></span>
+      {{selectedZone ? selectedZone:'Zone'}}
+  </button>
+  <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
+      <a class="dropdown-item"  *ngFor="let zone of zones" (click)="selectedZone = zone">{{ zone }}</a>
+  </div>
+</div>
+</div>
+
+<div class="filter-btns">
+<button class="apply-btn mr-2"  (click)="applyFilter()">Apply</button>
+<button class="apply-btn pl-2 pr-2" (click)="resetFilters()">Reset</button>
+</div>
+</div> 
+
+  <div class="main  pb-2">
+   <div class="no-data-container" *ngIf="!hasData && !isLoading">
+  <p>No Data Available</p>
+</div>
+      <div class="tabledata shadow p-0  bg-white rounded col-12">
+          <table  mat-table [dataSource]="filteredDataSource" matSort [style.display]="hasData ? 'table' : 'none'">
+          
+             
+
+              <ng-container matColumnDef="alarmposition">
+                <mat-header-cell *matHeaderCellDef>Alarm Position</mat-header-cell>
+                <mat-cell *matCellDef="let element">{{ element.alarmposition }}</mat-cell>
+              </ng-container>
+
+              <ng-container matColumnDef="alarmValue">
+                <mat-header-cell *matHeaderCellDef>Alarm Value</mat-header-cell>
+                <mat-cell *matCellDef="let element">{{ element.alarmValue |number:'1.2-2' }}</mat-cell>
+              </ng-container>
+
+              <ng-container matColumnDef="channelName">
+                <mat-header-cell *matHeaderCellDef>Channel</mat-header-cell>
+                <mat-cell *matCellDef="let element">{{ element.channelName }}</mat-cell>
+              </ng-container>
+            
+              <ng-container matColumnDef="zoneName">
+                <mat-header-cell *matHeaderCellDef>Zone</mat-header-cell>
+                <mat-cell *matCellDef="let element">{{ element.zoneName }}</mat-cell>
+              </ng-container>
+            
+             
+
+              <ng-container matColumnDef="alarmType" >
+                <mat-header-cell *matHeaderCellDef>Alarm Type</mat-header-cell>
+                <mat-cell *matCellDef="let element">{{ element.alarmType }}</mat-cell>
+              </ng-container>
+            
+             
+                
+            
+              <ng-container matColumnDef="dateTime">
+                <mat-header-cell *matHeaderCellDef>Date&Time</mat-header-cell>
+                <mat-cell *matCellDef="let element">{{formatDate(element.dateTime) }}</mat-cell>
+              </ng-container>
+
+              <ng-container matColumnDef="alarmTimeline">
+                <mat-header-cell *matHeaderCellDef>Actions</mat-header-cell>
+                <mat-cell *matCellDef="let element">
+                  <div  (click)="OpentimelineDialog(element)">
+                    <button class="act-btn">
+                      <mat-icon>more_vert</mat-icon>
+                    </button>
+                  </div>
+                </mat-cell>
+              </ng-container>
+              
+            
+              <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
+              <mat-row *matRowDef="let row; columns: displayedColumns;"></mat-row>
+           </table>
+
+            <mat-paginator class="pagin" [pageSizeOptions]="[5,10,15,20]" 
+            [pageSize]="8"   [style.display]="hasData ? 'block' : 'none'"></mat-paginator>
+
+          </div>
+          
+
+  </div>
+     
+               
+
+</div>

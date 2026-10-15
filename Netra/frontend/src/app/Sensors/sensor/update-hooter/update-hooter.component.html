@@ -1,0 +1,302 @@
+<div class="container p-0">
+
+
+<!-- <div class="title p-0 fixed-header">
+
+
+<h3 class="heading">{{title}}</h3>
+
+
+
+<button class="close-icon" [mat-dialog-close]="true">
+<img src="../../../assets/closeicon_blue.png" class="closeimg">
+</button>
+
+
+</div> -->
+<div class="title p-0 fixed-header">
+    <div class="pl-2 pt-1">
+      <h3 class="heading">{{title}}</h3>
+    </div>
+
+    <div class="closebtndiv">
+      <button class="close-icon" [mat-dialog-close]="true">
+        <img src="../../../assets/closeicon_blue.png" class="closeimg">
+      </button>
+    </div>
+  </div>
+
+<div class="scrollable-content">
+
+<!-- HOOTER DETAILS -->
+<div class="panel">
+
+<div class="heading-smoke">Hooter Details</div>
+
+<form [formGroup]="hooterForm">
+
+<div class="form-group">
+
+<div class="col-4">
+<label class="sub-heading">Hooter Name</label>
+</div>
+
+<input class="input" formControlName="hooterName">
+
+</div>
+<div class="error-message"
+ *ngIf="hooterForm.get('hooterName')?.touched &&
+        hooterForm.get('hooterName')?.invalid">
+
+Hooter Name is required
+
+</div>
+
+<div class="form-group">
+
+<div class="col-4">
+<label class="sub-heading">IP Address</label>
+</div>
+
+<input class="input" formControlName="ipAddress">
+
+</div>
+<small *ngIf="hooterForm.get('ipAddress')?.touched && hooterForm.get('ipAddress')?.invalid" class="error-message">
+  <span *ngIf="hooterForm.get('ipAddress')?.errors?.['required']">
+    IP Address is required.
+  </span>
+  <span *ngIf="hooterForm.get('ipAddress')?.errors?.['invalidIP']">
+    Invalid IP Address format.
+  </span>
+</small>
+
+<div class="form-group">
+
+<div class="col-4">
+<label class="sub-heading">Device Type</label>
+</div>
+
+<select class="dropdown"
+formControlName="deviceType"
+(change)="onDeviceTypeChange()">
+
+<option value="">Select Type</option>
+<option value="DTS">DTS</option>
+<option value="Smoke Sensor">Smoke Sensor</option>
+<option value="Humidity Sensor">Humidity Sensor</option>
+
+</select>
+
+</div>
+<div class="error-message"
+ *ngIf="hooterForm.get('deviceType')?.touched &&
+        hooterForm.get('deviceType')?.invalid">
+
+Device Type is required
+
+</div>
+
+<div class="form-group">
+
+<div class="col-4">
+<label class="sub-heading">Device Name</label>
+</div>
+
+<!-- <select class="dropdown"
+formControlName="deviceName"
+(change)="selectDts(hooterForm.value.deviceName)">
+
+<option *ngFor="let dts of DTSlist" [ngValue]="dts">
+{{dts.dtsName}}
+
+</option>
+
+</select> -->
+<select class="dropdown"
+formControlName="deviceName"
+(change)="selectDts(hooterForm.get('deviceName')?.value)">
+
+<ng-container *ngIf="hooterForm.value.deviceType == 'DTS'">
+  <option [ngValue]="null">Select DTS</option>
+
+<option *ngFor="let dts of DTSlist" [ngValue]="dts">
+{{dts.dtsName}}
+</option>
+</ng-container>
+
+<ng-container *ngIf="hooterForm.value.deviceType != 'DTS'">
+    <option [ngValue]="null">Select Device Name</option>
+
+<option *ngFor="let device of deviceNames" [ngValue]="device">
+{{device.name}}
+</option>
+</ng-container>
+
+</select>
+</div>
+<div class="error-message"
+ *ngIf="hooterForm.get('deviceName')?.touched &&
+        hooterForm.get('deviceName')?.invalid">
+
+Device Name is required
+
+</div>
+
+<!-- DTS ONLY -->
+<div class="form-group" *ngIf="showDtsFields">
+
+<div class="col-4">
+<label class="sub-heading">Channel Name</label>
+</div>
+
+<select class="dropdown"
+formControlName="channelId"
+(change)="selectChannel(hooterForm.get('channelId')?.value)">
+<option [ngValue]="null">Select Channel</option>
+<option *ngFor="let ch of Channelist"
+        [ngValue]="ch">
+
+{{ch.channelName}}
+
+</option>
+
+</select>
+
+</div>
+
+<div class="error-message"
+ *ngIf="hooterForm.get('channelId')?.touched &&
+        hooterForm.get('channelId')?.invalid">
+
+Channel Name is required
+
+</div>
+<div class="form-group" *ngIf="showDtsFields">
+
+<div class="col-4">
+<label class="sub-heading">Zone Name</label>
+</div>
+
+<!-- <select class="dropdown"
+formControlName="zoneId">
+
+<option *ngFor="let zone of zones"
+[ngValue]="zone">
+
+{{zone.zoneName}}
+
+</option>
+
+</select> -->
+<select class="dropdown"
+formControlName="zoneId">
+
+<option [ngValue]="null">Select Zone</option>
+
+<option *ngFor="let zone of zones"
+        [ngValue]="zone">
+  {{zone.zoneName}}
+</option>
+
+</select>
+</div>
+<div class="error-message"
+ *ngIf="hooterForm.get('zoneId')?.touched &&
+        hooterForm.get('zoneId')?.invalid">
+
+Zone Name is required
+
+</div>
+
+<div class="row buttondiv">
+
+<button
+type="button"
+class="addbtn"
+(click)="addHooter()">
+
+{{editIndex === null ? 'Add Mapping' : 'Update Mapping'}}
+
+</button>
+
+</div>
+
+</form>
+
+</div>
+
+
+<!-- DEVICE MAPPING TABLE -->
+
+<div class="sensor">
+
+<div class="heading-smoke">Mapped Devices</div>
+
+<div class="table-container">
+
+<table>
+
+<thead>
+<tr>
+
+<th class="tabledata">Device Type</th>
+<th class="tabledata">Device Name</th>
+<th class="tabledata">Channel</th>
+<th class="tabledata">Zone</th>
+<th class="tabledata">Actions</th>
+
+</tr>
+</thead>
+
+<tbody>
+
+<tr *ngFor="let item of hooterDevices; let i=index">
+
+<td class="tabledata">{{item.deviceType}}</td>
+
+<td class="tabledata">{{item.deviceName}}</td>
+
+<td class="tabledata">{{item.channelName}}</td>
+
+<td class="tabledata">{{item.zoneName}}</td>
+
+<td>
+
+<button class="icon" (click)="editDevice(i)">
+<img src="../../../assets/useredit.svg">
+</button>
+
+<button class="icon" (click)="deleteDevice(i)">
+<img src="../../../assets/deleteuser.svg">
+</button>
+
+</td>
+
+</tr>
+
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- FOOTER -->
+<div class="fixed-footer pb-3">
+
+<button class="addbtn" [disabled]="editIndex !== null" (click)="saveAllHooters()">
+
+Save All
+
+</button>
+
+
+</div>
+<div class="error-msg" *ngIf="saveErrorMsg">
+  {{ saveErrorMsg }}
+</div>
+</div>

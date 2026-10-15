@@ -1,0 +1,124 @@
+
+.field input, select, textarea {
+  line-height: 26px;
+  padding: 8px 16px;
+  padding-bottom: 2px;
+  width: 100%;
+  border: unset;
+  border-radius: 3px;
+  background-color: #ffffff;
+  box-shadow: rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px,
+    rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(60, 66, 87, 0.16) 0px 0px 0px 1px,
+    rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px,
+    rgba(0, 0, 0, 0) 0px 0px 0px 0px;
+  justify-content: right;  
+  font-size: 12px;
+  margin-bottom: 12px;
+}
+.boxhead{
+  font-size: 12px;
+  color:#2B3674;
+
+}
+.addbtn{
+  background-color: #4318FF;
+  border-radius: 16px;
+  border: 1px solid #FFF;
+  width: 100px;
+  height: 40px;
+  padding: 2px 4px;
+  justify-content: center;
+  align-items: center;
+  color: #fff;
+  margin-right: 4px;
+  font-size: 14px;
+}
+.equipment-list {
+  line-height: 36px;
+  padding: 30px 16px;
+  padding-bottom: 2px;
+  width: 100%;
+  border: unset;
+  border-radius: 3px;
+  background-color: #ffffff;
+  box-shadow: rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px,
+    rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(60, 66, 87, 0.16) 0px 0px 0px 1px,
+    rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px,
+    rgba(0, 0, 0, 0) 0px 0px 0px 0px;
+  justify-content: right;  
+  font-size: 12px;
+  margin-bottom: 12px;
+  max-height: 250px; 
+  overflow-y: auto; 
+  overflow-x: hidden; 
+  padding-right: 15px;
+}
+
+.equipment-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 16px;
+  border-bottom: 1px solid #ddd;
+}
+
+.equipment-item:last-child {
+  border-bottom: none;
+}
+ .category-items {
+  border: 1px solid #ccc;
+  max-height: 100px;
+  overflow-y: auto;
+  font-size: 12px;
+}
+
+ .category-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 5px 10px;
+  border-bottom: 1px solid #ddd;
+}
+
+ .category-item:last-child {
+  border-bottom: none;
+}
+
+ .deletebtn {
+  background-color: transparent;
+  border: none;
+  cursor: pointer;
+}
+
+.plusicon, .deleteicon {
+  width: 16px;
+  height: 16px;
+}
+
+.category-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-height: 35px;
+  padding: 10px;
+  background-color: #f5f5f5;
+  cursor: pointer;
+  border: 1px solid #ccc;
+}
+
+.category-header span {
+  margin: 0 5px;
+}
+
+.btn-container{
+  text-align: right;
+}
+.btn-class{
+  background-color: #4318FF;
+  border: 1px solid #FFF;
+  color: white;
+}
+.confirm-label{
+  color: red;
+  font-size: 12px;
+}

@@ -1,0 +1,107 @@
+<div class="container-fluid p-0 ">
+    <div class="row pt-2">
+        <div class="col-12 d-flex">
+<div class="col-6 p-0 d-flex">
+
+    <div class="col-6 device-info p-0 pt-1 ">
+        <span class="heading-name">DTS Name</span>
+        <div class="btn-group ml-2">
+            <button type="button"  class="btn btn-stream dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                <img class="mb-3"  src="../../../../assets/greendtsicon.svg" alt=""> 
+                <span class="dropdown-name ml-1 mr-1" title={{DTSstreamname}} >  {{DTSstreamname}} </span>
+              
+            </button>
+            <div class="dropdown-menu" >
+                <a *ngFor="let dts of DTSlist" class="dropdown-item" (click)="selectedStream(dts)">{{ dts.dtsName }}</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-6 device-info pt-1">
+        <span class="heading-name">Channel Name</span>
+        <div class="btn-group ml-2">
+            <button type="button"  class="btn btn-stream dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                <img class="mb-3" src="../../../../assets/greenChannelIcon.png" alt=""> 
+                <span class="dropdown-name ml-1 mr-1" title={{channelNamefirst}} >  {{channelNamefirst}}</span>
+            </button>
+            <div class="dropdown-menu" >
+                <a *ngFor="let c of Channelist" class="dropdown-item" (click)="selectedChannel(c)">{{ c.channelName }}</a>
+            </div>
+        </div>
+    </div>
+
+
+</div>
+
+
+<div class="col-6 p-0  d-flex">
+
+<div class="col-12">
+    <div class="datebtn d-flex ">
+        <span class="date-heading pt-2 pr-2">Dates</span>
+        <mat-form-field class="custom-date-input pr-2">
+            <input matInput [matDatepicker]="fromDatePicker" placeholder="Choose a date"[(ngModel)]="fromDatePickerValue" [min]="minDate" [max]="maxDate">
+            <mat-datepicker-toggle matSuffix [for]="fromDatePicker"></mat-datepicker-toggle>
+            <mat-datepicker #fromDatePicker></mat-datepicker>
+        </mat-form-field>
+        <button class="gobtn  mr-5  mt-3"(click)="onSubmit()">Apply</button>
+
+        <div class="col-1 d-flex">
+                      
+            <button  class="downloadbutton ml-5"(click)="downloadfile()" type="button" title="download">
+              <i  class="fa fa-download" aria-hidden="true"></i>
+            </button>
+         
+        </div>
+    </div>
+
+</div>
+
+</div>
+
+        </div>
+        <div class="col-12 second-content d-flex">
+
+            <div class="col-5 d-flex">
+                <div class="av-temp pr-5">
+                    <input type="radio" name="chartType" (change)="changeChartType('chart')" [checked]="selectedChart === 'chart'"> Average Temperature 
+                </div>
+                <div class="max-temp pl-5">
+                    <input type="radio" name="chartType" (change)="changeChartType('chart2')" [checked]="selectedChart === 'chart2'"> Maximum Temperature 
+                </div>
+            </div>
+
+        </div>
+       
+
+
+
+        <div class="col-12 chart-content">
+           
+            <div class="chart pt-0" *ngIf="dataAvailable">
+                <canvas id="MyChart">
+                    {{chart}}
+                </canvas>
+            </div>
+            <div class="no-data-container p-5" *ngIf="!dataAvailable">
+                No Data Available 
+            </div>
+
+        </div>
+        
+        <div class="col-12 bottom-graph d-flex p-0">
+            <div class="col-8 d-flex p-0 pl-5">
+                <div class="blue-circle "></div>
+                <span class=" ml-2 mr-4">Rate Temperature</span>
+                <div class="red-circle"></div>
+                <span class=" ml-2 mr-4">Deviation Temperature</span>
+                <div class="green-circle"></div>
+                <span class=" ml-2 mr-4">Minimum Temperature</span>
+                <div class="orange-circle ml-3"></div>
+                <span class=" ml-2 ">Maximum Temperature</span>
+            </div>
+        </div>
+
+    </div>
+    
+</div>

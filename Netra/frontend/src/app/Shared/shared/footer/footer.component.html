@@ -1,0 +1,78 @@
+<footer class="custom-footer">
+    <div class="footer-left">
+      <button class="footer-btn icon-with-status">
+        <span class="material-icons main-icon">dns</span>
+        <span class="material-icons status-icon" [style.color]="serverIconColor">
+          {{ serverStatusIcon }}
+        </span>
+        Server
+      </button>
+  
+      <button class="footer-btn icon-with-status" (click)="showAdapterPopup = !showAdapterPopup">
+        <div class="icon-with-status" >
+          <svg xmlns="http://www.w3.org/2000/svg"
+               viewBox="0 0 24 24"
+               width="24" height="24"
+               [attr.fill]="adapterIconColor">
+            <path d="M3 9h2V7a1 1 0 0 1 2 0v2h10V7a1 1 0 1 1 2 0v2h2v6h-2v2a1 1 0 1 1-2 0v-2H7v2a1 1 0 1 1-2 0v-2H3V9z"/>
+          </svg>
+          <span>{{adapterDetails}}</span>
+
+          <div class="adapter-popup" *ngIf="showAdapterPopup"  (mouseleave)="showAdapterPopup = false">
+            <div class="popup-header">
+              <span>Device Name</span>
+              <span>Device Type</span>
+              <span>Status</span>
+            </div>
+            <div class="popup-row" *ngFor="let dev of devices">
+              <span class="device-name">{{ dev.name }}</span>
+              <span class="device-type">{{dev.type}}</span>
+              <span class="status" [ngClass]="dev.isOnline ? 'connected' : 'disconnected'">
+                {{ dev.isOnline ? 'Connected' : 'Disconnected' }}
+              </span>
+            </div>
+          </div>
+        </div>
+        
+        
+      </button>
+          </div>
+  
+    <div class="footer-right">
+      <button class="icon-btn" (click)="onRefreshClick()"><span class="material-icons">refresh</span></button>
+
+
+<!-- <mat-icon class="hooter-blink"  (click)="openAlarmPopup()">campaign</mat-icon> -->
+<button #hooterBtn class="icon-btn hooter-wrapper" (click)="openAlarmPopup()">
+
+ <img
+    src="assets/hooter (1).png"
+    class="hooter-icon hooter-inactive"
+
+  />
+
+</button>
+
+      <audio #alarmBeep loop>
+        <source src="assets/sounds/beep.mp3" type="audio/mpeg" />
+        Your browser does not support the audio element.
+      </audio>
+      
+<!-- Volume Toggle Button -->
+<button class="icon-btn" (click)="toggleAlarmBeep()">
+  <span
+    class="material-icons"
+    [ngClass]="isBeeping ? 'blinking-speaker' : ''"
+  >
+    {{ isBeeping ? 'volume_up' : 'volume_off' }}
+  </span>
+</button>
+
+
+            <div >
+              {{ serverTime }}
+      </div>
+    </div>
+
+  
+  </footer>

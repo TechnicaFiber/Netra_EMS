@@ -1,0 +1,99 @@
+<mat-drawer-container class="usermanagement">
+    <div class="container-fluid pl-0 layout-row">
+     
+       
+        <div class="sidebar" [class.collapsed]="!sidebarOpen">
+          <app-dts-side-panel (sidebarToggled)="onSidebarToggled($event)"></app-dts-side-panel>
+        </div>
+
+        <div class="main"
+        >
+          
+            <app-dts-header [pageTitle]="currentTab"></app-dts-header>
+            <div class="container-fluid  shadow  bg-white rounded ">
+              <div class="row pt-2 pr-0">
+                <div class="col-9 ">
+                  <h3 class="title">Sensor List</h3>
+                </div>
+                <div class="col-3  btn">
+                 
+                   <button class="addbtn" (click)="addsensorDialog('add',undefined)">
+                                     <img src="../../../assets/plusicon.png" class="plusicon">
+     Add Humidity Sensor</button> 
+                </div>
+               
+              </div>
+              <div [hidden]="hasData || isLoading">
+                <app-no-data-available [data]="pagename"></app-no-data-available>
+              </div>
+              <div class="tabledata">
+                 <table mat-table [dataSource]="dataSource" >
+                
+                    <ng-container matColumnDef="name">
+                      <mat-header-cell *matHeaderCellDef>Name</mat-header-cell>
+                      <mat-cell *matCellDef="let element" >{{ element.name }}</mat-cell>
+                    </ng-container>
+                  
+                     <ng-container matColumnDef="ip">
+                      <mat-header-cell *matHeaderCellDef>IP</mat-header-cell>
+                      <mat-cell *matCellDef="let element" >{{ element.ip }}</mat-cell>
+                    </ng-container>
+                   
+                    <ng-container matColumnDef="port">
+                      <mat-header-cell *matHeaderCellDef>Port</mat-header-cell>
+                      <mat-cell *matCellDef="let element" >{{ element.port }}</mat-cell>
+
+                    </ng-container>
+                  
+                    <ng-container matColumnDef="temperatureThreshold">
+                      <mat-header-cell *matHeaderCellDef>Temperature</mat-header-cell>
+                      <mat-cell *matCellDef="let element" class="statuscell">{{ element.temperatureThreshold }}</mat-cell>
+                    </ng-container>
+                  
+                    <ng-container matColumnDef="humidityThreshold">
+                        <mat-header-cell *matHeaderCellDef>Humidity</mat-header-cell>
+                        <mat-cell *matCellDef="let element" >{{ element.humidityThreshold }}</mat-cell>
+                      </ng-container> 
+                      
+                  
+
+                     <ng-container matColumnDef="action">
+                      <mat-header-cell *matHeaderCellDef>Action</mat-header-cell>
+                      <mat-cell *matCellDef="let element"> 
+                        
+                          <button mat-icon-button class="menubutton p-0" [matMenuTriggerFor]="menu"
+                            aria-label="Example icon-button with a menu">
+                         <img src="../../../assets/more_3doticon.png" alt="" class="moreiconimg" >
+
+                                 </button>
+                          <mat-menu #menu="matMenu">
+                            <button mat-menu-item (click)="editsensordialog('edit',element)">
+                              <span class="popupbtn">
+                                <img src="../../../assets/useredit.svg" class="usericons pr-2">Edit Humidity Sensor
+                              </span>
+                            </button>
+                            <button mat-menu-item (click)="onDeleteClick(element)" >
+                              <span class="popupbtn">
+                                <img src="../../../assets/deleteuser.svg" class="usericons pr-2">Delete Humidity Sensor</span>
+                            </button>
+            
+                          </mat-menu>
+            
+                        
+                      </mat-cell> 
+                  </ng-container>
+                  
+                    <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
+                    <mat-row *matRowDef="let row; columns: displayedColumns;"></mat-row>
+                 </table> 
+                   
+                </div>
+      
+             </div>
+          
+  
+        
+        </div>
+   
+    </div>
+  </mat-drawer-container>

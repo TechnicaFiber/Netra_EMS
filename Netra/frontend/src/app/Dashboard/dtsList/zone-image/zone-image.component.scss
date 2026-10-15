@@ -1,0 +1,36 @@
+.zoneimg {
+  position: relative;
+  height: 100%;
+}
+
+.content {
+  height: calc(100vh - 20px);
+      padding-top: 100px;
+    padding-left: 20px;
+     overflow-x: auto;
+  overflow-y: auto;
+}
+
+.close-icon {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  z-index: 1000;
+
+  background: #F4F7FE;
+  border: none;
+  width: 30px;
+  height: 30px;
+
+  display: flex;
+    border-color: transparent;
+  justify-content: center;
+  align-items: center;
+
+  cursor: pointer;
+}
+
+.closeimg {
+  width: 25px;
+  height: 25px;
+}

@@ -1,0 +1,136 @@
+ .container{
+  overflow: auto;
+ }
+ .addbtn{
+    background-color: #22304A;
+    border-radius: 16px;
+    border: 1px solid #FFF;
+    width: 120px;
+    height: 45px;
+    padding: 8px 12px;
+    justify-content: center;
+    align-items: center;
+    color: #fff;
+    margin-right: 10px;
+    font-size: 12px;
+  }
+  .closebtn{
+    background-color: #fff;
+    border-radius: 16px;
+    border: 1px solid #22304A;
+    width: 120px;
+    height: 45px;
+    padding: 8px 12px;
+    justify-content: center;
+    align-items: center;
+    color: black;
+        font-size: 12px;
+
+  }
+  .heading{
+    display: flex;
+    font-size: 20px;
+    color: #364045;
+    margin-top: 8px;
+    margin-left: 15px;
+  }
+  
+  .close-icon {
+    background-color: #F4F7FE;
+    width: 30px;
+    height: 30px;
+    margin-right: 0%;
+    display: flex;
+    border-color: transparent;
+    justify-content: center;
+    align-self: flex-end;
+    position: absolute;
+    top: 0;
+    right: 0;
+  }
+  .closeimg {
+    width: 25px;
+    height: 25px;
+  }
+  .field input,
+.dropdown {
+    height: 40px;
+    padding: 8px 16px;
+    width: 100%;
+    border: unset;
+    border-radius: 3px;
+    background-color: rgb(255, 255, 255);
+    box-shadow: rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px,
+        rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(60, 66, 87, 0.16) 0px 0px 0px 1px,
+        rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px,
+        rgba(0, 0, 0, 0) 0px 0px 0px 0px;
+    justify-content: right;
+    font-size: 12px;
+    margin-bottom: 10px; 
+    color:#2B3674;
+}
+.boxhead{
+    color:#2B3674;
+    font-size:12px;
+  }
+  .table-striped tbody tr {
+    background-color: white;
+
+}
+tr.selected {
+  background-color: #e2e2e2  !important;
+}
+.buttondiv{
+  justify-content: center;
+
+}
+.table thead th {
+  position: sticky;
+  top: 0;
+  background: #fff;
+  z-index: 10;
+}
+.tablediv{
+
+margin: 0%;
+max-height: 300px;
+ overflow-y: auto;
+  overflow-x: auto;}
+
+.path-header {
+  vertical-align: middle !important;
+  text-align: center; 
+    font-size: 12px;
+  
+}
+.sub-header {
+  text-align: center;
+    font-size: 12px;
+
+}
+.divider {
+  border-right: 2px solid #ccc !important;
+}
+
+.compact-table td,
+.compact-table th {
+  padding: 6px 8px !important;
+  vertical-align: middle !important;
+
+  font-size: 12px;
+}
+.compact-table {
+  // display: flex;
+  // align-items: center;
+  margin-left: 50px;
+  width: 70%;
+
+}
+.compact-table ::ng-deep .mat-form-field {
+  margin: 0 !important;
+  width: 100%;
+}
+::ng-deep .mat-mdc-select-value {
+  font-size: 12px !important;
+}
+

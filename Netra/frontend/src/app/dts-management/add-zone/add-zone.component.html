@@ -1,0 +1,161 @@
+<div class="container ">
+    <div class="row">
+
+        <div class="title">
+            <button class="close-icon" [mat-dialog-close]="true">
+                <img src="../../../assets/closeicon_blue.png" alt="" class="closeimg" />
+            </button>
+            <div class="heading">
+                <h3>{{title}}</h3>
+            </div>
+        </div>
+    </div>
+    <div class="formdiv">
+      
+            <form [formGroup]="zoneInfo">
+                <div class="field">
+                    <label class="boxhead">Name of Zone</label><label class="starlabel">*</label><br>
+                    <input class="input" type="text" name = "name" 
+                        formControlName="zoneName" >
+                        <div *ngIf="zoneInfo.get('zoneName')?.touched && zoneInfo.get('zoneName')?.invalid"
+                        class="error-message">
+                         Please enter a Zone Name
+                      </div>
+                </div>
+                <div class="field row">
+                    <div class="col-6">
+                        <label class="boxhead">Zone Start (m) </label><label class="starlabel">*</label><br>
+                        <input class="input" type="number" name = "zonestop" (keydown)="preventNegativeInput($event)"  
+                            formControlName="zoneStart" >
+                            <div *ngIf="zoneInfo.get('zoneStart')?.touched && zoneInfo.get('zoneStart')?.invalid"
+                        class="error-message">
+                        Please enter Zone start 
+                    </div>
+                    </div>
+                    <div class="col-6">
+                        <label class="boxhead">Zone Stop (m)</label><label class="starlabel">*</label><br>
+                        <input class="input" type="number" name = "name" (keydown)="preventNegativeInput($event)"  
+                            formControlName="zoneStop" >
+                            <div *ngIf="zoneInfo.get('zoneStop')?.touched && zoneInfo.get('zoneStop')?.invalid"
+                        class="error-message">
+                        Please enter Zone stop
+                    </div>
+                    </div>
+                     
+                    
+                </div>
+                <div class="field">
+                    <label class="boxhead">No of Subzones</label><br>
+                    <input class="input" type="number" name = "relay" (keydown)="preventNegativeInput($event)"  
+                    formControlName="subzoneCount" >
+                </div>
+               
+                <div class="field">
+                    <label class="boxhead">Relay</label><label class="starlabel">*</label><br>
+                    <input class="input" type="number" name = "relay"  (keydown)="preventNegativeInput($event)"
+                    formControlName="relay" >
+                    <div *ngIf="zoneInfo.get('relay')?.touched && zoneInfo.get('relay')?.invalid"
+                        class="error-message">
+                         Please enter relay value
+                      </div>
+                </div>
+                <div class=" row" > 
+                    <div class="col-6">
+                        <label class="boxhead">Rate of Rise</label><br>
+                    </div>
+                    <div class="col-6">
+                        <input type="checkbox" class="toggle-switch" formControlName="tempRateEnable" (change)="toggleInput()"
+                        >
+                             
+                    </div>
+                    
+                </div>
+                <div  class="field" id="inputField" *ngIf="isToggleChecked || (isEdit && zoneInfo.get('tempRateEnable')?.value)"  >
+                    <input class="input" type="number" id="valueInput" name="value" formControlName="tempRateValue"   (keydown)="preventNegativeInput($event)">
+                    <div *ngIf="zoneInfo.get('tempRateValue')?.touched && zoneInfo.get('tempRateValue')?.invalid"
+                        class="error-message">
+                         Please enter Rate of rise temperature
+                      </div>
+                </div>
+                <div class=" row">
+                    <div class="col-6">
+                        <label class="boxhead">Maximum Temperature</label><br>
+                    </div>
+                    <div class="col-6">
+                        <input type="checkbox"  class="toggle-switch" formControlName="maxTempEnable"
+                        (change)="toggleMaxTempInput()" >
+                    </div>                
+                </div>
+                <div  class="field" id="maxtemp" *ngIf="isMaxTempChecked || (isEdit && zoneInfo.get('maxTempEnable')?.value)" >
+                    <input class="input" type="number" id="valueInput" name="value" formControlName="maxTempValue"   (keydown)="preventNegativeInput($event)">
+                    <div *ngIf="zoneInfo.get('maxTempValue')?.touched && zoneInfo.get('maxTempValue')?.invalid"
+                        class="error-message">
+                         Please enter a Maximum temperature
+                      </div>
+                </div>
+                
+                <div class="row" *ngIf="this.isSingleChannel">
+                    <div class="col-6">
+                        <label class="boxhead">Minimum Temperature</label><br>
+                    </div>
+                    <div class="col-6">
+                        <input type="checkbox"  class="toggle-switch" formControlName="minTempEnable"
+                        (change)="toggleMinTempInput()" >
+                    </div> 
+                </div>
+                <div  class="field" id="mintemp"  *ngIf="isMinTempChecked || (isEdit && zoneInfo.get('minTempEnable')?.value)" >
+                    <input class="input" type="number" id="valueInput" name="value" formControlName="minTempValue" (keydown)="preventNegativeInput($event)">
+                    <div *ngIf="zoneInfo.get('maxTempValue')?.touched && zoneInfo.get('maxTempValue')?.invalid"
+                    class="error-message">
+                     Please enter a Maximum temperature
+                  </div>
+                </div>
+
+
+                <div class="row" *ngIf="!this.isSingleChannel">
+                    <div class="col-6">
+                        <label class="boxhead">Pre Alarm</label><br>
+                    </div>
+                    <div class="col-6">
+                        <input type="checkbox"  class="toggle-switch"  formControlName="prealarmEnable"
+                        (change)="togglePrealarm()"  >
+                    </div>
+                </div>
+                <div  class="field" id="prealarm"  *ngIf="isPrealarm || (isEdit && zoneInfo.get('prealarmEnable')?.value)">
+                    <input class="input" type="number" id="valueInput" name="value" formControlName="prealarmValue"   (keydown)="preventNegativeInput($event)"> 
+                    <div *ngIf="zoneInfo.get('prealarmValue')?.touched && zoneInfo.get('prealarmValue')?.invalid"
+                        class="error-message">
+                         Please enter a Pre-alarm value
+                      </div>
+                </div> 
+                <div class="row" *ngIf="!this.isSingleChannel">
+                    <div class="col-6">
+                        <label class="boxhead">Deviation</label><br>
+                    </div>
+                    <div class="col-6">
+                        <input type="checkbox"  class="toggle-switch "  formControlName="deviationAlarmEnable"
+                        (change)="toggleDeviation()"  >
+                    </div>
+                </div>
+                <div  class="field" id="deviation" *ngIf="isDeviation || (isEdit && zoneInfo.get('deviationAlarmEnable')?.value)" >
+                    <input class="input" type="number" id="valueInput" name="value" formControlName="deviationAlarmValue"  (keydown)="preventNegativeInput($event)">
+                    <div *ngIf="zoneInfo.get('deviationAlarmValue')?.touched && zoneInfo.get('deviationAlarmValue')?.invalid"
+                        class="error-message">
+                         Please enter a Deviation alarm value
+                      </div>
+                </div> 
+            </form>
+        
+    </div>   
+ <div class="row buttondiv  pt-2 pb-3">
+                    <button class="addbtn" (click)="onSaveClick()" >
+                        <img src="../../../assets/plusicon.png" class="plusicon">{{title}}</button>
+                    <button class="closebtn" (click)="onCancel()">Cancel</button>
+                      
+       
+                  </div>
+                  <div *ngIf="mandatoryFieldsError" class=" saveerror-message">
+                    Please fill in all mandatory fields.
+                  </div>  
+                
+</div>

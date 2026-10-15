@@ -1,0 +1,123 @@
+<mat-accordion class="table-accordion">
+  <mat-expansion-panel [(expanded)]="panelOpenState" hideToggle>
+   <mat-expansion-panel-header>
+     
+     <button mat-icon-button class="expansionbtn"
+     (click)="$event.stopPropagation(); panelOpenState = !panelOpenState">
+       <mat-icon>{{ panelOpenState ? 'expand_less' : 'expand_more' }}</mat-icon>
+     </button>
+   </mat-expansion-panel-header>    
+ 
+ <div class="tabledata">
+   <table mat-table [dataSource]="dataSource" class="mat-elevation-z8">
+ 
+     <ng-container matColumnDef="name">
+       <th mat-header-cell *matHeaderCellDef class="headercell">DTS/Sensor</th>
+       <td mat-cell class="datacell" *matCellDef="let data"  matTooltip="{{ data.name }}">{{ data.name | slice:0:10}}...</td>
+     </ng-container>
+ 
+     <ng-container matColumnDef="channelName">
+       <th mat-header-cell *matHeaderCellDef class="headercell">Channel</th>
+       <td mat-cell class="datacell" *matCellDef="let data">{{ data.channelName }}</td>
+     </ng-container>
+ 
+     <ng-container matColumnDef="zoneName">
+       <th mat-header-cell *matHeaderCellDef class="headercell">Zone</th>
+       <td mat-cell class="datacell" *matCellDef="let data">{{ data.zoneName  }}</td>
+     </ng-container>
+     <ng-container matColumnDef="channelDirection">
+      <th mat-header-cell *matHeaderCellDef class="headercell">Direction</th>
+      <td mat-cell class="datacell" *matCellDef="let data">{{ data.channelDirection  }}</td>
+    </ng-container>
+ 
+     <ng-container matColumnDef="alarmId">
+       <th mat-header-cell *matHeaderCellDef class="headercell">Alarm Id</th>
+       <td mat-cell class="datacell" *matCellDef="let data">{{ data.alarmId }}</td>
+     </ng-container>
+ 
+     <ng-container matColumnDef="alarmType">
+       <th mat-header-cell *matHeaderCellDef class="headercell">Alarm Type</th>
+       <td mat-cell class="datacell" *matCellDef="let data" matTooltip="{{ data.alarmType }}">
+        {{ data.alarmType.length > 10 ? (data.alarmType | slice:0:10) + '...' : data.alarmType }}    
+        </td>
+     </ng-container>
+ 
+     <ng-container matColumnDef="alarmValue">
+       <th mat-header-cell *matHeaderCellDef class="headercell">Alarm Value(°C)</th>
+       <td mat-cell class="datacell" *matCellDef="let data">{{ data.alarmValue }}</td>
+     </ng-container>
+ 
+     <ng-container matColumnDef="alarmPosition">
+       <th mat-header-cell *matHeaderCellDef class="headercell">Alarm Position (m)</th>
+       <td mat-cell class="datacell" *matCellDef="let data">{{ data.alarmPosition  }}</td>
+     </ng-container>
+ 
+     <ng-container matColumnDef="alarmTime">
+      <th mat-header-cell *matHeaderCellDef class="headercell">Alarm Time</th>
+      <td mat-cell class="datacell" *matCellDef="let data">
+        <ng-container *ngIf="data.alarmTime !== 'N/A'; else noAlarmTime">
+          {{ data.alarmTime | date: 'short' }}
+        </ng-container>
+        <ng-template #noAlarmTime>N/A</ng-template>
+      </td>
+    </ng-container>
+    
+     <ng-container matColumnDef="endTime">
+      <th mat-header-cell *matHeaderCellDef class="headercell">Alarm End Time</th>
+      <td mat-cell class="datacell" *matCellDef="let data">{{ data.endTime ? (data.endTime | date:'short') : 'N/A' }}</td>
+    </ng-container>
+     <ng-container matColumnDef="status">
+       <th mat-header-cell *matHeaderCellDef class="headercell">Status</th>
+       <td mat-cell class="datacell" *matCellDef="let data">{{ data.status }}</td>
+     </ng-container>
+ 
+     <ng-container matColumnDef="actionTakenBy">
+       <th mat-header-cell *matHeaderCellDef class="headercell">Action Taken By</th>
+       <td mat-cell class="datacell" *matCellDef="let data">{{ data.actionTakenBy || '' }}</td>
+     </ng-container>
+ 
+     <ng-container matColumnDef="comments">
+       <th mat-header-cell *matHeaderCellDef class="headercell">Comments</th>
+       <td mat-cell class="datacell" *matCellDef="let data" matTooltip="{{ data.comments }}">
+        {{ data?.comments 
+          ? (data.comments.length > 15 
+              ? (data.comments | slice:0:15) + '...' 
+              : data.comments) 
+          : '' }}        </td>
+        </ng-container>
+ 
+     <ng-container matColumnDef="action">
+       <th mat-header-cell *matHeaderCellDef class="headercell">Action</th>
+       <td mat-cell class="datacell" *matCellDef="let data">
+         <div class="controls d-flex">
+         
+   <button class="controlbtn" (click)="onControlPanelClick(data, 'Cleared')"
+                  
+   [ngClass]="{'muted': mutedDevices[data.alarmId], 'unmuted': !mutedDevices[data.alarmId],
+   'disabled-button': roleId === '4' || data.isDisabled}">
+Clear
+</button>
+           <button class="controlbtn"  (click)="onControlPanelClick(data, 'Locate')"
+           [ngClass]="{
+           'disabled-button':  roleId === '4' || !data.isDisabled}"  >
+             Locate
+           </button>
+        
+         </div>
+       </td>
+     </ng-container>
+ 
+     <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+     <!-- <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr> -->
+ <tr 
+  mat-row 
+  *matRowDef="let row; columns: displayedColumns;"
+  [ngClass]="getRowClass(row)">
+</tr>
+   </table>
+   <mat-paginator [pageSizeOptions]="[4, 8, 12,16,20]" showFirstLastButtons></mat-paginator>
+ </div>
+ </mat-expansion-panel>
+ </mat-accordion>
+ 
+ 

@@ -1,0 +1,43 @@
+<div class="maindiv container-fluid pl-3">
+  <div class="row successheader">
+    <div class="d-flex justify-content-left">
+      <h3 class="heading pl-3 pt-2">Counting line — {{ cameraName }}</h3>
+      <div class="justify-content-end">
+        <button class="close-icon" (click)="close()">&times;</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="body p-3">
+    <p class="hint">
+      Click two points on the frame to draw the crossing line, choose which side counts as "in", then save.
+      The people-counting AI module reads this before it starts watching this camera.
+    </p>
+
+    <div *ngIf="errorMsg" class="alert-msg err">{{ errorMsg }}</div>
+
+    <div *ngIf="loading" class="loading">Loading snapshot…</div>
+
+    <div class="editor-row" [hidden]="loading || errorMsg">
+      <canvas #canvas class="line-canvas" (click)="onCanvasClick($event)"></canvas>
+
+      <div class="controls">
+        <button class="closebtn" (click)="clearPoints()">Clear points</button>
+
+        <div class="side-block" *ngIf="orientation">
+          <label>In-side</label>
+          <div class="side-choice">
+            <button *ngFor="let side of sideOptions"
+                    [class.active]="inSide === side"
+                    (click)="chooseSide(side)">{{ side }}</button>
+          </div>
+        </div>
+
+        <button class="savebtn" [disabled]="!canSave" (click)="save()">Save line</button>
+        <button class="closebtn" *ngIf="hasSavedLine" (click)="deleteSaved()">Delete saved line</button>
+
+        <div class="status" *ngIf="statusMsg">{{ statusMsg }}</div>
+      </div>
+    </div>
+  </div>
+</div>

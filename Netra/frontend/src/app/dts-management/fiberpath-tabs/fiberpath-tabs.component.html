@@ -1,0 +1,29 @@
+<mat-drawer-container class="usermanagement">
+    <div class="container-fluid pl-0 ">
+  
+       <div class="layout-row">
+  <div class="sidebar" [class.collapsed]="!sidebarOpen">
+            <app-dts-side-panel (sidebarToggled)="onSidebarToggled($event)"></app-dts-side-panel>
+          </div>
+        <div class="main"
+        >
+            <app-dts-header [pageTitle]="currentTab"></app-dts-header>
+           
+
+                <div class="col-12 path p-0" >
+                    <app-fiberpath-drawing></app-fiberpath-drawing>
+                  </div>
+
+
+        </div>
+   
+       </div>
+      
+</div>
+</mat-drawer-container>
+
+   
+  
+    
+
+

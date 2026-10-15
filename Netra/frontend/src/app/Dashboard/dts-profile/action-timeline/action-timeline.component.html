@@ -1,0 +1,36 @@
+<div class="container">
+    <div class="row">
+        <div class="col-12">
+            <div class="heading d-flex pb-4">
+                <div class="heading-alarm pt-3">Alarm History Timeline</div>
+                <button class="close-icon pt-1" [mat-dialog-close]="true">
+                    <img src="../../../assets/closeicon_blue.png" alt="" class="closeimg">
+                </button>
+            </div>
+
+            <div class="scrollable-contents">
+                <div class="container clearcontent mb-4" *ngFor="let item of data">
+                    <div class="name-action d-flex pt-2">
+                        <div class="name-task">
+                            <div class="name">{{item.ActionTakenBy?.userName}}</div>
+                            <div class="task" *ngIf="item.alarmStatus === 'Escalate'">
+                                task assigned to {{item.TaskAssignedTo?.userName}}
+                            </div>
+                        </div>
+                        <div class="status">
+                            <span class="action-stat pl-2 pr-2" [ngStyle]="getStatusColor(item.alarmStatus)">
+                                {{item.alarmStatus}}
+                            </span>
+                        </div>
+                    </div>
+                    <div>
+                        Comments: {{item.comment}}
+                    </div>
+                    <div class="date pt-2">
+                        Last Updated on {{formatDate(item.date)}}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

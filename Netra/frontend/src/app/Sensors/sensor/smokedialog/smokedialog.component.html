@@ -1,0 +1,195 @@
+<div class="container flex-column p-0">
+  <div class="title  p-0 fixed-header">
+
+ <div class=" pl-2 pt-1">
+    <h3 class="heading">{{title}}</h3>
+</div>
+<div class="closebtndiv ">
+    <button class="close-icon" [mat-dialog-close]="true">
+        <img src="../../../assets/closeicon_blue.png" alt="" class="closeimg" >
+    </button>
+</div>
+  
+</div> 
+<div class="scrollable-content">
+  <div class="panel">
+    <div class="heading-smoke">Panels</div>
+    <form [formGroup]="panelForm">
+      <div class="form-group pt-1">
+         <div class="col-4 p-0">
+        <label class="sub-heading" for="panelName">Panel Name</label>
+  </div>
+        <input class="input" id="panelName" formControlName="panelName" type="text" />
+      </div>
+<!-- Vendor Name -->
+<div class="col-12 d-flex p-0 mt-1">
+  <div class="col-4 p-0">
+    <label class="sub-heading" for="vendorName">Vendor Name</label>
+  </div>
+  <select class="form-select w-100" formControlName="vendorName" (change)="onVendorChange()">
+    <option value="" disabled>Select Vendor</option>
+    <option *ngFor="let vendor of vendorNames" [value]="vendor">{{ vendor }}</option>
+  </select>
+</div>
+
+<!-- Model Number -->
+<div class="col-12 d-flex p-0 mt-1">
+  <div class="col-4 p-0">
+    <label class="sub-heading" for="modelNum">Model Number</label>
+  </div>
+  <select class="form-select w-100" formControlName="modelNum" [disabled]="!filteredModels.length" (change)="onModelChange($event)">
+    <option value="" disabled>Select Model</option>
+    <option *ngFor="let model of filteredModels" [value]="model">{{ model }}</option>
+  </select>
+</div>
+
+
+      <div class="col-12 d-flex p-0">
+        <div class="col-4 form-group-loop d-flex p-0 pt-2">
+          <div class="col-4 p-0">
+            <label class="d-block sub-heading pt-2" for="loopCards">Slave ID </label>
+          </div>
+          <div class="col-8 p-0">
+            <input class="input" id="slaveId" formControlName="slaveId" type="number" />
+          </div>
+        </div>
+        <div class="col-8 form-group-loop d-flex p-0 pt-2 pl-5">
+          <div class="col-4 p-0">
+            <label class="sub-heading pt-2" for="loopCards">Loop Card Limit</label>
+          </div>
+          <div class="col-8 pl-1">
+            <div  *ngIf="isEdit">
+              <div class=""><input  class="input" id="loopCards" formControlName="loopCards" type="number" /></div>
+              <div class="pb-2"><small  class="disabled-alert">Editing is disabled for this field.</small></div>
+            </div>
+            <div class="" *ngIf="!isEdit">
+              <div class=""><input id="loopCards"  class="input" formControlName="loopCards" type="number" /></div>
+              <div class="pb-2"><small  class="disabled-alert">Enter No Between 1 & 5</small></div>
+
+            </div>
+            
+          </div>
+        </div>
+      </div>
+    
+
+      <div class="connectivity-details">
+        <h4 class="connectivity">Connectivity Details</h4>
+
+        <div class="form-group">
+          <div class="col-4">
+            <label class="sub-heading" for="ipAddress">IP Address</label>
+          </div>
+         
+          <input id="ipAddress" class="input" formControlName="ipAddress" type="text" (keypress)="restrictIpInput($event)" />
+          
+        </div>
+        <div class="col-12 message pt-0 d-flex">
+            <div class="error-message text-danger pl-5" *ngIf="panelForm.get('ipAddress')?.hasError('invalidIP') && panelForm.get('ipAddress')?.touched">
+             Invalid IP address.
+            </div>
+          </div>
+         
+       
+
+        <div class="form-group">
+            <div class="col-4">
+              <label class="sub-heading" for="port">Port</label>
+            </div>
+            <input id="port" class="input"  formControlName="port" type="text" (keypress)="restrictIpInput($event)" />
+   
+          
+        </div>
+        <div>
+          <div class="error-messages text-danger" *ngIf="panelForm.get('port')?.hasError('min') && panelForm.get('port')?.touched">
+            Port number cannot be less than 1.
+          </div>
+          <div class="error-messages text-danger" *ngIf="panelForm.get('port')?.hasError('max') && panelForm.get('port')?.touched">
+            Port number cannot exceed 65535.
+          </div>
+        </div>
+      </div>
+      <div class="row buttondiv">
+      <button *ngIf="!isEdit" type="submit" class="addbtn mb-1 " [disabled]="panelForm.invalid|| isPanelAdded"  (click)="onAddPanel()">Add Panel </button>
+      <button *ngIf="isEdit" type="submit" class="addbtn mb-1" [disabled]="panelForm.invalid" (click)="onEditPanel()" >{{savepanel}}</button>
+
+      </div>
+    </form>
+  </div>
+  <div class="sensor" *ngIf="isPanelAdded || isEdit">
+    <div class="heading-smoke">Sensors</div>
+    <form [formGroup]="sensorForm">
+      <div class="form-group">
+        <label class="sub-heading" for="sensorName">Name of the sensor</label>
+        <input  class="input" id="sensorName" formControlName="name" type="text" />
+      </div>
+     
+     
+      <div class="form-group">
+        <label class="sub-heading" for="type">Type </label>
+         <select id="sensortype" class="dropdown" formControlName="sensorType" (change)="onSensorTypeChange($event)">
+          <option value="" disabled selected>Select the type</option>
+         <option class="loop-dropdown" *ngFor="let sensor of sensorTypes" [value]=""sensor>{{sensor}}</option>
+        </select>
+        <div *ngIf="sensorForm.get('sensorType')?.invalid && sensorForm.get('sensorType')?.touched"
+       class="text-danger">
+    Sensor Type is required.
+  </div>
+        </div>
+      <div  class="form-group">
+        <label class="sub-heading" for="loopCard">Loop card</label>
+        <select  id="loopCard" class="dropdown" formControlName="loopCardId" (change)="changeLoopCard($event)">
+          <option class="loop-dropdown" *ngFor="let card of loopCard" [value]="card.loopCardId">{{card.loopCardId}}</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="sub-heading" for="deviceId">Device Id</label>
+        <input class="input" id="deviceId" formControlName="deviceId" type="number" />
+        <div *ngIf="sensorForm.get('deviceId')?.invalid && sensorForm.get('deviceId')?.touched"
+        class="text-danger">
+     Device ID is required.
+   </div>
+      </div>
+      <button type="submit" class="addbtn mb-1" [disabled]="sensorForm.invalid" (click)="addSensor()">Add Sensor</button>
+
+    </form>
+
+    <div class="table-container">
+      <table>
+        <thead>
+          <tr >
+            <th class="tabledata">Name</th>
+            <th class="tabledata">Sensor Type</th>
+            <th class="tabledata">Loop Card</th>
+            <th class="tabledata">Device Id</th>
+            <th class="tabledata" *ngIf="isEdit">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let sensor of sensors;let i = index">
+            <td class="tabledata" [title]="sensor.name">{{ sensor.name.length > 8 ? (sensor.name.substring(0, 8) + '...') : sensor.name }}</td>
+            <td class="tabledata">{{sensor.sensorType}}</td>
+            <td class="tabledata">{{ sensor.loopId }}</td>
+            <td class="tabledata">{{ sensor.deviceId }}</td>
+            <td *ngIf="isEdit">
+              <button class="icon" (click)="editSensor(i)"> <img src="../../../assets/useredit.svg"></button>
+              <button class="icon" (click)="deleteSensor(i)"> <img src="../../../assets/deleteuser.svg"></button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+   
+
+  </div>
+</div> 
+  
+
+  
+
+  <div class="fixed-footer pb-3" *ngIf="isPanelAdded || isEdit">
+  <button *ngIf="!isEdit" class="addbtn"  (click)="saveallsensors()">Save All </button>
+  <button *ngIf="isEdit" class="addbtn" (click)="updateAllSensors()">Update All</button>
+  </div>
+
+</div>

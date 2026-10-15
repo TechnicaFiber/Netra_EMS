@@ -1,0 +1,54 @@
+
+  <mat-drawer-container class="usermanagement">
+    <div class="container-fluid main pl-0 layout-row">
+    
+        <div class="sidebar" [class.collapsed]="!sidebarOpen">
+            <app-dts-side-panel (sidebarToggled)="onSidebarToggled($event)"></app-dts-side-panel>
+          </div>
+        <div class="main">
+            <app-dts-header [pageTitle]="currentTab"></app-dts-header>
+            <div class="col-12 contentpage pl-0">
+
+                
+
+                <mat-card class="mat-card">
+                    <mat-card-content></mat-card-content>
+                    <mat-tab-group  mat-stretch-tabs="false" mat-align-tabs="start" class="profile-parent" (selectedIndexChange)="updateCurrentTab($event)" [(selectedIndex)]="selectedTabIndex">
+                        <div class="col-12">
+
+                            <mat-tab label ="DTS Profile" class="custom-tab">
+                                <ng-template matTabContent>
+                                    <div class="col-12 pb-2">
+                                      
+                                        <app-temperaturegraph [streamTitle]="dtsName"></app-temperaturegraph>
+                                    </div>
+                                </ng-template>
+                                </mat-tab>  
+                        </div>
+                        
+                        <mat-tab label="Alarm Management" class="custom-tab" *ngIf="roleId !='4'">
+                                <ng-template matTabContent>
+                                    <div class="col-12">
+                                        <app-alarmmanagement [streamTitle]="dtsName"></app-alarmmanagement>
+                                    </div>
+                                </ng-template>
+                        </mat-tab>
+                        <mat-tab label="History Of Alarm"  class="custom-tab" *ngIf="roleId !='4'" >
+                            <ng-template matTabContent>
+                                <div class="col-12 history">
+                                    <app-historyalarm></app-historyalarm>
+                                </div>
+                            </ng-template>
+                       
+                    </mat-tab>
+                      </mat-tab-group>
+                  </mat-card>
+               
+            </div>
+
+        </div>
+    
+</div>
+    </mat-drawer-container>
+    
+

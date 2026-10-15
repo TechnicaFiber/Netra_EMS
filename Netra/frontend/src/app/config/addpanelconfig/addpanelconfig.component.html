@@ -1,0 +1,63 @@
+<div class="container">
+    <div class="row">
+        <div class="col-12">
+               <div class="title">
+            <button class="close-icon" [mat-dialog-close]="true">
+                <img src="../../../assets/closeicon_blue.png" alt="" class="closeimg" />
+            </button>
+            <div class="heading">
+                <h3>{{title}}</h3>
+            </div>
+        </div>
+            <form [formGroup]="panelForm">
+                <div class="field pt-3">
+                  <label class="boxhead">Vendor Company Name</label><label class="starlabel">*</label><br />
+                  <input type="text" formControlName="vendorName" class="input-field-id" />
+                </div>
+                <div *ngIf="formSubmitted && panelForm.get('vendorName')?.invalid" class="error-msg">
+                  Vendor Company Name is required.
+                </div>
+                <div class="field pt-3">
+                  <label class="boxhead">Model No</label><label class="starlabel">*</label><br />
+                  <input type="text" formControlName="model" class="input-field-id" />
+                </div>
+                <div *ngIf="formSubmitted && panelForm.get('model')?.invalid" class="error-msg">
+                 Model number is required.
+                </div>
+                <div class="field pt-3">
+                    <label class="boxhead">Upload File</label>
+                    <div class="input-icon-wrapper">
+                      <input
+                        type="text"
+                        [value]="selectedFileName"
+                        placeholder="No file selected"
+                        readonly
+                        class="input-field-id"
+                      />
+                      <i class="fa fa-upload upload-icon"></i>
+                      <input
+                        type="file"
+                        id="fileUpload"
+                        (change)="onFileSelected($event)"
+                        class="file-input-overlay"
+                        accept=".xls,.xlsx,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+                      />
+                    </div>
+                  
+                    <mat-progress-bar
+                      *ngIf="isUploading"
+                      mode="determinate"
+                      [value]="uploadProgress"
+                    ></mat-progress-bar>
+                  </div>
+                  
+              </form>
+              
+
+            <div class="actionbtn pt-3 pb-3 d-flex">
+                <button class="savebtn" (click)="onSave()">Save</button>
+                <button class="cancelbtn" [mat-dialog-close]="true">Cancel</button>
+           </div>
+        </div>
+    </div>
+</div>

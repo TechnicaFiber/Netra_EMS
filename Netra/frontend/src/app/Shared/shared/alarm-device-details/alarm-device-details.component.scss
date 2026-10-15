@@ -1,0 +1,98 @@
+.alarm-table{
+  width:100%;
+  border-collapse: collapse;
+  font-size:12px;
+  color:#2B3674;
+}
+.container{
+  padding:0;
+}
+.alarm-table th{
+  text-align:left;
+  padding:10px;
+  border-bottom:1px solid #E6E9F0;
+  background:#F4F7FE;
+}
+
+.alarm-table td{
+  padding:10px;
+  border-bottom:1px solid #E6E9F0;
+}
+
+.alarm-status{
+  color:red;
+  font-weight:500;
+}
+
+.alarm-table tbody{
+  max-height:250px;
+  overflow-x:auto;
+}
+.table-scroll{
+  max-height:250px;
+  overflow-y:auto;
+}
+
+.alarm-table{
+  width:100%;
+  border-collapse: collapse;
+  font-size:12px;
+  color:#2B3674;
+}
+.close-icon {
+  background-color: #F4F7FE;
+  width: 30px;
+  height:30px;
+  margin-right: 0%;
+  display: flex;
+  border-color: transparent;
+  border-radius: 8px;
+  justify-content: center;
+}
+.closeimg {
+  width: 25px;
+  height: 25px;
+}
+.closebtndiv{
+  padding-left: 0;
+  padding-right: 0px;
+    }
+    .title{
+  display: flex;
+  justify-content: space-between;
+  
+}
+.heading {
+  font-size: 14px; 
+  font-weight: 500;
+  color: #1f2130;
+  margin: 0;
+}
+.icon-btn {
+  background-color: transparent;
+  border: none;
+  // color: white;
+  cursor: pointer;
+  font-size: 18px;
+   align-items: center;
+  justify-content: center;
+  display: flex;
+}
+
+.material-icons {
+  font-size: 20px;
+}
+.hooter-col {
+  width: 80%;
+}
+
+.action-col {
+  width: 20%;
+  text-align: center;
+}
+.icon-btn:active{
+  transform: scale(0.85);
+  transition: 0.1s;
+   background-color: #f1f1f1;   /* light blue */
+  border-radius: 4px;
+}

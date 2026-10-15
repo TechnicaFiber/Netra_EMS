@@ -1,0 +1,133 @@
+<div class="container-fluid">
+  <div class="row title">
+    <div class="title">
+      <button class="close-icon" [mat-dialog-close]="true">
+        <img src="../../../assets/closeicon_blue.png" alt="" class="closeimg" />
+      </button>
+      <div class="heading">
+        <h3> Device Mapping</h3>
+      </div>
+    </div>
+  </div>
+
+  <div class="formdiv">
+    <form [formGroup]="deviceForm">
+      <!-- Device Type -->
+<div class="field">
+<label class="boxhead">Device Type</label><label class="starlabel">*</label><br />
+<select class="dropdown" formControlName="deviceType" (change)="onDeviceTypeChange($event)">
+  <option value="">Select Type</option>
+  <option *ngFor="let type of deviceTypes" [value]="type.id">{{ type.name }}</option>
+</select>
+<div class="error" *ngIf="deviceForm.get('deviceType')?.invalid && (deviceForm.get('deviceType')?.dirty || deviceForm.get('deviceType')?.touched)">
+  Device Type is required.
+</div>
+</div>
+
+      <!-- Device Name -->
+      <div class="field">
+        <label class="boxhead">Device Name</label><label class="starlabel">*</label><br />
+        <select class="dropdown" formControlName="deviceName">
+          <option value="">Select Device</option>
+          <option *ngFor="let device of deviceNames" [value]="device.id">{{ device.name }}</option>
+        </select>
+        <div class="error" *ngIf="deviceForm.get('deviceName')?.invalid && (deviceForm.get('deviceName')?.dirty || deviceForm.get('deviceName')?.touched)">
+          Device Name is required.
+        </div>
+      </div>
+
+      <!-- Channel (DTS Only) -->
+      <div class="field" *ngIf="isDTS">
+        <label class="boxhead">Channel</label><label class="starlabel">*</label><br />
+        <select class="dropdown" formControlName="channel" (change)="onChannelChange($event)">
+          <option value="">Select Channel</option>
+          <option *ngFor="let ch of channels" [value]="ch.id">{{ ch.channelName }}</option>
+        </select>
+        <div class="error" *ngIf="deviceForm.get('channel')?.invalid && (deviceForm.get('channel')?.dirty || deviceForm.get('channel')?.touched)">
+          Channel is required.
+        </div>
+      </div>
+
+      <!-- Length (DTS Only) -->
+      <div class="field" *ngIf="isDTS">
+        <label class="boxhead">Length (m)</label><label class="starlabel">*</label><br />
+        <input class="input" type="text" formControlName="length" readonly />
+        <div class="error" *ngIf="deviceForm.get('length')?.invalid && (deviceForm.get('length')?.dirty || deviceForm.get('length')?.touched)">
+          Length is required.
+        </div>
+       
+      </div>
+
+      <!-- From - To (DTS Only) -->
+      <div class="field" *ngIf="isDTS"> 
+          <div style="display: flex; gap: 10px;">
+            <div style="flex: 1;">
+              <label class="boxhead">Channel Length From</label><label class="starlabel">*</label>
+              <input class="input" type="number" formControlName="from" placeholder="From" min="0" (keydown)="preventNegativeInput($event)" />
+              <div class="error" *ngIf="deviceForm.get('from')?.invalid && (deviceForm.get('from')?.dirty || deviceForm.get('from')?.touched)">
+                From value is required.
+              </div>
+              <div class="error" *ngIf="deviceForm.hasError('fromInvalid') && (deviceForm.get('from')?.touched)">
+                From value must be greater than or equal to 0.
+              </div>
+             
+              <div class="error" *ngIf="deviceForm.hasError('fromOutOfRange') && deviceForm.get('from')?.touched">
+                From must be less than channel length ({{ deviceForm.get('length')?.value }}).
+              </div>
+            </div>
+            <div style="flex: 1;">
+              <label class="boxhead">Channel Length To</label><label class="starlabel">*</label>
+              <input class="input" type="number" formControlName="to" placeholder="To" min="0" (keydown)="preventNegativeInput($event)" />
+              <div class="error" *ngIf="deviceForm.get('to')?.invalid && (deviceForm.get('to')?.dirty || deviceForm.get('to')?.touched)">
+                To value is required.
+              </div>
+              <div class="error" *ngIf="deviceForm.hasError('toInvalid') && (deviceForm.get('to')?.touched)">
+                To value must be less than or equal to channel length ({{ deviceForm.get('length')?.value }}).
+              </div>
+              
+              <!-- Range -->
+              <div class="error" *ngIf="deviceForm.hasError('rangeInvalid') && (deviceForm.get('to')?.touched || deviceForm.get('from')?.touched)">
+                "From" must be less than "To".
+              </div>
+            </div>
+          </div>
+        </div>
+        
+
+      <!-- Camera -->
+      <div class="field">
+        <label class="boxhead">Camera</label><label class="starlabel">*</label><br />
+        <select class="dropdown" formControlName="camera">
+          <option value="">Select Camera</option>
+          <option *ngFor="let cam of cameras" [ngValue]="cam.id">{{ cam.name }}</option>
+        </select>
+        <div class="error" *ngIf="deviceForm.get('camera')?.invalid && (deviceForm.get('camera')?.dirty || deviceForm.get('camera')?.touched)">
+          Camera is required.
+        </div>
+      </div>
+
+      <!-- Preset -->
+      <div class="field">
+        <label class="boxhead">Preset</label>
+        <select class="dropdown" formControlName="preset"
+        (click)="onPresetClick()" [disabled]="!!deviceForm.get('preset')?.disabled">
+          <option value="">Select Preset</option>
+          <option *ngFor="let p of availablePresets" [ngValue]="p.id">{{ p.name  }}</option>
+        </select>
+        <div class="error" *ngIf="deviceForm.get('preset')?.invalid && (deviceForm.get('preset')?.dirty || deviceForm.get('preset')?.touched)">
+          Preset is required.
+        </div>
+              </div>
+              <div *ngIf="nvrPtzRestrictedMessage" class="error" >
+  {{ nvrPtzMessageText }}
+</div>
+    </form>
+  </div>
+
+  <div class="row buttondiv pt-2 pb-2">
+    <button class="addbtn" (click)="onSubmit()">
+Save
+    </button>
+    <button class="closebtn" [mat-dialog-close]="true">Cancel</button>
+  </div>
+</div>

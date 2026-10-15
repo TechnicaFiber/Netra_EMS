@@ -1,0 +1,172 @@
+.title{
+    display: flex;
+    justify-content: space-between;
+    }
+    .heading{
+      font-size: 18px;
+      font-weight: 600;
+    }
+    .close-icon {
+      background-color: #F4F7FE;
+      width: 30px;
+      height: 30px;
+      margin-right: 0%;
+      display: flex;
+      border-color: transparent;
+      justify-content: center;
+      align-self: flex-end;
+      position: absolute;
+      top: 0;
+      right: 0;
+    }
+    .closeimg {
+      width: 25px;
+      height: 25px;
+    }
+    .field input, select, textarea {
+        line-height: 26px;
+        padding: 8px 16px;
+        padding-bottom: 2px;
+        width: 100%;
+        border: unset;
+        border-radius: 3px;
+        background-color: #ffffff;
+        box-shadow: rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px,
+          rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(60, 66, 87, 0.16) 0px 0px 0px 1px,
+          rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px,
+          rgba(0, 0, 0, 0) 0px 0px 0px 0px;
+        justify-content: right;  
+        font-size: 12px;
+        margin-bottom: 12px;
+      }
+      .input-field-id {
+        width: 60%;  
+        font-size: 12px;    
+      }
+      input[type="number"] {
+        width: 60%; 
+      }
+      input.input-field-id:focus {
+        outline: none;
+      }
+    .boxhead{
+        font-size: 12px;
+        font-weight: 500;
+    }
+    .connectivity-details{
+      font-size: 14px;
+      font-weight: 500;
+    }
+    .actionbtn{
+      justify-content:right;
+    }
+     .savebtn{
+      background-color: #22304A;
+    border-radius: 16px;
+    border: 1px solid #FFF;
+    width: 120px;
+    height: 45px;
+    padding: 8px 12px;
+    justify-content: center;
+    align-items: center;
+    color: #fff;
+    margin-right: 10px;
+    font-size: 14px;
+    }
+    .savebtn:disabled{
+      background-color: grey;
+      cursor: not-allowed;
+    }
+    .cancelbtn{
+      background-color: #fff;
+    border-radius: 16px;
+    border: 1px solid #22304A;
+    width: 120px;
+    height: 45px;
+    padding: 8px 12px;
+    justify-content: center;
+    align-items: center;
+    color: black;
+        font-size: 14px;
+
+    }
+
+    :host ::ng-deep .mat-radio-outer-circle{
+      border-radius:2px;
+    }
+    :host ::ng-deep .mat-radio-inner-circle{
+        border-radius:2px;
+        background-color: transparent!important;
+        border-bottom: 4px solid white;
+        border-right:4px solid white;
+        height:30px;  
+        width:15px;
+        margin-top: -8px;
+       margin-left: 3px;
+    }
+    :host ::ng-deep .mat-radio-checked .mat-radio-outer-circle{
+       background:#ff4081!important;
+    }
+    :host ::ng-deep .mat-radio-checked .mat-radio-inner-circle{
+       transform: rotate(45deg) scale(0.5);
+    }
+ 
+    :host ::ng-deep .mat-radio-button .mat-radio-ripple{
+      height: 20px; 
+      width: 20px;  
+      left: calc(50% - 10px); 
+      top: calc(50% - 10px); 
+    }
+
+    
+    h2 {
+      text-align: left;
+    }
+    
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    
+    td, th {
+      padding: 4px;
+      text-align: center;
+            font-size: 12px;
+
+    }
+    
+    th {
+      background-color: #f2f2f2;
+    }
+    .radio-group {
+      display: flex;
+      align-items: center;
+      gap: 5px; 
+    }
+    
+    .radio-group label {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+    }
+    .preset{
+      width: 50px;  
+      text-align: center;
+            font-size: 12px;
+
+    }
+    .name{
+      width: 150px;  
+      text-align: center;
+      font-size: 12px;
+    }
+    .warning-message {
+      color: red;
+      font-weight: bold;
+      margin-top: 10px;
+      padding: 10px;
+font-size: 10px;
+    }
+    .text-danger{
+     font-size: 10px; 
+    }

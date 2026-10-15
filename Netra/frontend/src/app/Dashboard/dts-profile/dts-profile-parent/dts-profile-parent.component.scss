@@ -1,0 +1,157 @@
+.usermanagement{
+  height: 100vh;
+width: 100%;
+background-color: #F4F7FE;
+overflow: hidden; 
+box-sizing: border-box;
+border-radius: 15px;
+display: block;
+}
+.layout-row {
+  display: flex;
+  flex-direction: row;
+  height: 100%;
+  gap: 0;
+  min-width: 0; 
+}
+.sidebar {
+  flex: 0 0 190px;
+    transition: flex-basis 0.3s ease;
+    // background: #fff;
+    // border-right: 1px solid #eee;
+    border-radius: 8px; 
+    overflow-y: auto;
+    // box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+.sidebar.collapsed {
+  flex-basis: 80px;
+  margin-right: 30px;;
+}
+.main {
+  flex: 1 1 auto;     
+  overflow: auto;     
+  padding-left: 25px;
+
+}
+.tabledata{
+    overflow:auto;
+ max-height: 510px;
+  overflow-y: scroll;
+  overflow-x: hidden;
+}
+.container{
+    background-color: #fff;
+    border-radius: 15px;
+}
+@media (min-width: 1200px) {
+    .container,
+    .container-lg,
+    .container-md,
+    .container-sm,
+    .container-xl {
+      max-width: 1200px;
+    }
+  }
+  .heading{
+    padding-top: 6px;
+    margin: 0;
+    color:#2B3674;
+    font-size: 24px;
+    font-weight: 700;
+    padding-left: 25px;
+  }
+  .dtsimage{
+    padding-right: 3px;
+   
+  }
+
+  .dtsname {
+  display: flex;
+  align-items: center;
+  max-width: 250px; 
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mat-icon-rtl-mirror {
+  flex-shrink: 0; 
+  margin-right: 8px; 
+  cursor: pointer;
+}
+  .zone-cell {
+    display: flex;
+  }
+  
+  .zone-rectangle {
+    width: 10px; 
+    height: 10px; 
+    border-radius: 3px;
+    border-color:#A3AED0;
+  }
+  
+::ng-deep thead {
+  position: sticky;
+  top: 0;
+  background-color: #f9f9f9;
+  z-index: 1;
+}
+.tabledata::-webkit-scrollbar {
+  width: 0;
+
+  background: transparent;
+}
+.tabledata mat-cell {
+  color:#1A1A1A;
+  font-size: 12px;
+  font-weight: 700;
+}
+.tabledata mat-header-cell{
+  color:#A3AED0;
+  font-size: 12px;
+  font-weight: 500;
+  justify-content: center;
+}
+.status-image{
+  padding-right: 3px;
+}
+
+.datacell{
+  
+  justify-content: center;
+}
+.actionbtn{
+  background-color: #fff;
+  border-radius: 16px;
+  border: 1px solid #22304A;
+  width: 120px;
+  height: 35px;
+  padding: 8px 12px;
+  justify-content: center;
+  align-items: center;
+  color: black;
+  
+}
+.controlbtn{
+  background-color: #fff;
+  border-radius: 16px;
+  border: 1px solid #22304A;
+  height: 35px;
+}
+
+::ng-deep mat-paginator  {
+  align-items: center;
+  position: sticky;
+  bottom: 0;
+}
+::ng-deep .mdc-notched-outline{
+  display: none;
+}
+.controlbtn.muted {
+  color: red;
+}
+.disabled-button {
+  cursor: default;
+  pointer-events: none; 
+}

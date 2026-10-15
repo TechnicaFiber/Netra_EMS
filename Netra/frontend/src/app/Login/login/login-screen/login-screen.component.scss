@@ -1,0 +1,358 @@
+.maindiv {
+    display: flex;
+    padding-left: 2%;
+    padding-right: 0px;
+    justify-content: center;
+    height: 100vh;
+}
+.top-left-logo {
+  position: absolute;
+  top: 15px;
+  left: 20px;
+  z-index: 1000;
+}
+
+.top-left-logo img {
+  height: 25px;
+  width:95px
+}
+.eye-corner-logo{
+  position: absolute;
+ top: -5px;   
+   right: 7px;
+  width: 120px;
+  height: 90px;
+  background-color: transparent;
+  // opacity: 0.5;
+}
+.arrowicon {
+    vertical-align: middle;
+    padding-bottom: 18px;
+}
+.backto {
+    text-align: center;
+}
+
+.backto-heading {
+    font-size: 12px; 
+    color: #A3AED0;
+}
+.logindiv{
+    width: 80%;
+    padding-top: 10px;
+    padding-left: 35px;
+    justify-content: center;
+    border-radius: 25px;
+    padding-bottom: 20px;
+    position: relative;
+}
+.titleheader {
+    font-size: 36px;
+    color: #2B3674;
+}
+.heading{
+    font-size:14px;
+    color: #2B3674;
+
+}
+.form-control{
+    border-radius: 16px;
+    width:90%
+   
+
+}
+.labels{
+    font-size: 12px;
+    color: #2B3674;
+    font-weight: 600;
+}
+.text-danger {
+    font-size: 10px;
+}
+.formcheckinline {
+    justify-content: space-between;
+}
+.forgotpswrd {
+    justify-content: right;
+    color: #22304A;
+font-size: 13px;
+}
+
+.logintype {
+    display: flex;
+    justify-content:left;
+    padding-top: 10px;
+}
+.loginbttn {
+    border-radius: 16px;
+    justify-content: center;
+    line-height: 38px;
+    width: 90%;
+    background-color: #22304A;
+    color: #fff;
+    border-color: transparent;
+}
+.signUp {
+    color: #114ca5;
+}
+
+.form-check-label{
+color:#2B3674;
+}
+.password-input-wrapper {
+    position: relative;
+}
+.input{
+    font-size: 12px;
+}
+.eye-icon {
+    position: absolute;
+    top: 50%;
+    right: 70px; 
+    transform: translateY(-50%);
+    cursor: pointer;
+}
+
+// .logo{
+//     width: 42%;
+//     padding-left: 5px;
+// }
+.logo {
+  height: 99vh;
+  overflow: hidden;
+//   position: relative;
+      width: 100vw;
+
+}
+
+// .carousel-container {
+//   width: 100%;
+//   height: 100%;
+// //   position: relative;
+// }
+
+// .carousel-img {
+//   width: 100%;
+//   height: 100%;
+//   object-fit: cover;
+// }
+
+/* Overlay */
+// .overlay-content {
+//   position: absolute;
+//   top: 35%;
+//   left: 50%;
+//   transform: translate(-50%, -50%);
+//   text-align: center;
+//   color: white;
+// }
+
+.technica-logo {
+  width: 120px;
+  margin-bottom: 15px;
+}
+
+// .main-title {
+//   font-size: 48px;
+//   font-weight: 600;
+//   letter-spacing: 3px;
+//   margin: 0;
+// }
+
+// .sub-title {
+//   font-size: 22px;
+//   font-weight: 300;
+//   margin-top: 10px;
+// }
+
+// .carousel-container {
+//   position: relative;
+//   width: 100%;
+//   height: 100%;
+// }
+
+// .carousel-img {
+//   width: 100%;
+//   height: 100%;
+//   object-fit: cover;
+// }
+
+// /* DARK OVERLAY LAYER */
+// .image-overlay {
+//   position: absolute;
+//   inset: 0;
+// //   background: rgba(0, 0, 0, 0.05);   // 45% dark layer
+// }
+
+
+// .overlay-content {
+//   position: absolute;
+//   top: 35%;
+//   left: 50%;
+//   transform: translate(-50%, -50%);
+//   text-align: center;
+//   color: white;
+//   z-index: 2;
+// }
+
+
+::ng-deep .mat-mdc-snack-bar-container {
+    --mat-mdc-snack-bar-button-color: #ff4081;
+    --mdc-snackbar-container-color: #ffffff !important;
+    --mdc-snackbar-supporting-text-color: #000000 !important;
+}
+::ng-deep .mdc-snackbar__surface {
+    padding-right: 0px!important;
+}
+
+::ng-deep .mat-mdc-snack-bar-container .mdc-snackbar__surface {
+    min-width: 180px !important;
+}
+
+::ng-deep .mdc-button {
+    padding: 0 0px 0 24px !important;
+}
+
+::ng-deep .mdc-snackbar__label {
+    padding: 8px 0px 8px 14px !important;
+}
+input[type="password"] {
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+}
+input[type="password"]::-ms-reveal,
+input[type="password"]::-ms-clear {
+    display: none;
+}
+.navy-logo {
+    width: 80px;
+    height: auto;
+    margin-bottom: 50px;
+    background-color: #fff;
+    justify-content: center;
+
+  }
+  .logo-header{
+    justify-content: center;
+    padding-left: 220px;
+  }
+  .starlabel{
+    color: red;
+    font-size: 16px;
+    padding-left: 2px;
+  }
+
+  .carousel-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.carousel-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Center container */
+.overlay-content {
+  position: absolute;
+    top: 45%;
+  left: 40%; 
+  transform: translate(-50%, -50%);
+ text-align: left;   
+}
+
+
+// .main-title {
+//   font-size: 56px;
+//   font-weight: 700;
+//   color: white;
+//   text-shadow: 0 4px 10px rgba(0,0,0,0.6);
+// }
+// .sub-title {
+//   font-size: 22px;
+//     font-weight: 700;
+
+//   color: white;
+  
+//   text-shadow: 0 4px 10px rgba(0,0,0,0.6);
+// }
+
+
+
+.main-title {
+  font-size: 70px;
+  font-weight: 800;
+  letter-spacing: 3px;
+  color: #ffffff;
+  text-transform: uppercase;
+//   text-shadow:
+//     0 3px 6px rgba(0,0,0,0.6),
+//     0 8px 20px rgba(0,0,0,0.4);
+ text-shadow:
+    1px 1px 0 #1a1a1a,
+    2px 2px 0 #1a1a1a,
+    3px 3px 0 #1a1a1a,
+    4px 4px 6px rgba(0,0,0,0.5),
+    8px 8px 20px rgba(0,0,0,0.4);
+}
+
+.sub-title {
+  font-size: 38px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  color: #ffffff;
+  margin-top: 25px;
+//    text-shadow:
+//     0 3px 6px rgba(0,0,0,0.6),
+//     0 8px 20px rgba(0,0,0,0.4);
+ text-shadow:
+     1px 1px 0 #1a1a1a,
+    2px 2px 0 #1a1a1a,
+    3px 3px 0 #1a1a1a,
+    4px 4px 6px rgba(0,0,0,0.5),
+    8px 8px 20px rgba(0,0,0,0.4);
+}
+
+.technica-block {
+  display: flex;
+  align-items: left;
+  justify-content: left;
+  gap: 30px;
+  margin-bottom: 20px;
+}
+
+
+.technica-text {
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: 4px;
+  color: #ffffff;
+  margin-top: 20px;
+
+ text-shadow:
+    1px 1px 0 #1a1a1a,
+    2px 2px 0 #1a1a1a,
+    3px 3px 0 #1a1a1a,
+    4px 4px 6px rgba(0,0,0,0.5),
+    8px 8px 20px rgba(0,0,0,0.4);
+// text-shadow:
+//     0 2px 4px rgba(0,0,0,0.6); 
+}
+
+.technica-text span {
+  font-size: 22px;
+  font-weight: 700;
+ margin-top: 8px;   
+display: block; 
+  letter-spacing: 3px;
+
+ text-shadow:
+    1px 1px 0 #1a1a1a,
+    2px 2px 0 #1a1a1a,
+    3px 3px 0 #1a1a1a,
+    4px 4px 6px rgba(0,0,0,0.5),
+    8px 8px 20px rgba(0,0,0,0.4);
+}

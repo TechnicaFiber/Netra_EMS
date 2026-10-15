@@ -1,0 +1,37 @@
+<mat-drawer-container class="usermanagement">
+    <div class="container-fluid pl-0">
+      <div class="row">
+        <div class="col-md-2 mr-0">
+          <mat-drawer #drawer class="example-sidenav" mode="side" opened>
+            <app-dts-side-panel [SensorChecked]="SensorChecked"></app-dts-side-panel>
+          </mat-drawer>
+        </div>
+        <div class="col-sm-10 pl-2">
+          
+            <app-dts-header [pageTitle]="currentTab"></app-dts-header>
+            <div class="container-fluid  shadow  bg-white rounded ">
+              <div class="row">
+                <div class="col-8 pt-2">
+                  <h2 class="title">Sensor List</h2>
+                </div>
+                <div class="col-4  btn">
+                 
+                   <button class="addbtn" (click)="addsensorDialog()">Add UV-IR Sensor</button> 
+                </div>
+               
+              </div>
+              <div [hidden]="hasData || isLoading">
+                <app-no-data-available [data]="pagename"></app-no-data-available>
+              </div>
+              <div class="tabledata">
+               
+                </div>
+      
+             </div>
+          
+  
+        
+        </div>
+      </div>
+    </div>
+  </mat-drawer-container>

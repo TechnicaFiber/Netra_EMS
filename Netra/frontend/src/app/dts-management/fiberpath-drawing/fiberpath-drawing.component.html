@@ -1,0 +1,248 @@
+
+<div class=" pl-0 main">
+  <div class=" row container-fluid shadow bg-white rounded dropdownspace pl-0 ml-0 pb-2">
+    <div class="col-9 pt-3">
+      <button type="button" class="addbtn" (click)="onAddClick()">
+        Add
+      </button>
+    </div>
+   
+  
+    <div class="col-3 pt-2">
+      <div class="treeimp d-flex " style="gap: 8px;">
+  
+        <!-- Import Tree -->
+        <input type="file" #treeFile accept=".csv" (change)="onFileSelected($event)"  hidden>
+        <button (click)="triggerFile(treeFile)" class="impexpbtn ">
+          Import Tree
+        </button>
+        <!-- Export Multiple Trees -->
+        <button class="impexpbtn " (click)="exportMultipleTreesToCSV()">
+          Export Tree
+        </button>
+       
+    
+      </div>
+    </div>
+  </div>
+<div class="row mainrow m-0">
+
+  <div class=" m-0  maintree">
+    
+      <button class="selectbtn mt-1" (click)="toggleMultiSelect()">Select Multiple Trees</button>
+      <mat-tree [dataSource]="dataSource" [treeControl]="treeControl" class="example-tree">
+        <mat-tree-node *matTreeNodeDef="let node">
+          <li class="mat-tree-node" [class.selected]="node === selectedNode">
+            <div class="mat-tree-node" (click)="onPageClick(node)">
+              <button mat-icon-button matTreeNodeToggle
+                      [attr.aria-label]="'toggle ' + node.name">
+                <mat-icon class="mat-icon-rtl-mirror">
+                  {{treeControl.isExpanded(node) ? 'expand_more' : 'chevron_right'}}
+                </mat-icon>
+              </button>
+             
+            <mat-checkbox
+            *ngIf="!multiSelectMode"
+  [checked]="selectedPages.includes(node.id)"
+  (change)="togglePageSelection(node.id, $event.checked)">
+</mat-checkbox>
+<mat-icon
+*ngIf="!node.parentId && multiSelectMode"
+class="radioicon mr-2"
+(click)="toggleTreeSelection(node, !isTreeSelected(node))">
+{{ isTreeSelected(node) ? 'check_circle' : 'radio_button_unchecked' }}
+</mat-icon>
+              {{node.name}}
+             
+          
+              <span class="d-flex">
+    
+                <button  mat-icon-button class="actionicon"  [matMenuTriggerFor]="menu"  
+                aria-label="Example icon-button with a menu" >
+                  <img src="../../../assets/more_3doticon.png" alt="" class="moreiconimg" >
+    
+                </button>
+               
+              </span>
+             
+              <mat-menu #menu="matMenu">
+                <button mat-menu-item  (click)="onAddChildNodeClick(node)">
+                  <span class="popupbtn">
+                  ADD PAGE
+                  </span>
+                </button>
+                <button mat-menu-item  (click)="onEditClick(node)">
+                  <span class="popupbtn">
+                  EDIT PAGE
+                  </span>
+                </button>
+               
+               
+                <button mat-menu-item (click)="onDeleteClick(node)">
+                  <span class="popupbtn">
+                  DELETE PAGE</span>
+                </button>
+  
+              </mat-menu>
+            </div>
+          </li>
+        </mat-tree-node>
+        <mat-nested-tree-node *matTreeNodeDef="let node; when: hasChild">
+          <li>
+            <div class="mat-tree-node" (click)="onPageClick(node)" [class.selected]="node === selectedNode">
+              <button mat-icon-button matTreeNodeToggle
+                      [attr.aria-label]="'toggle ' + node.name">
+                <mat-icon class="mat-icon-rtl-mirror">
+                  {{treeControl.isExpanded(node) ? 'expand_more' : 'chevron_right'}}
+                </mat-icon>
+              </button>
+             
+            <mat-checkbox
+            *ngIf="!multiSelectMode"
+ 
+  [checked]="selectedPages.includes(node.id)"
+  (change)="togglePageSelection(node.id, $event.checked)">
+</mat-checkbox>
+<mat-icon
+*ngIf="!node.parentId && multiSelectMode"
+class="radioicon mr-2"
+(click)="toggleTreeSelection(node, !isTreeSelected(node))">
+{{ isTreeSelected(node) ? 'check_circle' : 'radio_button_unchecked' }}
+</mat-icon>
+              {{node.name}}
+              <span class="d-flex">
+                <button  mat-icon-button class="actionicon"  [matMenuTriggerFor]="menu">
+                  <img src="../../../assets/more_3doticon.png" alt="" class="moreiconimg">
+                </button>
+               
+              </span>
+           
+              <mat-menu #menu="matMenu">
+                <button mat-menu-item  (click)="onAddChildNodeClick(node)">
+                  <span class="popupbtn">
+                  ADD PAGE
+                  </span>
+                </button>
+                <button mat-menu-item  (click)="onEditClick(node)">
+                  <span class="popupbtn">
+                  EDIT PAGE
+                  </span>
+                </button>
+                <button mat-menu-item (click)="onDeleteClick(node)">
+                  <span class="popupbtn">
+                  DELETE PAGE</span>
+                </button>
+               
+              </mat-menu>
+            </div>
+            <ul [class.example-tree-invisible]="!treeControl.isExpanded(node)">
+              <ng-container matTreeNodeOutlet></ng-container>
+            </ul>
+          </li>
+        </mat-nested-tree-node>
+      </mat-tree>
+    </div>
+   
+  <div class="mainright">
+  <div>
+ <div class="image-list pt-2">
+          <img class="draggable-image" *ngFor="let image of images" [src]="image.src" alt="logo" draggable="true"
+            (dragstart)="onDragStart($event, image)"   matTooltip="{{ image.name }}"/>
+            <div class="pt-1" >
+              <button   (click)="onAddstaticlabel()" class="labelbtn"  matTooltip="Static Label" >
+                <img src="assets/staticLabelIcon.png" alt="Label" class="btn-icon" />
+              </button>
+            </div>
+
+            <div class="fiberprop row d-flex ml-2 ">
+              <label for="colorPicker" class="ml-2 mb-0 pt-1" matTooltip="Fiber path color">Color:</label>
+              <input
+                type="color"
+                id="colorPicker"
+                [(ngModel)]="selectedColor"
+                class="ml-2 form-control"
+                style="width: 40px; height: 30px; padding: 0; border: none;"
+              />
+              <div class="row d-flex pl-2">
+                <label for="thicknessInput" class="ml-3 mb-0 pt-2 mr-1"  matTooltip="Fiber path thickness">Thickness:</label>
+                <input
+                  type="number"
+                  id="thicknessInput"
+                  [(ngModel)]="selectedThickness"
+                  class=" form-control"
+                  style="width: 58px;height: 30px"
+                  min="1"
+                  max="10"
+                />
+              </div>
+            </div>
+           
+           
+            <div  class="cutcpy" style=" display: flex; gap: 8px;">
+
+      
+              <button mat-icon-button (click)="onCut()" matTooltip="Cut">
+                <mat-icon>content_cut</mat-icon>
+              </button>
+            
+              <button mat-icon-button (click)="onCopy()" matTooltip="Copy">
+                <mat-icon>content_copy</mat-icon>
+              </button>
+            
+              <button mat-icon-button (click)="onPaste()" matTooltip="Paste">
+                <mat-icon>content_paste</mat-icon>
+              </button>
+            
+            </div>
+            <div class="expimppages" style=" display: flex; gap: 8px;">
+              <button mat-icon-button (click)="exportToCSV()" matTooltip="Export pages">
+                <img src="../../../assets/export.png" alt="Export" class="importexport">
+              </button>
+          
+              <!-- Import CSV -->
+              <input type="file" accept=".csv" hidden #pageFile (change)="onImportCSV($event)">
+              <button mat-icon-button (click)="pageFile.click()" class="exprtbtn" matTooltip="Import Pages">
+                <img src="../../../assets/import.png" alt="Import" class="importexport mb-0">
+              </button>
+            </div>
+            <div class="zoom-controls">
+
+              <button (click)="zoomIn()" class="zoom-btn">
+                <i class="fa fa-search-plus" aria-hidden="true"></i> 
+              </button>
+              <button (click)="zoomOut()" class="zoom-btn">
+                <i class="fa fa-search-minus" aria-hidden="true"></i> 
+              </button>
+            </div>
+        </div>
+  </div>
+ 
+   
+       
+    <div class="canvas-container">
+      <canvas
+        #canvasElement
+        (dragover)="onDragOver($event)" 
+        (drop)="onDrop($event)"
+        (mousedown)="onMouseDown($event)"
+        (mousemove)="onMouseMove($event)"
+        (mouseup)="onMouseUp($event)"
+        (mouseleave)="onMouseUp($event)"
+        (dblclick)="onCanvasDoubleClick($event)"
+        (click)="onCanvasClick($event)"
+      ></canvas>
+     
+    </div>
+  
+  
+  </div>
+ 
+  
+</div>
+ <div class="savediv pt-4">
+    <button (click)="onSaveClick()" class="savebtn">Save</button>
+    <button (click)="onConnectClick()" class="savebtn">Connect</button>
+    <span class="info-msg mt-4">** Please save changes before leaving the page</span> 
+   </div>
+    
+</div>

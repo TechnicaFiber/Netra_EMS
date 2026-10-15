@@ -1,0 +1,273 @@
+
+
+.main{
+  height:88vh;
+  background-color: #fff;
+  overflow:scroll;
+  width: 100%;
+}
+.mainrow{
+  background-color: #FFF;
+  height: 71vh;
+  flex:1;
+  overflow-y: scroll;
+  overflow-x: none;
+}
+.draggable-image {
+  width: 50px;
+  cursor: pointer;
+}
+.maintree{
+  // height:79vh;
+font-size: 12px;
+ transition: width 0.3s ease-in-out;
+  width: 250px; 
+  overflow-y: auto;   
+  overflow-x: hidden;  
+   max-height: 70vh;
+}
+.mat-tree-node, .mat-nested-tree-node {
+    font-weight: 400;
+    font-size: 11px;
+}
+.image-list {
+  display: flex;
+}
+
+.image-list img {
+  width: 50px;
+  cursor: pointer;
+  margin-bottom: 10px;
+}
+
+
+.selectbtn{
+  background-color: white;
+  border-radius: 10px;
+  border: 1px solid #22304A;
+  width: 180px;
+  height: 50px;
+  padding: 8px 12px;
+  justify-content: center;
+  align-items: center;
+  color: #000;
+  margin-left: 5px;
+  font-size: 12px;
+}
+.labelbtn{
+  background-color: white;
+  border:none;
+ 
+  margin-left: 5px;
+}
+.btn-icon{
+   width: 20px;
+  height: 35px;
+}
+.impexpbtn{
+  background-color: white;
+  border-radius: 10px;
+  border: 1px solid #22304A;
+  width: 130px;
+  height: 50px;
+  padding: 8px 12px;
+  justify-content: center;
+  align-items: center;
+  color: #000;
+  font-size: 13px;
+}
+.treeimp{
+  align-items: flex-end;
+  margin-left: 100px;
+}
+.dropdownspace{
+    height:70px;
+    margin-bottom: 5px;
+    background-color: #fff;
+    border-radius: 20px;
+}
+// .btn-stream{
+//     border:1px solid #22304A;
+// }
+
+  .addbtn{
+    background-color: #22304A;
+    border-radius: 16px;
+    border: 1px solid #FFF;
+    width: 120px;
+    height: 54px;
+    padding: 8px 12px;
+    justify-content: center;
+    align-items: center;
+    color: #fff;
+    margin-right: 10px;
+    font-size: 13px;
+  }
+.undobtn{
+  background-color: #ffffff;
+  color: #000;;
+  border-color: #22304A;
+  border-radius: 3px;
+  font-size: 12px;
+  width: 100px;
+  height: 30px;
+  margin-right: 10px;
+  justify-content: center;
+  border-style: solid;
+}
+.savebtn{
+  background-color:  #22304A;
+  color: #fff;
+  border-color: transparent;
+  border-radius: 3px;
+  font-size: 12px;
+  width: 100px;
+  height: 30px;
+  margin-right: 10px;
+  justify-content: center;
+}
+.example-tree-invisible {
+  display: none;
+}
+.example-tree{
+  overflow-y: auto;   
+  overflow-x: auto; 
+  max-width:250px; 
+   max-height:64vh;
+     font-size: 12px;
+
+}
+.mainright{
+ background-color: #FFF;
+  flex: 1;
+  transition: all 0.3s ease;
+  min-width: 0;
+
+}
+.popupbtn{
+   font-size: 12px;
+
+}
+.example-tree ul,
+.example-tree li {
+  margin-top: 2px;
+  margin-bottom: 0;
+  list-style-type: none;
+  font-size: 12px;
+}
+
+.moreiconimg{
+width:20px;
+height: 5px;
+}
+.exprtbtn{
+background-color: transparent;
+}
+// .importexport{
+//   width:10px;
+// height: 10px;
+// }
+.tree{
+background-color: white;
+width:100%;
+cursor: pointer;
+}
+
+.selected {
+  background-color: #add8e63f !important; 
+}
+.zoom-controls {
+  position: absolute;
+  // top: 15px;
+  right: 50px;
+  display: flex;
+  gap: 5px;
+}
+.zoom-btn {
+  background-color: #fff;
+  padding: 5px;
+  cursor: pointer;
+  font-size: 14px;
+  border-radius: 2px;
+}
+
+.zoom-btn:hover {
+  background-color: #f0f0f0;
+}
+.savediv{
+  background-color: #ffffff;  
+padding-left: 5px;
+// position: fixed;
+// bottom: 0;
+}
+.imagediv {
+ width:1050px;  
+ height: 400px; 
+  overflow: auto; 
+position:relative;
+}
+.canvas-container {
+ max-width: 1500px; 
+max-height: 650px;
+  overflow: scroll; 
+  position: relative;
+  border: 1px solid #ccc; 
+}
+
+
+canvas {
+  transform-origin: 0 0; 
+}
+
+
+.btn-stream  {
+  height: 40px;
+  width:100px;
+  background-color: #FFF;
+  border-radius: 6px;
+  margin-bottom: 15px;
+      border:1px solid #22304A;
+
+}
+
+.importexport {
+  width: 20px;
+  height: 20px;
+}
+
+.export-select {
+  min-width: 200px;
+  margin-left: 8px;
+}
+
+.info-msg {
+  margin-left: 15px;
+  font-size: 12px;
+  color: red; 
+}
+.cutcpy{
+  border-radius: 10px;
+  border: 1px solid #22304A;
+  width: 160px;
+  height: 50px;
+  margin-left: 5px;
+  align-items: center;
+}
+.expimppages{
+  border-radius: 10px;
+  border: 1px solid #22304A;
+  width: 130px;
+  height: 50px;
+  margin-left: 8px;
+  align-items: center;
+}
+.fiberprop{
+  border-radius: 10px;
+  border: 1px solid #22304A;
+  width: 255px;
+  height: 50px;
+  margin-right: 5px;
+  align-items: center;
+
+
+}

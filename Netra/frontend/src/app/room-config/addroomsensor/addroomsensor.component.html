@@ -1,0 +1,61 @@
+<div class="container-fluid">
+    <div class="row">
+      <div class="col-6">
+        <div class="room-content">
+          <span>Add Sensor & Camera</span>
+          <form [formGroup]="form">
+            <div class="field pt-3">
+              <label class="boxhead">Select type of Equipment</label>
+              <div class="input-group">
+                <select class="form-control" formControlName="equipmentType">
+                  <option *ngFor="let equipment of sensorTypes" [value]="equipment">
+                    {{ equipment }}
+                  </option>
+                </select>
+              </div>
+            </div>
+            <div class="field pt-3">
+              <label class="boxhead">Add Equipment to Room</label>
+              <div class="equipment-list">
+                <div *ngFor="let equipment of sensorspecific" class="equipment-item">
+                  <span>{{ equipment.name }}</span>
+                  <button class="addbtn" (click)="addEquipment(equipment)">
+                    <img src="../../../assets/plusicon.png" class="plusicon">Add
+                  </button>
+                </div>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+      <div class="col-6">
+        <div class="add-tree">
+          <div *ngFor="let category of addedEquipment">
+            <div class="category-header">
+              <button mat-icon-button color="primary" (click)="toggleCategory(category.type)">
+                <mat-icon>{{ category.expanded ? 'keyboard_arrow_down' : 'keyboard_arrow_right' }}</mat-icon>
+              </button>
+              <span>{{ category.type }}</span>
+              <span>{{ category.items.length }}</span>
+              <button class="deletebtn" (click)="removeCategory(category.type)">
+                <img src="../../../assets/removeicon.png" class="deleteicon">
+              </button>
+            </div>
+            <div *ngIf="category.expanded" class="category-items">
+              <div *ngFor="let item of category.items" class="category-item">
+                <span>{{ item.name }}</span>
+                <button class="deletebtn" (click)="removeEquipment(category.type, item.id)">
+                  <img src="../../../assets/removeicon.png" class="deleteicon">
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="btn-container">
+            <span class="confirm-label">*Please confirm then press Save All </span>
+            <button class="btn-class" (click)="storeSelectedEquipment()">Confirm</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  

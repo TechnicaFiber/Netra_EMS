@@ -1,0 +1,70 @@
+.failuremsg{
+    opacity: 1;
+    font-size: 12px;
+    margin-left: 5px;
+    }
+    .error-dialogue {
+        overflow: hidden;
+    }
+    .error-msg {
+        color: #D8000C;
+        display: flex;
+        height: fit-content;
+         justify-content: center;
+  align-items: center;
+     }
+    .error-header{
+        height: 35px;
+    }
+    .close{
+        color:#ff0000;
+    }
+    .failurediv{
+        height: auto;
+    }
+   .close-icon {
+    background-color: #F4F7FE;
+    width: 30px;
+    height: 30px;
+    margin-right: 0%;
+    display: flex;
+    border-color: transparent;
+    justify-content: center;
+    align-self: flex-end;
+    position: absolute;
+    top: 0;
+    right: 0;
+  }
+      .closeimg {
+        width: 25px;
+        height: 25px;
+      }
+      .heading{
+        padding-left: 6px;
+      }
+
+      .error-popup {
+  text-align: center;
+  padding-left: 5px;
+  padding-right: 5px;
+  padding-bottom: 5px;
+  padding-top: 0;
+}
+
+.error-icon {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.error-icon mat-icon {
+  font-size: 40px;
+  color: red;
+}
+
+.error-text {
+  font-size: 14px;
+  color: #333;
+  padding-top: 2px;
+}

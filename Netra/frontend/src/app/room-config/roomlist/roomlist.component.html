@@ -1,0 +1,152 @@
+<mat-drawer-container class="usermanagement">
+    <div class="container-fluid pl-0 layout-row">
+   
+        <div class="sidebar" [class.collapsed]="!sidebarOpen">
+          <app-dts-side-panel (sidebarToggled)="onSidebarToggled($event)"></app-dts-side-panel>
+        </div>
+
+
+        <div class="main"
+        >
+          
+          <div class="userheader">
+            <app-dts-header [pageTitle]="currentTab"></app-dts-header>
+            <div class="container-fluid  shadow  bg-white rounded ml-1">
+         
+         
+              <div class="row pt-2 pr-0" >
+                  <div class="col-10 pl-3">
+                      <h3 class="heading">Room List</h3>
+                  </div>
+                 
+                 <div class="col-2 mr-0 btn">
+                   <button class="addbtn" (click)="addroomDialog()" >
+                     <img src="../../../assets/plusicon.png" class="plusicon">Add Room</button>
+                </div>
+              </div>
+             
+        
+              <div class="tabledata">
+                <table mat-table [dataSource]="dataSource">
+                  <ng-container matColumnDef="dtsName">
+                    <mat-header-cell *matHeaderCellDef class="headercell"
+                      >Building</mat-header-cell
+                    >
+                    <mat-cell
+                      *matCellDef="let element"
+                      class="dtsname"
+                    >
+                      {{ element.buildingName }}</mat-cell
+                    >
+                  </ng-container>
+
+                  <ng-container matColumnDef="noOfChannel">
+                    <mat-header-cell *matHeaderCellDef class="headercell"
+                      >Floor</mat-header-cell
+                    >
+                    <mat-cell *matCellDef="let element" >
+                      {{ element.floorName }}
+                    </mat-cell>
+                  </ng-container>
+
+                   <ng-container matColumnDef="roomName">
+                    <mat-header-cell *matHeaderCellDef class="headercell"
+                      >Room</mat-header-cell
+                    >
+                    <mat-cell
+                      *matCellDef="let element"
+                      class="dtsname"
+                    >
+                      {{element.roomName}}</mat-cell
+                    >
+                  </ng-container> 
+            
+
+                  <ng-container matColumnDef="humidityCount">
+                    <mat-header-cell *matHeaderCellDef class="headercell"
+                      >Humidity Sensors</mat-header-cell
+                    >
+                    <mat-cell *matCellDef="let element" >
+                      {{ element.humiditySensorsCount }}
+                    </mat-cell>
+                  </ng-container> 
+            
+                  
+                  <ng-container matColumnDef="smokeSensorsCount">
+                    <mat-header-cell *matHeaderCellDef class="headercell"
+                      >Smoke Sensors</mat-header-cell
+                    >
+                    <mat-cell *matCellDef="let element" >
+                      {{ element.smokeSensorsCount }}
+                    </mat-cell>
+                  </ng-container> 
+            
+                  <ng-container matColumnDef="camerasCount">
+                    <mat-header-cell *matHeaderCellDef class="headercell"
+                      >Camera Sensors</mat-header-cell
+                    >
+                    <mat-cell *matCellDef="let element" >
+                      {{ element.camerasCount }}
+                    </mat-cell>
+                  </ng-container> 
+
+                  <ng-container matColumnDef="OFCAvailable">
+                    <mat-header-cell *matHeaderCellDef class="headercell"
+                      > OFC Available</mat-header-cell
+                    >
+                    <mat-cell *matCellDef="let element" >
+                      {{ element.OFCAvailable }}
+                    </mat-cell>
+                  </ng-container> 
+
+                  <ng-container matColumnDef="action">
+                    <mat-header-cell *matHeaderCellDef>Action</mat-header-cell>
+                    <mat-cell *matCellDef="let element"> 
+                      
+                        <button mat-icon-button class="menubutton p-0" [matMenuTriggerFor]="menu"
+                          aria-label="Example icon-button with a menu">
+                          <!-- <img src="../../../assets/action.svg"> -->
+                         <img src="../../../assets/more_3doticon.png" alt="" class="moreiconimg" >
+
+                               </button>
+                        <mat-menu #menu="matMenu">
+                          <button mat-menu-item (click)="editroomdialog(element)">
+                            <span class="popupbtn">
+                              <img src="../../../assets/useredit.svg" class="usericons pr-2">Edit Room
+                            </span>
+                          </button>
+                          <button mat-menu-item (click)="deleteroomdialog(element)" >
+                            <span class="popupbtn">
+                              <img src="../../../assets/deleteuser.svg" class="usericons pr-2">Delete Room</span>
+                          </button>
+          
+                        </mat-menu>
+          
+                      
+                    </mat-cell> 
+                </ng-container>
+
+                  <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
+                  <mat-row *matRowDef="let row; columns: displayedColumns"></mat-row>
+                </table>
+              </div>
+            
+           
+           </div>
+          </div>
+            
+          
+  
+        
+        </div>
+      </div>
+   
+  </mat-drawer-container>
+
+
+
+
+
+
+
+

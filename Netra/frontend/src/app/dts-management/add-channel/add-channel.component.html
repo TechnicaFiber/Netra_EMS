@@ -1,0 +1,59 @@
+<div class="container">
+    <div class="row title">
+
+        <div class="title">
+            <button class="close-icon" [mat-dialog-close]="true">
+                <img src="../../../assets/closeicon_blue.png" alt="" class="closeimg" />
+            </button>
+            <div class="heading">
+                <h3>{{title}}</h3>
+            </div>
+        </div>
+    </div>
+    <div class="formdiv ">
+        <form [formGroup]="channelInfo">
+            <div >
+                  <div class="field">
+                    <label class="boxhead">Name of Channel</label><label class="starlabel">*</label><br>
+                    <input class="input" type="text" name = "name" 
+                        formControlName="channelName" >
+                        <div *ngIf="channelInfo.get('channelName')?.touched && channelInfo.get('channelName')?.invalid"
+                        class="error-message">
+                         Please enter a Channel Name
+                      </div>
+                </div>
+                <div class="field">
+                    <label class="boxhead">Length of Channel (m)</label><label class="starlabel">*</label><br>
+                    <input class="input" type="number" 
+                        formControlName="channelLength" (keydown)="preventNegativeInput($event)">
+                        <div *ngIf="channelInfo.get('channelLength')?.touched && channelInfo.get('channelLength')?.invalid"
+                        class="error-message">
+                         Please enter Length of channel
+                      </div>
+                </div>
+                <div class="field">
+                    <label class="boxhead">No of Zones</label><label class="starlabel">*</label><br>
+                    <input class="input" type="number"   (keydown)="preventNegativeInput($event)"
+                        formControlName="zoneCount" >
+                        <div *ngIf="channelInfo.get('zoneCount')?.touched && channelInfo.get('zoneCount')?.invalid"
+                        class="error-message">
+                         Please enter No of Zones
+                      </div>
+                </div>
+      
+           
+            </div>
+        </form>
+     
+    </div>   
+    <div class=" row buttondiv pb-3 ">
+        <button class="addbtn" (click)="onSaveClick()" >
+            <img src="../../../assets/plusicon.png" class="plusicon">{{title}}</button>
+        <button class="closebtn" (click)="onCancel()">Cancel</button>
+        <div *ngIf="mandatoryFieldsError" class="error-message">
+            Please fill in all mandatory fields.
+          </div>
+      </div>
+   
+</div>
+

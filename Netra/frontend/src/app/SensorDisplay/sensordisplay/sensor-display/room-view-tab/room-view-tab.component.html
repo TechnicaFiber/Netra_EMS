@@ -1,0 +1,34 @@
+<mat-card class="mat-card">
+    <mat-card-content></mat-card-content>
+      <div class="heading">
+                
+                <div class="closebtndiv pb-2">
+                    <button class="close-icon" [mat-dialog-close]="true">
+                        <img src="../../../assets/closeicon_blue.png" alt="" class="closeimg">
+                    </button>
+                </div>
+            </div>
+    <mat-tab-group  mat-stretch-tabs="false" mat-align-tabs="start" class="profile-parent" (selectedIndexChange)="updateCurrentTab($event)">
+        <div class="col-12">
+
+            <mat-tab label ="Sensor" class="custom-tab">
+                <ng-template matTabContent>
+                    <div class="col-12 path" >
+                      <app-roomdialog [roomData]="data"></app-roomdialog>
+                    </div>
+                </ng-template>
+                </mat-tab>  
+        </div>
+        
+        <mat-tab label="RoomView" class="custom-tab">
+                <ng-template matTabContent>
+                    <div class="col-12">
+                        <app-room-layout [roomData]="data"></app-room-layout>
+                    </div>
+                </ng-template>
+        </mat-tab>
+
+       
+        
+      </mat-tab-group>
+  </mat-card> 

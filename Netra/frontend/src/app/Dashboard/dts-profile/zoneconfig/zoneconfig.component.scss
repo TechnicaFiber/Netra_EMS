@@ -1,0 +1,59 @@
+.update{
+    background-color: blue;
+    border-radius: 14px;
+    color: white;
+    border: transparent;
+}
+.reset{
+    background-color: #2C1D6F;
+    border-radius: 14px;
+    color: white;
+    border: transparent;
+}
+.stream-name{
+    font-size: 20px;
+    color: #1A1A1A;
+    font-weight: 700;
+}
+.length-dts{
+    color: #2B3674;
+    font-size: 18px;
+}
+.length-number{
+    font-size: 14px;
+    color: #A3AED0;
+}
+.table-container{
+    border: 0px solid lightgray;
+    border-radius: 20px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  }
+  .tabledata{
+    overflow: auto;
+    max-height: 510px;
+  }
+  .tabledata::-webkit-scrollbar {
+    width: 0;
+    background: transparent;
+  }
+  td , th{
+    border-bottom: none !important;
+    }
+   .mat-checkbox-checked.mat-accent .mat-checkbox-background {
+    background-color: transparent;
+  }
+  th{
+    color: #A3AED0;
+    font-size: 14px;
+  }
+  td{
+    font-size: 14px;
+    color: #2B3674;
+    font-weight: 700;
+  }
+  .edit-button{
+    border: none;
+    background-color: transparent;
+    color:#2B3674 ;
+    font-weight: 700;
+  }

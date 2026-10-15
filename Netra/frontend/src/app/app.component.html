@@ -1,0 +1,12 @@
+
+<div *ngIf="serverDown" class="server-overlay">
+  <div class="server-box">
+    <h2>Connection Lost</h2>
+    <p>Reconnecting to EMS server...</p>
+  </div>
+</div>
+
+<router-outlet></router-outlet>
+
+<router-outlet></router-outlet>
+  <app-footer *ngIf="!isLoginPage()"></app-footer>

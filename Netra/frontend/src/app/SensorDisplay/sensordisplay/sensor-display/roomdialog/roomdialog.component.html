@@ -1,0 +1,327 @@
+<div class="table-cont p-3">
+    <div class="col-12">
+        <div class="row">
+            <div class="heading"  *ngIf="this.isClose">
+                <div class="subheading">
+                    Sensor
+                </div>
+                <div class="closebtndiv pb-2"  *ngIf="this.isClose">
+                    <button class="close-icon" [mat-dialog-close]="true">
+                        <img src="../../../assets/closeicon_blue.png" alt="" class="closeimg">
+                    </button>
+                </div>
+            </div>
+            <mat-dialog-content class="tableContent p-0 m-0">
+
+            
+            <table class="table table-bordered mb-2">
+                <thead>
+                  <tr>
+                    <th scope="col">Compartment</th>
+                    <th scope="col">Fire Rakshak</th>
+                    <th scope="col">Humidity Sensor</th>
+                    <th scope="col">Smoke Panel</th>
+                    <th scope="col">Camera</th>
+                  </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let detail of roomDetails">
+  
+                      <th scope="row" class="first-row">
+                        <div class="room-content">
+                          <div class="content">{{ detail.room.name }}</div>
+                          <div class="room-sensor mt-2 pt-1">
+                            <div class="sensors pl-2">
+                              <div class="humidity">
+                                <span>Humidity sensor: {{ detail.room.humiditySensorsCount }}</span>
+                              </div>
+                              <div class="humidity">
+                                <span>Smoke sensor: {{ detail.room.smokeSensorsCount }}</span>
+                              </div>
+                              <div class="humidity">
+                                <span>Camera : {{ detail.room.camerasCount }}</span>
+                              </div>
+                            </div>
+                          </div>
+                          <div class="roomcol-camera d-flex pt-4" *ngFor="let camera of detail.cameras">
+                          <button class="camera-btn d-flex m-0 pl-1" (click)="addcameraDailog(camera)">
+                            <mat-icon class="camera-icon pt-1">videocam</mat-icon>
+                            {{camera.name}}
+                          </button>
+                          </div>
+                        </div>
+                      </th>
+  
+                      <td class="firecolumn p-0 m-0">
+                        <div *ngIf="detail.fireRakshak.fibreBreaks.length>0">
+                          
+                         
+                             <div class=" p-2 mb-2 " *ngFor="let fibre of detail.fireRakshak.fibreBreaks"  [ngClass]="{'active-cell':fibre.status =='Fibre Break','fault-cell':fibre.status=='Fault'}">
+                              <div class="humidityname d-flex">
+                                <span class="chnname">{{ fibre.channelName}}</span>
+                              </div>
+                              <div class="humidityname d-flex">
+                                <span class="col-6 p-0">Alarm Status </span>
+                                <span>: {{ fibre.status}}</span>
+                              </div>
+                              <div *ngIf="fibre.status !== 'Fault'" class="humidityname d-flex">
+                                <span class="col-6 p-0 d-block">Alarm Position </span>
+                                <span>: {{ fibre.alarmPosition}} m</span>
+                              </div>
+                             </div>
+                            </div>
+                    
+  
+                        <div *ngIf="detail.fireRakshak.zones.length>0; else noData">
+                          <div *ngFor="let fire of detail.fireRakshak.zones" 
+                          [ngClass]="{
+                            'normal-cell': fire.status === 'Normal',
+                            'grey-cell': fire.status === 'Connection Failure',
+                            'active-cell': fire.status !== 'Connection Failure' && fire.status?.length > 0
+                          }"
+                          class="p-2">
+                            <div class="humidityname d-flex">
+                              <span class="zonename">{{ fire.zoneName }} - {{fire.channelName}}</span>
+                            </div>
+                            <div class="humidityname d-flex">
+                              <span class="col-8 p-0 d-block">Max Temp </span>
+                              <span>: {{fire.maximumTemperature}} &deg;C </span>
+                            </div>
+                            <div class="humidityname d-flex">
+                              <span class="col-8 p-0 d-block ">Max Threshold </span>
+                              <span>:  {{ fire.maximumTemperatureThreshold }} &deg;C</span>
+                            </div>
+                            <div class="humidityname d-flex" *ngIf="fire.connectionType=='RTU'" >
+                              <span class="col-8 p-0 d-block">Min Temp</span>
+                              <span>: {{ fire.minimumValue }} &deg;C</span>
+                            </div>
+                            <div class="humidityname d-flex" *ngIf="fire.connectionType=='RTU'" >
+                              <span class="col-8 p-0 d-block">Min Threshold</span>
+                              <span>: {{ fire.minimumThershold }} &deg;C</span>
+                            </div>
+                            <div class="humidityname d-flex">
+                              <span class="col-8 p-0 d-block">Rate of Rise</span>
+                              <span>:  {{ fire.rateValue }} &deg;C</span>
+                            </div>
+                            <div class="humidityname d-flex">
+                              <span class="col-8 p-0 d-block">Rate Threshold</span>
+                              <span>:  {{ fire.rateThreshold }} &deg;C</span>
+                            </div>
+                            <div class="humidityname d-flex" *ngIf="fire.connectionType=='Ethernet'">
+                              <span class="col-8 p-0 d-block">Deviation</span>
+                              <span>:  {{ fire.deviationValue}} &deg;C</span>
+                            </div>
+                            <div class="humidityname d-flex" *ngIf="fire.connectionType=='Ethernet'">
+                              <span class="col-8 p-0 d-block">Deviation Threshold</span>
+                              <span>: {{ fire.deviationThreshold }} &deg;C</span>
+                            </div>
+                            <div class="humidityname d-flex" *ngIf="fire.connectionType=='Ethernet'">
+                              <span class="col-8 p-0 d-block">Pre Alarm Threshold</span>
+                              <span>:  {{ fire.PreAlarmThreshold }} &deg;C</span>
+                            </div>
+                            <div class="humidityname d-flex" *ngIf="fire.status=='Connection Failure'" >
+                                <span class="col-8 p-0">Status </span>
+                                <span>:   {{fire.status}}</span>
+                              </div>
+                            <div class="humidityname" *ngIf="fire.status!='Connection Failure'">
+                              <span class="col-12 p-0">Alarm Status </span>
+                              <div *ngIf="fire.status === 'Normal'; else positionDetails" class=" pl-1">
+                                :  {{ fire.status }}
+                              </div>
+                              <ng-template #positionDetails>
+                                <div class="positionstatus">
+
+                                  <div *ngFor="let position of fire.status" class="pl-1">
+                                    <div> : {{ position.alarmType }} at {{ position.alarmPosition }} m</div>
+                                  </div>
+
+                                </div>
+                              </ng-template>
+                            </div>
+                          </div>
+                        </div>
+                        <ng-template #noData>
+                          <div class="no-data pt-2">Not Available</div>
+                        </ng-template>
+                      </td>
+                      
+                
+                      <td class="humiditycol p-0 m-0">
+                        <div *ngIf="detail.humiditySensors.length > 0; else noData">
+                          <div *ngFor="let humiditysensor of detail.humiditySensors" class=" p-2" [ngClass]="gethumidityStatusClass(humiditysensor)">
+                            <div class="humidityname d-flex">
+                              <span class="zonename">{{ humiditysensor.name }}</span>
+                            </div>
+                            <div class="humidityname d-flex">
+                              <span class="col-8 p-0 d-block">Humidity </span>
+                              <span>: {{ humiditysensor.latestHumidity }} % RH</span>
+                            </div>
+                            <div class="humidityname d-flex">
+                              <span  class="col-8 p-0 d-block">Humidity Threshold</span>
+                              <span>: {{ humiditysensor.humidityThreshold }} % RH</span>
+                            </div>
+                            <div class="humidityname d-flex">
+                              <span class="col-8 p-0">Temperature</span>
+                              <span>: {{ humiditysensor.latestTemperature }} &deg;C</span>
+                            </div>
+                            <div class="humidityname d-flex humidityThreshold">
+                              <span class="col-8 p-0">Temperature Threshold</span>
+                              <span>: {{ humiditysensor.temperatureThreshold }} &deg;C</span>
+                            </div>
+                            <div class="humidityname d-flex">
+                              <span class="col-8 p-0">Temperature Alarm</span>
+                              <span>: {{ humiditysensor.temperatureAlarm }}</span>
+                            </div>
+                            <div class="humidityname d-flex temperatureThreshold">
+                              <span class="col-8 p-0">Humidity Alarm</span>
+                              <span>: {{ humiditysensor.humidityAlarm }}</span>
+                            </div>
+                            <div class="humidityname d-flex temperatureThreshold">
+                              <span class="col-8 p-0">Status</span>
+                              <span>: {{ humiditysensor.status }}</span>
+                            </div>
+                          </div>
+                        </div>
+                        <ng-template #noData>
+                          <div class="no-data pt-2">Not available</div>
+                        </ng-template>
+                      </td>
+                      
+                      <!-- smokesensor -->
+                      <td class="smokecol p-0 m-0">
+                        <div *ngIf="detail.smokePanels.length >0;else noData" class="m-0">
+                          <div *ngFor="let smokepanel of detail.smokePanels" class="pt-2">
+                            <div class="main pb-2">
+
+                           
+                            <div class="smokePanel p-0 m-0">
+                              <div class="panelheading">{{smokepanel.name}}</div>
+                            </div>
+
+                          
+                            <div class="humidityname d-flex pl-2" *ngIf="smokepanel.status === 'Connection Failure'">
+                              <span class="col-6 p-0">Status</span>
+                              <span class="zonename">: {{smokepanel.status}}</span>
+                            </div>
+<div *ngIf="smokepanel.status !== 'Connection Failure'">
+                            <div class="humidityname d-flex pl-2"  [ngClass]="getMainsStatusClass(smokepanel.MainsStatus)">
+                              <span class="col-6 p-0">Mains Status</span>
+                              <span>: {{ smokepanel.MainsStatus }}</span>
+                            </div> 
+                       <div class="humidityname d-flex pl-2" [ngClass]="getBatteryStatusClass(smokepanel.BatteryStatus)">
+                              <span class="col-6 p-0">Battery Status</span>
+                              <span>: {{ smokepanel.BatteryStatus }}</span>
+                            </div> 
+                       <div class="humidityname d-flex pl-2" [ngClass]="getChargerStatusClass(smokepanel.ChargerStatus)">
+                              <span class="col-6 p-0">Charger Status</span>
+                              <span>: {{ smokepanel.ChargerStatus }}</span>
+                            </div> 
+                       <div class="humidityname d-flex pl-2" [ngClass]="getNACStatusClass(smokepanel.NAC1Status)">
+                              <span class="col-6 p-0">NAC1 Status</span>
+                              <span>: {{ smokepanel.NAC1Status }}</span>
+                            </div>
+                       <div class="humidityname d-flex pl-2" [ngClass]="getNACStatusClass(smokepanel.NAC2Status)">
+                              <span class="col-6 p-0">NAC2 Status</span>
+                              <span>: {{ smokepanel.NAC2Status }}</span>
+                            </div>
+
+                  </div>
+                           
+                          </div>
+                            
+                            <div class="" *ngFor="let smokesensordata of smokepanel.smokeSensors" 
+                    [ngClass]="{
+                      'status-normal': smokesensordata.status ==='Normal',
+                      'status-red': smokesensordata.status ==='Fire',
+                      'status-grey': smokesensordata.status === 'Connection Failure',
+                      'status-fault': ![
+                        'Normal',
+                        'Fire',
+                        'Connection Failure'
+                      ].includes(smokesensordata.status)
+                    }"
+                    >
+                      <div class="humidityname d-flex pl-2">
+                        <span class="col-6 p-0">Name</span>
+                        <span>: {{ smokesensordata.name }}</span>
+                      </div>
+                      <div class="humidityname d-flex pl-2">
+                        <span class="col-6 p-0">Loop</span>
+                        <span class="">: {{smokesensordata.loop}}</span>
+                      </div>
+                      <div class="humidityname d-flex pl-2">
+                        <span class="col-6 p-0">Status</span>
+                        <span class="zonename">: {{smokesensordata.status}}</span>
+                      </div>
+                    </div>
+</div>
+
+
+
+                        </div>
+                     
+                        <ng-template #noSensorData>
+                          <div class="no-data pt-2">Not Available</div>
+                        </ng-template>
+                      
+                       
+                      </td>
+                     
+                      <td class="camcolumn p-0 m-0" >
+                        <div *ngIf="detail.cameras.length > 0; else noData">
+                          <div *ngFor="let camera of detail.cameras "class=" m-0 p-2" [ngClass]="camera.status === 'Connection Failure' ? 'grey-cell' : 'normal-cell'">
+                            <div class="camera pb-1">
+                              <span class="zonename">{{ camera.name }}</span>
+                            </div>
+                            <div class="camera d-flex"*ngIf="camera.Type === 'Api'">
+                              <span class="col-6 p-0">Max Temp </span>
+                              <span>: {{ camera.MaxTemp }} &deg;C</span>
+                            </div>
+                            <div class="camera d-flex" *ngIf="camera.Type === 'Api'">
+                              <span class="col-6 p-0">Min Temp</span>
+                              <span>: {{ camera.MinTemp }} &deg;C</span>
+                            </div>
+                            <div class="camera d-flex" *ngIf="camera.Type === 'Api'">
+                              <span class="col-6 p-0">Avg Temp </span>
+                              <span >: {{ camera.AverageTemp }} &deg;C</span>
+                            </div>
+                            <div class="camera d-flex">
+                              <span class="col p-0">Status </span>
+                              <span class="zonename">: {{ camera.status }}</span>
+                            </div>
+                          </div>
+                        </div>
+                        <ng-template #noData>
+                          <div class="no-data pt-2">Not Available</div>
+                        </ng-template>
+                      </td>
+                    </tr>
+                  </tbody>
+              </table>
+
+            </mat-dialog-content>
+
+            <div class="col-12 label">
+              <div class="col-8 d-flex">
+                <div class="col-2 d-flex">
+                  <div class="red-circle"></div>
+                 <div class="ml-1">Alarm</div> 
+                </div>
+                <div class="col-2 d-flex">
+                  <div class="green-circle"></div>
+                 <div class="ml-1">Normal</div> 
+                </div>
+                <div class="col-2 d-flex m-0 p-0">
+                  <div class="yellow-circle"></div>
+                 <div class="ml-1">Fault</div> 
+                </div>
+                <div class="col-3 d-flex m-0 p-0">
+                  <div class="grey-circle"></div>
+                 <div class="ml-1 d-flex">Connection Failure</div> 
+                </div>
+              </div>
+            </div>
+            
+        </div>
+    </div>
+</div>

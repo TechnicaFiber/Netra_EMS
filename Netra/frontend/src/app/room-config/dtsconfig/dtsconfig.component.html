@@ -1,0 +1,89 @@
+<div class="container-fluid">
+    <div class="row">
+      <div class="col-6">
+        <div class="room-content">
+          <span>DTS</span>
+          <form [formGroup]="form">
+            <div class="field pt-3">
+              <label class="boxhead">Select DTS Name</label>
+              <div class="input-group">
+                <select class="form-control" formControlName="dtsName" (change)="onDtsChange($event)">
+                  <option *ngFor="let dts of DTSlist" [value]="dts.id">{{ dts.dtsName }}</option>
+                </select>
+              </div>
+            </div>
+            <div class="field pt-3">
+              <label class="boxhead">Select Channel Name</label>
+              <div class="input-group">
+                <select class="form-control" formControlName="channelName" (change)="onChannelChange($event)">
+                  <option *ngFor="let channel of Channelist" [value]="channel.id">{{ channel.channelName }}</option>
+                </select>
+              </div>
+            </div>
+            <div class="field pt-3">
+              <label class="boxhead">Select Zone Name</label>
+              <div class="input-group">
+                <select class="form-control" formControlName="zoneName" (change)="onZoneChange($event)">
+                  <option *ngFor="let zone of ZoneList" [value]="zone.id">{{ zone.zoneName }}</option>
+                </select>
+              </div>
+            </div>
+          </form>
+          <div class="addDiv pt-3">
+            <button class="addbtn" [disabled] (click)="addToTree()">
+                <img src="../../../assets/plusicon.png" class="plusicon">Add DTS to Room
+              </button>
+          </div>
+         
+        </div>
+      </div>
+      <div class="col-6">
+        <div class="tree-container">
+          <div *ngFor="let dts of treeData" class="tree-node">
+            <div class="tree-node-header">
+              <div class="left">
+                <button mat-icon-button color="primary" (click)="toggleExpandCollapse(dts)">
+                  <mat-icon>{{ dts.expanded ? 'keyboard_arrow_down' : 'keyboard_arrow_right' }}</mat-icon>
+                </button>
+                <span>{{ dts.dtsName }}</span>
+              </div>
+              <div class="right">
+                <button class="mat-icon-button"><mat-icon>edit</mat-icon></button>
+                <button class="mat-icon-button"><mat-icon>delete</mat-icon></button>
+              </div>
+            </div>
+            <div *ngIf="dts.expanded" class="tree-node-content">
+              <div *ngFor="let channel of dts.channels" class="tree-node">
+                <div class="tree-node-header">
+                  <div class="left">
+                    <button mat-icon-button color="primary" (click)="toggleExpandCollapse(channel)">
+                      <mat-icon>{{ channel.expanded ? 'keyboard_arrow_down' : 'keyboard_arrow_right' }}</mat-icon>
+                    </button>
+                    <span>{{ channel.channelName }}</span>
+                  </div>
+                  <div class="right">
+                    <button class="mat-icon-button"><mat-icon>edit</mat-icon></button>
+                    <button class="mat-icon-button"><mat-icon>delete</mat-icon></button>
+                  </div>
+                </div>
+                <div *ngIf="channel.expanded" class="tree-node-content">
+                  <div *ngFor="let zone of channel.zones" class="tree-node">
+                    <div class="tree-node-header">
+                      <div class="left">
+                        <span>{{ zone.zoneName }}</span>
+                      </div>
+                      <div class="right">
+                        <button class="mat-icon-button"><mat-icon>edit</mat-icon></button>
+                        <button class="mat-icon-button"><mat-icon>delete</mat-icon></button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  

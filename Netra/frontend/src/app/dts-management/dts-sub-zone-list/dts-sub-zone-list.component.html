@@ -1,0 +1,172 @@
+<mat-drawer-container class="dtsmanagement">
+    <div class="container-fluid pl-0 layout-row">
+     
+        <div class="sidebar" [class.collapsed]="!sidebarOpen">
+          <app-dts-side-panel (sidebarToggled)="onSidebarToggled($event)"></app-dts-side-panel>
+        </div>
+        <div class="main">
+          <div class="userheader">
+            <app-dts-header [pageTitle]="currentTab"></app-dts-header>
+          </div>
+          <div class="container-fluid  shadow  bg-white rounded dropdownspace ">
+            <div class="btn-group pt-3"   >
+              <span class="dtsnamecls">
+                <h5 class="dts">DTS</h5>
+
+                <button type="button"  class="btn btn-stream dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                  <img src="../../../../assets/greendtsicon.svg" alt="" class="dropdown-icon"> {{dtsName}}
+              </button>
+              <div class="dropdown-menu">
+                  <a *ngFor="let i of DTSlist" class="dropdown-item"  (click)="selectDts(i)">
+                      <img src="../../../../assets/greendtsicon.svg" alt="" class="dropdown-icon"> {{i.dtsName}}</a>
+              </div>
+              </span>
+                              
+
+                              </div>
+                              <div class="btn-group pt-3 pl-2"   >
+                                <span class="dtsnamecls">
+                                  <h5 class="dts">Channels</h5>
+
+                                  <button type="button"  class="btn btn-stream dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" >
+                                    <img src="../../../../assets/greenChannelIcon.png" alt="" class="dropdown-icon"> {{channelName}}
+                                </button>
+                                <div class="dropdown-menu">
+                                    <a *ngFor="let i of Channelist" class="dropdown-item"  (click)="selectChannel(i)">
+                                        {{i.channelName}}</a>
+                                </div>
+                                </span>
+                                
+                              </div>
+                              <div class="btn-group pt-3 pl-2"   >
+                                <span class="dtsnamecls">
+                                  <h5 class="dts">Zones</h5>
+
+                                </span>
+                                <button type="button"  class="btn btn-stream dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" >
+                                    <img src="../../../../assets/Zonegreenicon.png" alt="" class="zoneIcon"> {{zoneName}}
+                                </button>
+                                <div class="dropdown-menu">
+                                    <a *ngFor="let i of ZoneList" class="dropdown-item"  (click)="selectZone(i)">
+                                           {{i.zoneName}}</a>
+                                </div>
+                              </div>
+
+        </div>
+         <div class="container-fluid  shadow  bg-white rounded ">
+          
+              <div class="d-flex justify-content-end align-items-center pt-2">
+                <button class="filterbtn" (click)="toggleComponents()">
+                  <img src="../../../assets/Filter.svg" class="plusicon">Filter
+                </button>
+              
+                <button class="addbtn" (click)="updateClick('add', undefined)">
+                  <img src="../../../assets/plusicon.png" class="plusicon">Add Sub Zone
+                </button>
+              </div>
+            <div class="row header-row mt-2" *ngIf="enableComponents">
+              
+                <div class="col-sm-9 col-md-9 filter-content-div">
+                  <div class="d-flex align-items-center">
+                    <h1 class="header1 mb-0 pr-3">Sub Zones</h1>
+                    <app-drop-down-contents [dropdownData]="subzoneNamesList"></app-drop-down-contents>
+                  </div>
+                </div>
+                
+      
+                <div class="apply-clear-container ml-auto mr-3"> 
+                  <button class="apply-btn" (click)="onApplyClick()">Apply</button>
+                  <button class="clear-btn" (click)="clear()">Clear</button>
+              </div>
+              </div>
+            <div [hidden]="hasData || isLoading">
+                <app-no-data-available [data]="pagename"></app-no-data-available>
+              </div>
+            <div class="tabledata">
+              <table mat-table [dataSource]="dataSource">
+                <ng-container matColumnDef="subzoneName">
+                    <mat-header-cell *matHeaderCellDef class="headercell">
+                       Name</mat-header-cell>
+                    <mat-cell
+                      *matCellDef="let element">
+                      <img
+                        src="../../../assets/subzoneGreen.png"
+                        alt="DTS Image"
+                        class="dtsimage"
+                      />
+                      {{ element.subzoneName }}</mat-cell
+                    >
+                  </ng-container>
+               
+               
+                 
+                <ng-container matColumnDef="zoneStart">
+                  <mat-header-cell *matHeaderCellDef class="headercell"
+                    >Sub Zone Start</mat-header-cell
+                  >
+                  <mat-cell *matCellDef="let element">
+                    {{ element.subzoneStart }}
+
+                  </mat-cell>
+                </ng-container>
+                <ng-container matColumnDef="zoneStop">
+                    <mat-header-cell *matHeaderCellDef class="headercell"
+                      >Sub Zone End</mat-header-cell
+                    >
+                    <mat-cell *matCellDef="let element">
+                      {{ element.subzoneStop }}
+  
+                    </mat-cell>
+                  </ng-container>
+          
+               
+                <ng-container matColumnDef="status">
+                  <mat-header-cell *matHeaderCellDef class="headercell"
+                    >Status</mat-header-cell
+                  >
+                  <mat-cell *matCellDef="let element">
+                    <img
+                      [src]="getImageForStatus(element.status)"
+                      [alt]="element.status"
+                      class="status-image"
+                    />{{ element.status  ? 'Alarm' : 'Active'}}</mat-cell
+                  >
+                </ng-container>
+                <ng-container matColumnDef="action">
+                  <mat-header-cell *matHeaderCellDef class="headercell">Action</mat-header-cell>
+                  <mat-cell *matCellDef="let element" class="action-cell">
+                    <button  mat-icon-button class="actionicon"  [matMenuTriggerFor]="menu" 
+                    aria-label="Example icon-button with a menu">
+                      <img src="../../../assets/more_3doticon.png" alt="" class="moreiconimg" >
+
+                    </button>
+                    <mat-menu #menu="matMenu">
+                      <button mat-menu-item (click)="updateClick('edit',element)" >
+                        <span class="popupbtn">
+                        Edit Sub Zone
+                        </span>
+                      </button>
+                     
+                     
+                      <button mat-menu-item (click)="onDeleteClick(element)">
+                        <span class="popupbtn">
+                        Delete Sub Zone</span>
+                      </button>
+      
+                    </mat-menu>
+                  </mat-cell>
+                </ng-container>
+          
+                <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
+                <mat-row *matRowDef="let row; columns: displayedColumns"></mat-row>
+              </table>
+            </div>
+       
+         
+         </div>
+        </div>
+     
+    </div>
+  </mat-drawer-container>
+  
+

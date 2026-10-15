@@ -1,0 +1,155 @@
+<div class="container">
+    <div class="row title">
+      <div class="title">
+        <button class="close-icon" [mat-dialog-close]="true">
+            <img src="../../../assets/closeicon_blue.png" alt="" class="closeimg" />
+        </button>
+        <div class="heading">
+        </div>
+    </div>
+    </div>
+  
+    <div class="stepper pt-3">
+        <mat-horizontal-stepper #stepper>
+            <mat-step >
+              <ng-template matStepLabel>Step 1</ng-template>
+                  <div class="table-responsive tablediv">
+                    <table class="table table-striped">
+                      <thead>
+                        <tr>
+                          <th rowspan="2" scope="row" class="path-header divider" >Path Name</th>
+                          <th colspan="2" scope="colgroup" class="text-center divider">Forward</th>
+                          <th colspan="2" scope="colgroup" class="text-center">Reverse</th>
+                        </tr>
+                        <tr>
+                          <th  scope="col" class="sub-header">DTS</th>
+                          <th scope="col"  class="sub-header divider">Channel</th>
+                          <th scope="col"  class="sub-header">DTS</th>
+                          <th scope="col"  class="sub-header">Channel</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr *ngFor="let line of linesList" 
+                            (click)="selectRow(line)" 
+                            [class.selected]="selectedRow?.id === line.id">
+                          <td  class="divider">{{ line.name }}</td>
+                          
+                          <!-- Forward DTS -->
+                          <td>
+                            <mat-form-field appearance="fill">
+                              <mat-select [(ngModel)]="line.forwardDts" (ngModelChange)="onDtsChange($event, line, 'forward')">
+                                <mat-option [value]="null" >Select DTS</mat-option>
+
+                                <mat-option *ngFor="let dts of DTSlist" [value]="dts.dtsName">{{ dts.dtsName }}</mat-option>
+                              </mat-select>
+                            </mat-form-field>
+                          </td>
+                          
+                          <!-- Forward Channel -->
+                          <td class="divider">
+                            <mat-form-field appearance="fill">
+                              <mat-select [(ngModel)]="line.forwardChannel" 
+                                          (focus)="onDropdownFocus(line.forwardChannel)"
+                                          (ngModelChange)="onChannelChange($event, line, 'forward')">
+                                           <mat-option [value]="null">Select Channel</mat-option>
+                                <mat-option *ngFor="let channel of line.forwardChannelList" [value]="channel.channelName">
+                                  {{ channel.channelName }}
+                                </mat-option>
+                              </mat-select>
+                            </mat-form-field>
+                          </td>
+                          
+                          <!-- Reverse DTS -->
+                          <td>
+                            <mat-form-field appearance="fill">
+                              <mat-select [(ngModel)]="line.reverseDts" (ngModelChange)="onDtsChange($event, line, 'reverse')">
+                                <mat-option >Select DTS</mat-option>
+                                <mat-option *ngFor="let dts of DTSlist" [value]="dts.dtsName">{{ dts.dtsName }}</mat-option>
+                              </mat-select>
+                            </mat-form-field>
+                          </td>
+                          
+                          <!-- Reverse Channel -->
+                          <td>
+                            <mat-form-field appearance="fill">
+                              <mat-select [(ngModel)]="line.reverseChannel" 
+                                          (focus)="onDropdownFocus(line.reverseChannel)"
+                                          (ngModelChange)="onChannelChange($event, line, 'reverse')">
+                                               <mat-option [value]="null">Select Channel</mat-option>
+
+                                <mat-option *ngFor="let channel of line.reverseChannelList" [value]="channel.channelName">
+                                  {{ channel.channelName }}
+                                </mat-option>
+                              </mat-select>
+                            </mat-form-field>
+                          </td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                  <div class="row mt-2">
+                    <div class="col-12 text-center">
+                      <span class="text-danger" *ngIf="validationError">
+                        {{ validationError }}
+                      </span>
+                    </div>
+                  </div>
+                  
+                  <div class="row mt-4 mb-2">
+                    <div class="col-12 d-flex justify-content-center">
+                      <button  class="addbtn"  (click)="onApplyClick()">Apply</button>
+                      <button  class="addbtn"  (click)="onNextClick()">Next</button>
+              
+                      <button  class="closebtn" (click)="onCancelClick()">Cancel</button>
+                    </div>
+                  </div>
+            </mat-step>
+            <mat-step>
+                <ng-template matStepLabel>Step 2</ng-template>
+                <div class="table-responsive tablediv compact-table">
+                    <table class="table table-striped">
+                      <thead>
+                        <tr>
+                          <th scope="col">Name</th>
+                          <th scope="col">Sensor Type</th>
+                          <th scope="col">Sensor</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr *ngFor="let sensor of sensorsList" (click)="selectRow(sensor)" [class.selected]="selectedRow?.id === sensor.id">
+                          <td>{{ sensor.name }}</td>
+                          <td>{{ sensor.type }}</td>
+                          <td>
+                            <mat-form-field appearance="fill">
+                              <mat-select [(ngModel)]="sensor.selectedSensor" (ngModelChange)="onSensorChange($event, sensor)">
+                                  <mat-option [value]="">Select Sensor</mat-option>
+
+                                <mat-option *ngFor="let sensorOption of sensor.sensorOptions" [value]="sensorOption.id">
+                                  {{ sensorOption.name }}
+                                </mat-option>
+                              </mat-select>
+                            </mat-form-field>
+                          </td>
+                        </tr>
+                      </tbody>
+                      
+                      
+                      
+                    </table>
+                  </div>
+                <div class="row mt-4 mb-2">
+                    <div class="col-12 d-flex justify-content-center">
+                      <button  matStepperPrevious class="addbtn">Back</button>
+                      <button class="addbtn" (click)="onSaveClick()">Save</button>
+                      <button  class="closebtn" (click)="onCancelClick()">Cancel</button>
+                    </div>
+                  </div>
+            </mat-step>   
+          
+        </mat-horizontal-stepper>
+     
+    </div>
+  
+  
+  </div>
+  

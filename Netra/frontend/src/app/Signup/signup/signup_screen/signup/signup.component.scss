@@ -1,0 +1,124 @@
+.maindiv {
+    display: flex;
+    padding-left: 5%;
+    min-width: 35%;
+    max-width: 35%;
+    justify-content: center;
+    
+}
+.arrowicon {
+    vertical-align: middle;
+    padding-bottom: 18px;
+}
+.backto {
+    text-align: center;
+}
+
+.backto-heading {
+    font-size: 14px; 
+    color: #A3AED0;
+}
+
+.titleheader {
+    font-size: 36px;
+    color: #2B3674;
+    text-align: left;
+}
+.heading{
+    font-size:16px;
+    color: #A3AED0;
+
+}
+.form-control{
+    border-radius: 16px;
+
+}
+.labels{
+    font-size: 14px;
+    color: #2B3674;
+    font-weight: 500;
+}
+.text-danger {
+    font-size: 13px;
+}
+.formcheckinline {
+    justify-content: space-between;
+}
+.forgotpswrd {
+    justify-content: right;
+    color: #4318FF;
+
+}
+.logintype {
+    display: flex;
+    justify-content:left;
+    padding-top: 10px;
+}
+.loginbttn {
+    border-radius: 16px;
+    justify-content: center;
+    line-height: 38px;
+    width: 100%;
+    background-color: #4318FF;
+    color: #fff;
+    border-color: transparent;
+}
+.signUp {
+    color: #114ca5;
+}
+
+.form-check-label{
+color:#2B3674;
+}
+.password-input-wrapper {
+    position: relative;
+}
+
+.eye-icon {
+    position: absolute;
+    top: 50%;
+    right: 10px; 
+    transform: translateY(-50%);
+    cursor: pointer;
+}
+
+.eye-icon img {
+    width: 20px; 
+    height: 20px; 
+    opacity: 0.5;
+}
+
+.eye-icon:hover img {
+    opacity: 1;
+}
+
+
+::ng-deep .mat-mdc-snack-bar-container {
+    --mat-mdc-snack-bar-button-color: #ff4081;
+    --mdc-snackbar-container-color: #ffffff !important;
+    --mdc-snackbar-supporting-text-color: #000000 !important;
+}
+::ng-deep .mdc-snackbar__surface {
+    padding-right: 0px!important;
+}
+
+::ng-deep .mat-mdc-snack-bar-container .mdc-snackbar__surface {
+    min-width: 180px !important;
+}
+
+::ng-deep .mdc-button {
+    padding: 0 0px 0 24px !important;
+}
+
+::ng-deep .mdc-snackbar__label {
+    padding: 8px 0px 8px 14px !important;
+}
+input[type="password"] {
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+}
+input[type="password"]::-ms-reveal,
+input[type="password"]::-ms-clear {
+    display: none;
+}

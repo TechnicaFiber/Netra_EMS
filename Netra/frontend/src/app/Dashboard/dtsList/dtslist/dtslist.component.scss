@@ -1,0 +1,228 @@
+.tabledata{
+   
+  overflow-x: auto;   
+  overflow-y: auto; 
+    background-color: #fff;
+  border-radius: 15px;
+  width: 100%;
+   max-height: 400px;
+}
+.mat-expansion-panel-body {
+    padding: 0 24px 0px;
+}
+
+.tabledata mat-paginator {
+  background: #fff;        
+  position: relative;     
+  width:100%;
+ padding-bottom: 10px;
+}
+.container{
+  background-color: #fff;
+  border-radius: 15px;
+}
+@media (min-width: 900px) {
+  .container,
+  .container-lg,
+  .container-md,
+  .container-sm,
+  .container-xl {
+    max-width: 1400px;
+  }
+}
+.heading{
+  padding-top: 6px;
+  margin: 0;
+  color:#2B3674;
+  font-size: 14px;
+  font-weight: 700;
+  padding-left: 25px;
+}
+.dtsimage{
+  padding-right: 3px;
+ 
+}
+
+.dtsname {
+display: flex;
+align-items: center;
+max-width: 250px; 
+white-space: nowrap;
+overflow: hidden;
+text-overflow: ellipsis;
+}
+
+.mat-icon-rtl-mirror {
+flex-shrink: 0; 
+margin-right: 8px; 
+cursor: pointer;
+}
+.zone-cell {
+  display: flex;
+}
+
+.zone-rectangle {
+  width: 10px; 
+  height: 10px; 
+  border-radius: 3px;
+  border-color:#A3AED0;
+}
+
+::ng-deep thead {
+position: sticky;
+top: 0;
+background-color: #f9f9f9;
+z-index: 1;
+}
+// .tabledata::-webkit-scrollbar {
+// width: 0;
+
+// background: transparent;
+// }
+
+.headercell{
+color:#A3AED0;
+font-size: 12px;
+font-weight: 500;
+justify-content: center;
+text-align: center;
+// white-space: nowrap;
+// padding: 8px 12px;
+}
+.status-image{
+padding-right: 3px;
+}
+
+.datacell{
+color:#1A1A1A;
+font-size: 12px;
+// text-align: center;
+justify-content: center;
+
+}
+.actionbtn{
+background-color: #fff;
+border-radius: 16px;
+border: 1px solid #22304A;
+// width: 100px;
+height: 35px;
+// padding: 8px 12px;
+justify-content: center;
+align-items: center;
+color: black;
+
+}
+.controlbtn{
+background-color: #fff;
+border-radius: 16px;
+border: 1px solid #22304A;
+height: 35px;
+}
+
+// ::ng-deep mat-paginator  {
+// align-items: center;
+// position: sticky;
+// bottom: 0;
+// }
+::ng-deep mat-paginator {
+  position: sticky;
+  bottom: 0;
+  background: #fff;
+  width: 100%;
+}
+::ng-deep .mdc-notched-outline{
+display: none;
+}
+.controlbtn.muted {
+color: red;
+}
+.disabled-button {
+cursor: default;
+pointer-events: none; 
+opacity:0.4;  
+background-color: #f0f0f0; 
+}
+.table-accordion {
+
+border-radius: 15px;
+padding:0;
+
+}
+.expansionbtn{
+border: none;
+background-color: white;
+margin-left: auto;
+margin-top: 0;
+}
+
+::ng-deep .mat-paginator .mat-select-trigger {
+  font-size: 8px !important;
+  padding: 2px 8px !important;
+  min-height: 24px !important;
+}
+
+::ng-deep .mat-paginator .mat-select {
+  height: 28px !important;
+  line-height: 24px !important;
+}
+/* Active alarms */
+::ng-deep .active-row {
+  background-color: #dfc262 !important; // yellow
+}
+
+/* Cleared alarms */
+::ng-deep .cleared-row {
+  background-color: #4fb057 !important; // green
+}
+
+/* Active Fibre Break */
+::ng-deep .fibre-break-row {
+  background-color: #f81818 !important; // red
+}
+
+/* Fibre Break + Cleared */
+::ng-deep .cleared-fibre-break-row {
+  background-color: #4fb057 !important; // green
+}
+
+::ng-deep tr.cleared-fibre-break-row td.mat-mdc-cell,
+::ng-deep tr.cleared-fibre-break-row td {
+  color: #ff0000 !important;
+  font-weight: 700 !important;
+}
+
+::ng-deep tr.cleared-fibre-break-row .datacell {
+  color: #ff0000 !important;
+  font-weight: 700 !important;
+}
+
+::ng-deep .mat-paginator-container {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  flex-wrap: nowrap !important;
+  gap: 8px;
+}
+
+::ng-deep .mat-paginator-page-size {
+  display: flex !important;
+  align-items: center !important;
+  margin-right: 10px !important;
+}
+
+::ng-deep .mat-paginator-range-label {
+  margin: 0 12px !important;
+  white-space: nowrap;
+}
+
+::ng-deep .mat-paginator-navigation-previous,
+::ng-deep .mat-paginator-navigation-next,
+::ng-deep .mat-paginator-navigation-first,
+::ng-deep .mat-paginator-navigation-last {
+  margin: 0 !important;
+}
+
+::ng-deep .mat-select-trigger {
+  display: flex !important;
+  align-items: center !important;
+}

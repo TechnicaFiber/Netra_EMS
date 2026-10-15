@@ -1,0 +1,148 @@
+<div class="col-12 d-flex">
+  <div class="col-6">
+   
+                <div class="field">
+                  <div class="boxhead">Select Type of Sensor <label class="starlabel">*</label></div>
+                  <div>
+                    <select
+                      id="sensorType"
+                      class="form-select"
+                      [(ngModel)]="selectedSensorType"
+                      aria-label="Default select example"
+                    >
+                      <option value="" disabled selected>Select the Sensor</option>
+                      <option  *ngFor="let sensor of sensorTypes" [value]="sensor">{{sensor}}</option>
+                     
+                    </select>
+                  </div>
+                </div>
+       
+
+    <div class="field pt-2">
+      <div class="boxhead">Name of the Sensor <label class="starlabel">*</label></div>
+      <input class="pt-1" type="text" id="sensorName" [(ngModel)]="sensorName" />
+    </div>
+
+    <div *ngIf="isthreshold">
+      <div class="field pt-2">
+        <div>
+          <label class="boxhead" for="humidityValue">Enter Temperature Value:<label class="starlabel">*</label></label>
+        </div>
+
+
+        <div class="dropdown d-flex">
+          <div class="field">
+            <input id="temperatureValue" type="number" [(ngModel)]="temperatureValue"/>
+          </div>
+          <div class="pl-2">
+            <button class="btn-drop dropdown-toggle" id="temperatureDropdownButton"  type="button" aria-haspopup="true" data-toggle="dropdown"  aria-expanded="false">
+              {{tempcompview}}
+          </button>
+          <span class="dropdown-menu" aria-labelledby="temperatureDropdownButton">
+            <a class="dropdown-item" (click)="selecttemperature(option)" *ngFor="let option of dropdownOptions">{{ option.display }}</a>
+        </span>
+          </div>
+        
+        </div>
+      </div>
+      
+
+      <div class="field pt-2">
+        <div>
+          <label class="boxhead" for="humidityValue">Enter Humidity Value:<label class="starlabel">*</label></label>
+        </div>
+
+        <div class="dropdown d-flex">
+          <div  >
+            <input id="humidityValue" type="number" [(ngModel)]="humidityValue" />
+           </div>
+          <div class="pl-2">
+            <button class="btn-drop dropdown-toggle"  id="humidityDropdownButton"  type="button" aria-haspopup="true" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+              {{humiditycompview}}
+          </button>
+              <span class="dropdown-menu" aria-labelledby="humidityDropdownButton">
+                  <a class="dropdown-item" (click)="selecthumidity(option)" *ngFor="let option of dropdownOptions">{{ option.display }}</a>
+              </span>
+          </div>
+       
+         </div>
+
+      </div>
+    </div>
+
+    <div *ngIf="!isthreshold">
+      <div class="field-pt-2">
+        <div class="boxhead">Which loop card connected <label class="starlabel">*</label></div>
+     
+  
+          <div >
+            <select
+              id="loopCard"
+              class="form-select"
+              aria-label="Default select example"
+              [(ngModel)]="selectedLoop"
+              (change)="changeLoopCard()"
+            >
+              <option *ngFor="let card of loopCard" [value]="card.id | number">
+                {{ card.loopCardId }}
+              </option>
+             
+            </select>
+          
+  
+        </div>
+      </div>
+   
+    
+      <div class="field pt-2">
+        <div class="boxhead"> Device ID<label class="starlabel">*</label></div>
+        <input type="number" id="deviceId" [(ngModel)]="deviceId" />
+      </div>
+      </div>
+
+      <div class="pt-1 pb-3">
+        <button class="addsensorbtn"  [disabled]="!isFormValid()" (click)="onAdd()">Add Sensor</button>
+      </div>
+
+  </div>
+
+  <div class="col-6" *ngIf="!isthreshold">
+    <div class="add-tree">
+      <div *ngFor="let sensor of sensors; let i = index">
+        <div class="category-header">
+          <div>
+            <button
+              mat-icon-button
+              color="primary"
+              (click)="toggleSensor(sensor)"
+            >
+              <mat-icon class="chevron">{{
+                sensor.expanded ? "keyboard_arrow_down" : "keyboard_arrow_right"
+              }}</mat-icon>
+            </button>
+            <span class="pb-2">{{ sensor.type }}</span>
+          </div>
+          <div>
+            <button (click)="removetype(i)">
+              <img src="../../../assets/removeicon.png" class="deleteicon" />
+            </button>
+          </div>
+        </div>
+        <div *ngIf="sensor.expanded" class="category-items">
+          <div
+            class="category-item"
+            *ngFor="let item of sensor.names; let j = index"
+          >
+            <span>{{ item.name }}</span>
+            <button (click)="removesensor(i, j)">
+              <img src="../../../assets/removeicon.png" class="deleteicon" />
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="btn-container">
+      <button class="btn-class" (click)="onConfirm()">Save All</button>
+    </div>
+  </div>
+</div>

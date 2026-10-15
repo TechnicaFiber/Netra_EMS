@@ -1,0 +1,174 @@
+.usermanagement{
+  height: 100vh;
+width: 100%;
+background-color: #F4F7FE;
+// overflow: auto; 
+box-sizing: border-box;
+border-radius: 15px;
+// display: block;
+}
+.layout-row {
+  display: flex;
+  flex-direction: row;
+  height: 100%;
+  gap: 0;
+  min-width: 0; 
+}
+.sidebar {
+  flex: 0 0 190px;
+    transition: flex-basis 0.3s ease;
+    // background: #fff;
+    // border-right: 1px solid #eee;
+    border-radius: 8px; 
+    overflow-y: auto;
+    // box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+.sidebar.collapsed {
+  flex-basis: 80px;
+  margin-right: 30px;
+}
+.main {
+  flex: 1 1 auto;     
+  min-width: 0;      
+  overflow: auto;    
+  padding-left: 25px;
+  box-sizing: border-box;
+}
+
+.main-inner {
+  padding: 16px;
+  box-sizing: border-box;
+}
+
+.addbtn{
+    background-color: #22304A;
+    border-radius: 16px;
+    border: 1px solid #FFF;
+    width: 240px;
+    height: 56px;
+    padding: 10px 12px;
+    justify-content: center;
+    align-items: center;
+    color: #fff;
+    font-size: 14px;
+}
+.plusicon{
+  padding-right: 5px;
+}
+.grouped-header-row {
+    background-color: #f5f5f5;
+    font-weight: bold;
+    text-align: center;
+  
+    th {
+      padding: 8px;
+      font-size: 12px;
+      border-bottom: 1px solid #ddd;
+    }
+  
+    .grouped-header {
+      border-bottom: none;
+    }
+  }
+  
+  mat-header-cell .d-flex {
+    font-size: 12px;
+    justify-content: space-between;
+    padding-top: 4px;
+  }
+  
+  mat-cell .d-flex {
+    justify-content: space-between;
+  }
+  .headercell {
+    text-align: center;
+    vertical-align: middle;
+    white-space: nowrap;
+        font-size: 12px;
+
+  }
+  .dtsname{
+      text-align: center;
+    vertical-align: middle;
+    white-space: nowrap;
+        font-size: 12px;
+  }
+  .subheaders {
+    font-size: 11px;
+    font-weight: 500;
+    margin-top: 2px;
+  }
+  .channel-length-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    line-height: 1.2;
+  }
+  
+  .main-title {
+    font-weight: 500;
+    font-size: 13px;
+    padding-top: 20px;
+
+  }
+  
+  .sub-title {
+    font-size: 12px;
+    font-weight: 500;
+    width: 100%;
+    justify-content: space-between;
+    padding-bottom: 5px;
+  }
+  .sub-data {
+   
+    width: 80%;
+    padding-bottom: 5px;
+  }
+  mat-header-cell,
+mat-cell {
+  min-width: 150px;
+  }
+
+
+
+  .mat-column-deviceType {
+    flex: 0 0 14%;
+    padding-right: 16px;
+  }
+  .mat-column-deviceName {
+    flex: 0 0 22%;
+    padding-right: 16px;
+  }
+  .mat-column-channel {
+    flex: 0 0 13%;
+    padding-right: 16px;
+  }
+  .mat-column-channelLength {
+    flex: 0 0 14%;
+    padding-right: 16px;
+  }
+  .mat-column-camera {
+    flex: 0 0 14%;
+    padding-right: 16px;
+  }
+  .mat-column-preset {
+    flex: 0 0 6%;
+    padding-right: 16px;
+  }
+  .mat-column-action {
+    flex: 0 0 6%;
+    justify-content: flex-end;
+  }
+.moreiconimg{
+  width:18px;
+  height: 5px;
+  }
+.popupbtn{
+  font-size: 12px;
+}
+.tabledata{
+  max-height: 510px;
+  overflow-y: scroll;
+  overflow-x: hidden;
+}

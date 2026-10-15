@@ -1,0 +1,246 @@
+
+  <div class="container-fluid shadow p-0 bg-white rounded col-12 main-head pt-2">
+    <div class="mainheading">Zone Details</div>
+    <div class="col-12">
+      <div class="row">
+        <div class="col-4">
+
+          <div class="col-12 full-zone mb-4 pb-2" >
+            <div class="heading-zone pt-4 d-flex">
+              <div class="head-zone  d-flex">
+                <div class="zone-det">
+                  {{selectedZoneId}} - {{selectedchannelname}}
+                </div>
+               
+              </div>
+              <div class="dist ">
+               {{selectedDistance}}
+              </div>
+            </div>
+              <div class="channel d-flex pt-2">
+                <div class="Dts-name">
+                   <!-- DTS A -->
+                </div>
+                <div class="channel-name">
+                  <!-- Channel {{selectedChannel}} -->
+                </div>
+                <div class="time-name">
+                  <!-- {{selectedTime}} -->
+                </div>
+              </div>
+            
+              
+              <div class="even-color-zones m-1 d-flex">
+                 <div class="col-6 m-0  p-0 left-panel">
+                  Max Temp Threshold
+                 </div>
+
+                 <div class="col-4 alarm-triq pt-1 pr-2">
+                  <label [ngClass]="{'enabled':selectedMaxTempEnable,'disabled':!selectedMaxTempEnable}"></label>
+                 </div>
+                 <ng-container *ngIf="selectedMaxTempEnable">
+                 <div class=" value ">
+                  {{ selectedMaxtemp ? (selectedMaxtemp | number:'1.2-2') + ' °C' : '' }}
+                                </div>
+              </ng-container>
+              </div>
+              <ng-container *ngIf="selectedMinTempEnable">
+              <div class="main-zone-info m-1 d-flex">
+                <div class="col-6 m-0  p-0 left-panel">
+                 Min Temp Threshold
+                </div>
+                <div class="col-4 alarm-triq pt-1 pr-2">
+                  <label [ngClass]="{'enabled':selectedMinTempEnable,'disabled':!selectedMinTempEnable}"></label>
+                </div>
+                <ng-container *ngIf="selectedMinTempEnable">
+                  <div class="value">
+                   {{ selectedMintemp ? (selectedMintemp) + ' °C' : '' }}
+                 </div>
+               </ng-container>
+             </div>
+             </ng-container>
+
+             <div class="even-color-zones m-1 d-flex">
+              <div class="col-6 m-0  p-0 left-panel">
+              Rate of Rise Threshold
+              </div>
+              <div class="col-4 alarm-triq pt-1 pr-2">
+                <label [ngClass]="{'enabled':selectedTempRateEnable,'disabled':!selectedTempRateEnable}"></label>
+              
+              </div>
+              <ng-container *ngIf="selectedTempRateEnable">
+                <div class="value">
+                 {{ selectedTempRate ? (selectedTempRate | number:'1.2-2') + ' °C' : '' }}
+
+               </div>
+             </ng-container>
+           </div>
+
+           <ng-container *ngIf="selectedDeviationAlarmEnable">
+
+           <div class="main-zone-info m-1 d-flex">
+            <div class=" col-6 m-0  p-0 left-panel">
+             Deviation Threshold
+            </div>
+            <div class="col-4 alarm-triq pr-2">
+              <label [ngClass]="{'enabled':selectedDeviationAlarmEnable,'disabled':!selectedDeviationAlarmEnable}"></label>
+            
+            </div>
+            <ng-container *ngIf="selectedDeviationAlarmEnable">
+              <div class="value">
+               {{ selecteddeviation ? (selecteddeviation | number:'1.2-2') + ' °C' : '' }}
+
+               
+             </div>
+           </ng-container>
+         </div>
+         </ng-container>
+
+         <ng-container *ngIf="selectedPrealarmEnable">
+         <div class="main-zone-info m-1 d-flex">
+          <div class=" col-6 m-0  p-0 left-panel">
+           Pre Alarm Threshold
+          </div>
+          <div class="col-4 alarm-triq pr-2">
+            <label [ngClass]="{'enabled':selectedPrealarmEnable,'disabled':!selectedPrealarmEnable}"></label>
+          
+          </div>
+          <ng-container *ngIf="selectedPrealarmEnable">
+            <div class="value">
+             {{ selectedPrealarmDTSValue ? (selectedPrealarmDTSValue | number:'1.2-2') + ' °C' : '' }}
+
+           </div>
+         </ng-container>
+       </div>
+      </ng-container>
+
+        <ng-container *ngIf="selectedmaxTemperatureAlarmTriggered">
+        <div class="even-color-zones m-1 d-flex">
+          <div class="col-6 m-0  p-0 left-panel">
+           Maximum Temp
+          </div>
+
+          <div class="col-4 alarm-triq pt-1 pr-2">
+           <label [ngClass]="{'enabled':selectedmaxTemperatureAlarmTriggered,'disabled':!selectedmaxTemperatureAlarmTriggered}"></label>
+          </div>
+          <ng-container *ngIf="selectedmaxTemperatureAlarmTriggered">
+          <div class=" value ">
+           {{ selectedmaxTemperatureAlarmTriggeredValue ? (selectedmaxTemperatureAlarmTriggeredValue | number:'1.2-2') + ' °C' : '' }}
+
+         </div>
+       </ng-container>
+       </div>
+       </ng-container>
+
+       <ng-container *ngIf="selectedminTemperatureAlarmTriggered">
+       <div class="main-zone-info m-1 d-flex">
+        <div class="col-6 m-0  p-0 left-panel">
+         Minimum Temp 
+        </div>
+
+        <div class="col-4 alarm-triq pt-1 pr-2">
+         <label [ngClass]="{'enabled':selectedminTemperatureAlarmTriggered,'disabled':!selectedminTemperatureAlarmTriggered}"></label>
+        </div>
+        <ng-container *ngIf="selectedminTemperatureAlarmTriggered">
+        <div class=" value ">
+         {{ selectedminTemperatureAlarmValue ? (selectedminTemperatureAlarmValue | number:'1.2-2') + ' °C' : '' }}
+
+       </div>
+     </ng-container>
+     </div>
+       </ng-container>
+
+     <ng-container *ngIf="selectedrateAlarmTriggered">
+     <div class="even-color-zones m-1 d-flex">
+      <div class="col-6 m-0  p-0 left-panel">
+       Rate Temp 
+      </div>
+
+      <div class="col-4 alarm-triq pt-1 pr-2">
+       <label [ngClass]="{'enabled':selectedrateAlarmTriggered,'disabled':!selectedrateAlarmTriggered}"></label>
+      </div>
+      <ng-container *ngIf="selectedrateAlarmTriggered">
+      <div class=" value ">
+       {{ selectedrateAlarmValue ? (selectedrateAlarmValue | number:'1.2-2') + ' °C' : '' }}
+
+     </div>
+   </ng-container>
+   </div>
+   </ng-container>
+
+   <ng-container *ngIf="selectedpreAlarmTriggered">
+   <div class="main-zone-info m-1 d-flex">
+    <div class="col-6 m-0  p-0 left-panel">
+     Pre Alarm Temp 
+    </div>
+
+    <div class="col-4 alarm-triq pt-1 pr-2">
+     <label [ngClass]="{'enabled':selectedpreAlarmTriggered,'disabled':!selectedpreAlarmTriggered}"></label>
+    </div>
+    <ng-container *ngIf="selectedpreAlarmTriggered">
+    <div class=" value ">
+     {{ selectedpreAlarmValue ? (selectedpreAlarmValue | number:'1.2-2') + ' °C' : '' }}
+
+   </div>
+ </ng-container>
+ </div>
+   </ng-container>
+
+<ng-container *ngIf="selecteddeviationAlarmTriggered">
+ <div class="even-color-zones m-1 d-flex">
+  <div class="col-6 m-0  p-0 left-panel">
+   Deviation Alarm Temp 
+  </div>
+
+  <div class="col-4 alarm-triq pt-1 pr-2">
+   <label [ngClass]="{'enabled':selecteddeviationAlarmTriggered,'disabled':!selecteddeviationAlarmTriggered}"></label>
+  </div>
+  <ng-container *ngIf="selecteddeviationAlarmTriggered">
+  <div class=" value ">
+   {{ selecteddeviationAlarmValue ? (selecteddeviationAlarmValue | number:'1.2-2') + ' °C' : '' }}
+
+ </div>
+</ng-container>
+</div>
+</ng-container>
+
+          </div>
+
+          <!-- Right Content -->
+        </div>
+        <div class="  col-8 p-0">
+          <div class="right-side-content row mr-2">
+                <div class=" col-5 shadow bg-white rounded each-zone ml-5 mb-3 pb-3" *ngFor="let i of channelId,let j=index" (click)="updateLeftContent(i)"[ngClass]="{'selected-zone':i===selectedZone}" >
+
+
+              <div class=" heading d-flex pt-2 pb-3">
+                <div class="square mt-2 mr-2 "[ngStyle]="{'background-color':i.maxTempValue > 50 ? 'red':'green'}"></div>
+                <div class="content-zone">
+                  <div class="each-zones">
+                    {{ i.zoneName }}
+                  </div>
+                 
+                </div>
+               
+              </div>
+              <div class="channel d-flex">
+                <div class="Dts-name">
+                  <!-- {{i.id}} -->
+                </div>
+                <div class="channel-name">
+                  <!-- Channel {{i.Channel}} -->
+                </div>
+                <div class="time-name">
+                  <!-- {{i.starttime}}-{{i.endtime}} -->
+                </div>
+              </div>
+            </div>
+           
+            
+          </div>
+          
+
+        </div>
+      </div>
+    </div>
+  </div>

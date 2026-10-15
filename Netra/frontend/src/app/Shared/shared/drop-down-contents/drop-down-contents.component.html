@@ -1,0 +1,11 @@
+<div class="dropdown" (mouseleave)="showDropDown = false">
+  <button class="dropdown-toggle" (click)="showDropDown = !showDropDown" matTooltip="{{ selectedItems }}"
+    [matTooltipPosition]="'above'">{{ selectedItems | slice:0:12 }}
+  </button>
+  <div class="drop-show" *ngIf="showDropDown">
+    <label *ngFor="let item of dropdownData">
+      <input class="mr-1" type="checkbox" [(ngModel)]="item.checked" (change)="selectionChange(item)" />
+      {{ item.content }}
+    </label>
+  </div>
+</div>

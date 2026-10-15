@@ -1,0 +1,135 @@
+<mat-drawer-container class="dtsmanagement">
+  <div class="container-fluid pl-0 layout-row">
+   
+      <div class="sidebar" [class.collapsed]="!sidebarOpen">
+        <app-dts-side-panel (sidebarToggled)="onSidebarToggled($event)"></app-dts-side-panel>
+      </div>
+      <div class="main">
+        <div class="userheader">
+          <app-dts-header [pageTitle]="currentTab"></app-dts-header>
+          <div class="container-fluid  shadow  bg-white rounded ">
+       
+       
+              <div class="d-flex justify-content-end align-items-center pt-2">
+                <button class="filterbtn" (click)="toggleComponents()">
+                  <img src="../../../assets/Filter.svg" class="plusicon">Filter
+                </button>
+              
+                <button class="addbtn" (click)="updateDts('add', undefined)">
+                  <img src="../../../assets/plusicon.png" class="plusicon">Add DTS
+                </button>
+              </div>
+            <div class="row header-row mt-2" *ngIf="enableComponents">
+               
+                <div class="col-sm-9 col-md-9 filter-content-div">
+                  <div class="d-flex align-items-center">
+                    <h1 class="header1 mb-0 pr-3">DTS</h1>
+                    <app-drop-down-contents [dropdownData]="dtsNameList"></app-drop-down-contents>
+                  </div>
+                </div>
+                
+      
+                <div class="apply-clear-container ml-auto mr-3"> 
+                  <button class="apply-btn" (click)="onApplyClick()">Apply</button>
+                  <button class="clear-btn" (click)="clear()">Clear</button>
+              </div>
+               
+              </div>
+           <div [hidden]="hasData || isLoading">
+                <app-no-data-available [data]="pagename"></app-no-data-available>
+              </div>
+            <div class="tabledata" *ngIf="hasData">
+              <table mat-table [dataSource]="dataSource">
+                <ng-container matColumnDef="dtsName">
+                  <mat-header-cell *matHeaderCellDef class="headercell"
+                    >Name</mat-header-cell
+                  >
+                  <mat-cell
+                    *matCellDef="let element"
+                 
+                    class="dtsname"
+                  >
+                    <img
+                      src="../../../assets/greendtsicon.svg"
+                      alt="DTS Image"
+                      class="dtsimage"
+                    />
+                    {{ element.dtsName }}</mat-cell
+                  >
+                </ng-container>
+                <ng-container matColumnDef="noOfChannel">
+                  <mat-header-cell *matHeaderCellDef class="headercell"
+                    >Channels</mat-header-cell
+                  >
+                  <mat-cell *matCellDef="let element" >
+                    {{ element.channelCount }}
+                    <img src="../../../assets/add blue.png" 
+                    class="blueplusicon" 
+                    (click)=" addChannel('add', element)"
+                    >
+                  </mat-cell>
+                </ng-container>
+          
+              
+          
+                <ng-container matColumnDef="noOfZones">
+                  <mat-header-cell *matHeaderCellDef class="headercell"
+                    > Zones</mat-header-cell
+                  >
+                  <mat-cell *matCellDef="let element">{{ element.totalZoneCount }}</mat-cell>
+                </ng-container>
+               
+                <ng-container matColumnDef="status">
+                  <mat-header-cell *matHeaderCellDef class="headercell"
+                    >Status</mat-header-cell
+                  >
+                  <mat-cell *matCellDef="let element">
+                    <img
+                      [src]="getImageForStatus(element.status)"
+                      [alt]="element.status"
+                      class="status-image"
+                    />{{ element.status  ? 'Disabled' : 'Active'}}</mat-cell
+                  >
+                </ng-container>
+                <ng-container matColumnDef="action">
+                  <mat-header-cell *matHeaderCellDef class="headercell">Action</mat-header-cell>
+                  <mat-cell *matCellDef="let element" class="action-cell">
+                   
+                    <button  mat-icon-button class="actionicon"  [matMenuTriggerFor]="menu" 
+                    aria-label="Example icon-button with a menu" >
+                      <img src="../../../assets/more_3doticon.png" alt="" class="moreiconimg" >
+
+                    </button>
+                    <mat-menu #menu="matMenu">
+                      <button mat-menu-item  (click)="updateDts('edit',element)">
+                        <span class="popupbtn">
+                        Edit DTS
+                        </span>
+                      </button>
+                     
+                     
+                      <button mat-menu-item (click)="onDeleteClick(element)">
+                        <span class="popupbtn">
+                        Delete DTS</span>
+                      </button>
+      
+                    </mat-menu>
+                  </mat-cell>
+                </ng-container>
+          
+                <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
+                <mat-row *matRowDef="let row; columns: displayedColumns"></mat-row>
+              </table>
+            </div>
+          
+         
+         </div>
+        </div>
+
+      
+      </div>
+  
+  </div>
+</mat-drawer-container>
+
+

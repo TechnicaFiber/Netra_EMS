@@ -1,0 +1,54 @@
+.closebtn{
+    background-color: #ffffff;
+    color: #000;;
+    border-color: #22304A;
+    border-radius: 3px;
+    font-size: 12px;
+    width: 100px;
+    height: 30px;
+    margin-right: 10px;
+    justify-content: center;
+    border-style: solid;
+    float: right;
+}
+.savebtn{
+    background-color:  #22304A;
+    color: #fff;
+    border-color: transparent;
+    border-radius: 3px;
+    font-size: 12px;
+    width: 100px;
+    height: 30px;
+    margin-right: 10px;
+    justify-content: center;
+    float: right;
+}
+.close-icon {
+    background-color: #F4F7FE;
+    width: 40px;
+    margin-right: 0%;
+    display: flex;
+    align-self: flex-end;
+    border-color: transparent;
+    border-radius: 8px;
+    justify-content: center;
+    position: absolute;
+    top: 0;
+    right: 0;
+  }
+  .closeimg {
+    width: 25px;
+    height: 25px;
+  }
+.custom-dialog-container .mat-dialog-container {
+    overflow-x: hidden;
+  }
+  .message{
+    font-size: 12px;
+    margin-left: 22px;
+    margin-top: 8px;
+    justify-content: center;
+  }
+  .maindiv{
+    height: 140px;
+  }

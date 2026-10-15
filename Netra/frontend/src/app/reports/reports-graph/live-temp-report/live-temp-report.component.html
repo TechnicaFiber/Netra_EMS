@@ -1,0 +1,202 @@
+<mat-drawer-container class="usermanagement">
+    <div class="container-fluid pl-0 layout-row">
+   
+      
+        <div class="sidebar" [class.collapsed]="!sidebarOpen">
+            <app-dts-side-panel (sidebarToggled)="onSidebarToggled($event)"></app-dts-side-panel>
+          </div>
+  
+        <div class="main"
+        >
+            <div class="header">
+                <app-dts-header></app-dts-header> 
+            </div>
+            <div class="heading-report pt-2 ml-2">
+           Live Temperature Trace
+           <span *ngIf="filters.reportType">
+    - {{ filters.reportType }}
+  </span>
+            </div>
+           
+
+<div class="filter-card">
+
+  <div class="filter-container">
+ <div class="filter-item">
+      <label>Report Type</label>
+   <mat-select [(ngModel)]="filters.reportType" class="custom-select"  (selectionChange)="onReportTypeChange()" >
+     <mat-option [value]="null">None</mat-option>
+    <mat-option *ngFor="let type of reportTypes" [value]="type">
+      {{ type }}
+    </mat-option>
+
+  </mat-select>
+    </div>
+    <!-- Date Range -->
+    <div class="filter-item" *ngIf="filters.reportType !== 'Yearly'">
+      <label>From Date</label>
+      <input  (ngModelChange)="onFromDateChange()"
+  *ngIf="filters.reportType === 'Monthly'"  [disabled]="!filters.reportType"
+  type="month"
+  [(ngModel)]="filters.fromDate"
+  class="custom-input"
+  [max]="today"
+  (change)="validateRange()">
+
+      <input type="date" *ngIf="filters.reportType !== 'Monthly'" [max]="today"  [disabled]="!filters.reportType" (ngModelChange)="onFromDateChange()"
+       [(ngModel)]="filters.fromDate" class="custom-input" (change)="validateRange()">
+    </div>
+
+
+<div class="filter-item" *ngIf="filters.reportType === 'Yearly'">
+  <label>From Date</label>
+
+  <div class="year-input-wrapper">
+    
+    <input  
+      matInput  [disabled]="!filters.reportType" (ngModelChange)="onFromDateChange()"
+      class="custom-input year-input"
+      [matDatepicker]="yearPicker"
+      [(ngModel)]="selectedYear"
+      readonly
+      placeholder="Select Year"
+      (click)="yearPicker.open()">
+
+    <mat-datepicker-toggle 
+      class="year-toggle" 
+      [for]="yearPicker">
+    </mat-datepicker-toggle>
+
+    <mat-datepicker #yearPicker
+                    startView="multi-year"
+                    (yearSelected)="chosenYearHandler($event, yearPicker)">
+    </mat-datepicker>
+
+  </div>
+</div>
+ <div class="filter-item">
+      <label >To Date</label>
+
+          <input    (ngModelChange)="onToDateChange()"
+  [disabled]="!filters.reportType ||
+              filters.reportType === 'Monthly' ||
+              filters.reportType === 'Yearly'"
+               type="date"
+  [(ngModel)]="filters.toDate" 
+  class="custom-input"
+   [min]="getMinToDate()"
+  [max]="getFinalMaxDate()"
+  (change)="validateRange()">
+
+    </div>
+
+
+    <!-- Time Range -->
+    <div class="filter-item">
+      <label>From Time</label>
+      <input type="time" 
+ [disabled]="!filters.reportType ||
+              filters.reportType === 'Monthly' ||
+              filters.reportType === 'Yearly'"      (ngModelChange)="onFromTimeChange()"
+      [(ngModel)]="filters.fromTime" class="custom-input" (change)="validateRange()">
+    </div>
+    <div class="filter-item">
+      <label>To Time</label>
+      <input type="time" 
+       (ngModelChange)="onToTimeChange()"
+        [disabled]="!filters.reportType ||
+              filters.reportType === 'Monthly' ||
+              filters.reportType === 'Yearly'" 
+               [(ngModel)]="filters.toTime" class="custom-input"  (change)="validateRange()">
+    </div>
+
+
+    <!-- Device Name -->
+    <div class="filter-item">
+      <label>Device Name</label>
+      <mat-select [(ngModel)]="filters.deviceName" class="custom-select"  [disabled]="!filters.reportType"
+      (selectionChange)="onDeviceSelect($event.value)">
+       <mat-option [value]="null">None</mat-option>
+       <mat-option *ngFor="let d of deviceNames" [value]="d">
+  {{ d.dtsName || d.name || d.sensorName }}
+</mat-option>
+      </mat-select>
+    </div>
+
+  
+    <!-- Channel -->
+    <div class="filter-item">
+      <label>Channel</label>
+<mat-select [(ngModel)]="filters.channel" class="custom-select"  [disabled]="!filters.reportType"
+  (selectionChange)="onChannelSelect($event.value)">
+  
+  <mat-option [value]="null">None</mat-option>
+  
+  <mat-option *ngFor="let c of Channellist" [value]="c">
+    {{ c.channelName }}
+  </mat-option>
+
+</mat-select>
+</div>
+
+    <!-- Zone -->
+    <div class="filter-item">
+      <label>Zone</label>
+<mat-select [(ngModel)]="filters.zone" class="custom-select"  [disabled]="!filters.reportType"
+  (selectionChange)="onZoneSelect($event.value)">
+  
+  <mat-option [value]="null">None</mat-option>
+  
+  <mat-option *ngFor="let z of zones" [value]="z">
+    {{ z.zoneName }}
+  </mat-option>
+
+</mat-select>
+    </div>
+ 
+    <div class="button-row pt-2">
+  <button class="apply-btn" (click)="applyFilter()">Apply</button>
+  <button class="clear-btn" (click)="clearFilter()">Clear</button>
+</div>      
+
+
+  
+
+   
+
+
+
+
+  </div>
+   <div *ngIf="errorMessage" class="error-text">
+  {{ errorMessage }}
+</div>  
+  <div class="filter-item" *ngIf="errorMessage1">
+  <div class="error-text1">
+    {{ errorMessage1 }}
+  </div>
+</div>
+</div>
+  <div class="view-toggle">
+  <mat-radio-group [(ngModel)]="selectedView" (change)="onViewChange()">
+    
+    <mat-radio-button value="type" >Maximum Temperature</mat-radio-button>
+    
+    <mat-radio-button value="status">Average Temperature</mat-radio-button>
+  
+  </mat-radio-group>
+</div>   
+<div class="chart-container">
+    <div *ngIf="isLoading" class="loader-wrapper">
+    <div class="spinner"></div>
+    <div class="loading-text">Loading data...</div>
+  </div>
+   <div class="no-data"  *ngIf="!isLoading && !chartDataAvailable">
+    No data available
+  </div>
+  <canvas id="tempChart"></canvas>
+</div>
+    </div>
+</div>
+</mat-drawer-container>
+

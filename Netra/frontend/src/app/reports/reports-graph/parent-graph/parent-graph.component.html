@@ -1,0 +1,25 @@
+
+<mat-drawer-container class="usermanagement">
+    <div class="container-fluid pl-0 layout-row">
+   
+        <div class="sidebar" [class.collapsed]="!sidebarOpen">
+            <app-dts-side-panel (sidebarToggled)="onSidebarToggled($event)"></app-dts-side-panel>
+          </div>
+  
+        <div class="main"
+        >
+            <app-dts-header></app-dts-header> 
+<div class="heading-report pt-2">
+   DTS Alarm Type
+</div>
+           <div class="col-12  barChart">
+               <app-alarmgraph></app-alarmgraph>
+           </div>
+
+       </div>
+   
+
+
+</div>
+</mat-drawer-container>
+

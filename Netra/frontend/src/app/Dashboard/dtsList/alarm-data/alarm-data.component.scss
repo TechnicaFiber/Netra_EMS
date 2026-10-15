@@ -1,0 +1,48 @@
+.alarmdata{
+    font-size: 16px;
+    font-weight: 500;
+    color: black;
+}
+.popup-container{
+    background-color: red;
+    cursor: pointer;
+
+}
+  .closeimg {
+        width: 20px;
+        height: 20px;
+      }
+        .close-icon {
+    background-color: red;
+    width: 30px;
+    height: 30px;
+    margin-right: 0%;
+    display: flex;
+    border: none;
+    border-color: transparent;
+    justify-content: center;
+    align-self: flex-end;
+    position: absolute;
+    top: 0;
+    right: 0;
+  }
+.popup-zoom-effect {
+  animation: zoomIn 1s ease;
+  box-shadow: none;
+}
+
+@keyframes zoomIn {
+  0% {
+    transform: scale(0.98);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+::ng-deep .cdk-overlay-pane.alarm-dialog {
+  background: transparent !important; 
+  box-shadow: none !important;
+  pointer-events: auto;
+}

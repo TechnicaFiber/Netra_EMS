@@ -1,0 +1,53 @@
+<div class="container-fluid pr-0">
+    <div class="row m-0">
+        
+        <div class="col-sm-12 col-md-6 col-lg-6 d-flex flex-column maindiv">
+           
+            
+            <h2 class="titleheader" >Sign Up</h2>
+            <p class="heading">Enter your details</p>
+            <form [formGroup]="signupForm" >
+                <div class="form-group">
+                    <label class="labels">Email*</label>
+                    <input class="form-control" type="text" formControlName="email" placeholder="mail@nestdigital.com">
+                    <div *ngIf="signupForm.get('email')?.touched && signupForm.get('email')?.invalid" class="text-danger">
+                          Please enter a valid Email ID</div>
+                </div>
+                <div class="form-group">
+                    <label class="labels">Password*</label>
+                    <div class="password-input-wrapper">
+                        <input class="form-control" type="password" placeholder="Min. 8 characters" formControlName="password">
+                       
+                    </div>
+                    <div *ngIf="signupForm.get('password')?.touched && signupForm.get('password')?.invalid"
+                        class="text-danger">Please enter a valid Password</div>
+                </div>
+                <div class="form-group">
+                    <label class="labels">Re type Password*</label>
+                    <div class="password-input-wrapper">
+                        <input class="form-control" [type]="passwordFieldType" placeholder="Min. 8 characters" formControlName="repassword">
+                        <span class="eye-icon" (click)="togglePasswordVisibility()">
+                            <img src="../../../assets/remove_red_eye.svg">
+                        </span>
+                    </div>
+                    <div *ngIf="signupForm.get('repassword')?.touched && signupForm.get('repassword')?.invalid"
+                        class="text-danger">Please enter a valid Password</div>
+                </div>
+            
+                <div class="input-field">
+                    <button type="submit"  class="loginbttn" (click)="onSubmitClick()">
+                        Sign Up</button>
+                </div>
+            </form>
+        
+            
+        </div>
+
+        <div class="col-sm-12 col-md-6 col-lg-6 pl-5">
+           <app-dtslogo></app-dtslogo>
+        </div>
+      
+    </div>
+</div>
+
+  

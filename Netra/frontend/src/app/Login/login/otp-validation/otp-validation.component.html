@@ -1,0 +1,100 @@
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12 d-flex p-0">
+            <div class="col-5 flex-column maindiv">
+                <div class="contents">
+                    <h2 class="m-0">OTP Verification</h2>
+                    <div class="form-group pt-4">
+                      <form [formGroup]="otppassword">
+                        <label class="labels">Enter OTP*</label>
+                        <input 
+                          class="input form-control"
+                          formControlName="otp"
+                          placeholder="123456"
+                          autocomplete=one-time-code
+                        />
+                        <div *ngIf="otppassword.get('otp')?.touched && otppassword.get('otp')?.invalid" class="text-danger">
+                          <span *ngIf="otppassword.get('otp')?.hasError('required')">OTP is required.</span>
+                        
+                        </div>
+                        <label class="labels">Password*</label>
+                        <div class="password-input-wrapper">
+                          <input
+                            name="passwords"
+                           formControlName="password"
+                            class="input form-control"
+                            [type]="passwordFieldType"
+                            placeholder="Min. 8 characters"
+                          />
+                          <span
+                            class="eye-icon"
+                            (click)="togglePasswordVisibility()"
+                          >
+                            <img src="../../../assets/remove_red_eye.svg" />
+                          </span>
+                          <div *ngIf="otppassword.get('password')?.touched && otppassword.get('password')?.invalid" class="text-danger">
+                            <span *ngIf="otppassword.get('password')?.hasError('required')">Password is required.</span>
+                            <span *ngIf="otppassword.get('password')?.hasError('minlength')">
+                              Password must be at least 8 characters, including a special character, a number, an uppercase, and a lowercase letter.                            </span>
+                          </div>
+                        </div>
+          
+                        <label class="labels">Confirm Password*</label>
+                        <div class="password-input-wrapper">
+                          <input
+                            name="confirm"
+                           formControlName="cnfpassword"
+                            class="input form-control"
+                            placeholder="Min. 8 characters"
+                            [type]="cnfpasswordFieldType"
+                          />
+                        </div>
+                        <div *ngIf="otppassword.get('cnfpassword')?.touched && otppassword.get('cnfpassword')?.invalid" class="text-danger">
+                          <span *ngIf="otppassword.get('cnfpassword')?.hasError('required')">Confirm Password is required.</span>
+                          <span *ngIf="otppassword.get('cnfpassword')?.hasError('passwordMismatch')">
+                            Passwords do not match.
+                          </span>
+                        </div>
+                        
+
+                      </form>
+                      </div>
+                      <div class="button pt-3">
+                        <button type="submit"  class="signinbttn" (click)="onSubmit()" >
+                            Submit
+                          </button>
+                      </div>
+                </div>
+              
+            </div>
+            <div class="col-sm-7 col-md-7 col-lg-7 logo">
+                <!-- <app-dtslogo></app-dtslogo> -->
+                                  <div class="carousel-container">
+
+  <img [src]="images[currentIndex]" class="carousel-img" />
+
+  <div class="overlay-content">
+    
+      <!-- <img src="assets/Group.png" class="technica-logo" /> -->
+        <div class="technica-block">
+    <img src="assets/Group.png" class="technica-logo" />
+    <div class="technica-text">
+      TECHNICA <br />
+      <span >FIBER TECH</span>
+    </div>
+  </div>
+
+<h1 class="main-title">NETRA</h1>
+ <h4 class="sub-title">Fibre Optic Sensing</h4>
+
+      
+   
+  </div>
+
+</div>
+            </div>
+
+        </div>
+    </div>
+</div>

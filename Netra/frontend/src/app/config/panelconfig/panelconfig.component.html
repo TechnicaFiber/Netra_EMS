@@ -1,0 +1,81 @@
+<mat-drawer-container class="usermanagement">
+    <div class="container-fluid pl-0 layout-row">
+     
+      <div class="sidebar" [class.collapsed]="!sidebarOpen">
+        <app-dts-side-panel (sidebarToggled)="onSidebarToggled($event)"></app-dts-side-panel>
+      </div>
+
+      <div class="main"
+      >
+          <app-dts-header [pageTitle]="currentTab"></app-dts-header>
+          <div class="container-fluid shadow bg-white rounded">
+            <div class="row  pt-2 pr-0">
+                <div class="col-10">
+                    <h3 class="title">Vendor List</h3>
+                </div>
+                <div class="col-2 btn">
+                    <button class="addbtn" (click)="addpanelconfigDialog(undefined,'add')">
+                       <img src="../../../assets/plusicon.png" class="plusicon">Add Vendor</button>
+                </div>
+            </div>
+
+            <!-- Table Data -->
+            <div class="tabledata">
+                <table mat-table [dataSource]="dataSource">
+                  <ng-container matColumnDef="vendorname">
+                    <mat-header-cell *matHeaderCellDef class="headercell"
+                      >Vendor Company Name</mat-header-cell
+                    >
+                    <mat-cell
+                      *matCellDef="let element"
+                      class="dtsname"
+                    >
+                      {{ element.vendorName  }}</mat-cell
+                    >
+                  </ng-container>
+
+                  <ng-container matColumnDef="modelnum">
+                    <mat-header-cell *matHeaderCellDef class="headercell"
+                      >Model Number</mat-header-cell
+                    >
+                    <mat-cell *matCellDef="let element"  class="dtsname">
+                      {{ element.model  }}
+                    </mat-cell>
+                  </ng-container>
+
+                  <ng-container matColumnDef="action">
+                    <mat-header-cell *matHeaderCellDef class="headercell">Action</mat-header-cell>
+                    <mat-cell *matCellDef="let element"  class="dtsname"> 
+                      
+                        <button mat-icon-button class="menubutton p-0" [matMenuTriggerFor]="menu"
+                          aria-label="Example icon-button with a menu">
+                           <img src="../../../assets/more_3doticon.png" alt="" class="moreiconimg" >
+
+                               </button>
+                        <mat-menu #menu="matMenu">
+                          <button mat-menu-item (click)="editroomdialog(element,'edit')">
+                            <span class="popupbtn">
+                              <img src="../../../assets/useredit.svg" class="usericons pr-2">Edit Vendor
+                            </span>
+                          </button>
+                          <button mat-menu-item (click)="onDeleteClick(element)" >
+                            <span class="popupbtn">
+                              <img src="../../../assets/deleteuser.svg" class="usericons pr-2">Delete Vendor</span>
+                          </button>
+          
+                        </mat-menu>
+          
+                      
+                    </mat-cell> 
+                </ng-container>
+
+                  <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
+                  <mat-row *matRowDef="let row; columns: displayedColumns"></mat-row>
+                </table>
+              </div>
+
+          </div>
+      </div>
+        
+    </div>
+</mat-drawer-container>

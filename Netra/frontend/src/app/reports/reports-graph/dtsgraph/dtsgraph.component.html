@@ -1,0 +1,24 @@
+
+<mat-drawer-container class="usermanagement">
+    <div class="container-fluid m pl-0 layout-row">
+  
+        <div class="sidebar" [class.collapsed]="!sidebarOpen">
+            <app-dts-side-panel (sidebarToggled)="onSidebarToggled($event)"></app-dts-side-panel>
+          </div>
+  
+        <div class="main"
+        >
+             <app-dts-header></app-dts-header> 
+             <div class="heading-report pt-2">
+                DTS Reports
+            </div>
+            <div class="col-12 p-0 m-0 chartcontent">
+                <canvas id="barChart"></canvas>
+            </div>
+
+        </div>
+   
+
+
+</div>
+</mat-drawer-container>

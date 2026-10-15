@@ -1,0 +1,41 @@
+
+<mat-drawer-container class="usermanagement">
+    <div class="container-fluid pl-0 layout-row">
+
+        <div class="sidebar" [class.collapsed]="!sidebarOpen">
+            <app-dts-side-panel (sidebarToggled)="onSidebarToggled($event)"></app-dts-side-panel>
+          </div>
+  
+        <div class="main"
+        >
+            <div class="header">
+                <app-dts-header></app-dts-header> 
+            </div>
+            <div class="heading-report pt-2">
+                Channel Alarm Type
+            </div>
+            <div class="filter pt-4">
+                <div class="col-12 pl-1 device-info "><span class="heading-name">DTS Name</span>
+                    <div class="btn-group ml-2">
+                        <button type="button"  class="btn btn-stream dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                            <img class="mb-2"   src="../../../../assets/greendtsicon.svg" alt=""> 
+                            <span class="dropdown-name ml-1 mr-1" title={{dtsName}}  > {{dtsName}}</span>
+                        </button>
+                        <div class="dropdown-menu" >
+                            <a *ngFor="let dts of DTSlist" class="dropdown-item"  (click)="selectDTS(dts)">{{ dts.dtsName }}</a>
+                        </div>
+                      </div>
+                </div>
+
+                <div class="col-12 chart">
+                    <canvas id="barChart"></canvas>
+                </div>
+
+            </div>
+
+        </div>
+  
+
+
+</div>
+</mat-drawer-container>

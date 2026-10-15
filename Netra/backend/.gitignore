@@ -1,0 +1,6 @@
+node_modules
+postgresql
+tests
+uploads
+jest.config.jest
+postgres

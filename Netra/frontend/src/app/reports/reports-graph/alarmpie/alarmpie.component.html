@@ -1,0 +1,157 @@
+
+
+<mat-drawer-container class="usermanagement">
+    <div class="container-fluid pl-0 layout-row">
+   
+      
+        <div class="sidebar" [class.collapsed]="!sidebarOpen">
+            <app-dts-side-panel (sidebarToggled)="onSidebarToggled($event)"></app-dts-side-panel>
+          </div>
+  
+        <div class="main"
+        >
+            <div class="header">
+                <app-dts-header></app-dts-header> 
+            </div>
+            <div class="heading-report pt-2">
+            Alarm Reports
+            </div>
+            <div class="filter pt-3 ml-0 d-flex" >
+                <div class="col-5 d-flex p-0">
+                    <div class="col-3 device-info p-0 d-flex">
+                        <span class="heading-name">DTS</span>
+                        <div class="btn-group ml-2">
+                            <button type="button"  class="btn btn-stream dropdown-toggle pl-0" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                <img class="mb-3" src="../../../../assets/greendtsicon.svg" alt=""> 
+                                <span class="dropdown-name ml-1 mr-1" title={{dtsName}}>  {{dtsName ? dtsName :'Select'}}</span>
+                            </button>
+                            <div class="dropdown-menu" >
+                                <a *ngFor="let dts of DTSlist" class="dropdown-item" (click)="selectDTS(dts)">{{ dts.dtsName }}</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-3 device-info p-0 d-flex">
+                        <span class="heading-name pl-3">Channel</span>
+                    
+                        <div class="btn-group ml-2">
+                            <button type="button"  class="btn btn-stream dropdown-toggle pl-0" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                <img class="mb-3" src="../../../../assets/greendtsicon.svg" alt=""> 
+                                <span class="dropdown-name ml-1 mr-1" title={{channelName}} > {{channelName ? channelName :'Select'}}</span>
+                            </button>
+                            <div class="dropdown-menu" >
+                                <a *ngFor="let channel of Channellist" class="dropdown-item" (click)="selectChannel(channel)">{{ channel.channelName }}</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-3 device-info d-flex ml-5">
+                        <span class="heading-name">Zone</span>
+                        <div class="btn-group ml-2">
+                            <button type="button"  class="btn btn-stream dropdown-toggle pl-0" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                <img class="mb-3" src="../../../../assets/greendtsicon.svg" alt=""> 
+                                <span class="dropdown-name ml-1 mr-1" title={{ZoneName}}> {{ZoneName ? ZoneName :'Select'}}</span>
+                            </button>
+                            <div class="dropdown-menu" >
+                                <a *ngFor="let zone of Zonelist" class="dropdown-item" (click)="selectZone(zone)">{{ zone.zoneName }}</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-7 pl-0 ml-0 mb-3 d-flex">
+                    <div class="col-4 d-flex pl-0">
+                        <span class="heading-name pr-2">From Date</span>
+                        <div class="">
+                            <mat-form-field>
+                                <input matInput [matDatepicker]="fromDatepicker" [max]="maxDate" [value]="defaultDate" (dateChange)="OnDateChange($event)">
+                                <mat-datepicker-toggle matIconSuffix [for]="fromDatepicker"></mat-datepicker-toggle>
+                                <mat-datepicker #fromDatepicker></mat-datepicker>
+                              </mat-form-field>
+                        </div>
+                       
+                    </div>
+                    <div class="col-4 d-flex pl-0">
+                        <span class="heading-name pr-2">End Date</span>
+                        <div class="ml-1">
+                            <mat-form-field>
+                                <input matInput [matDatepicker]="endDatepicker" [max]="maxDate" [value]="defaultEnd" 
+                                [min]="fromDate" (dateChange)="OnEndDateChange($event)" >
+                                <mat-datepicker-toggle matIconSuffix [for]="endDatepicker"></mat-datepicker-toggle>
+                                <mat-datepicker #endDatepicker></mat-datepicker>
+                              </mat-form-field>
+                        </div>
+                       
+                    </div>
+
+                    <!-- <div class="col-2">
+                        <button class="gobtn pl-3 pr-3 mt-3" (click)="OnSubmit()">Apply</button>
+                       
+                    </div> -->
+                   
+                    <div class="col-4 d-flex flex-column align-items-start">
+    <button class="gobtn pl-3 pr-3 mt-3" (click)="OnSubmit()">
+        Apply
+    </button>
+
+    <div class="text-danger mt-2 error-msg" *ngIf="validationError">
+        {{ validationError }}
+    </div>
+</div>  
+                </div>
+               
+
+             
+            </div>
+
+            
+
+
+            <div class="chart pl-5 p-0 m-0 ">
+            <div *ngIf="noDataAvailable; else chartCanvas" class="no-data-message">
+                No data available
+            </div>
+<div>
+    
+    <ng-template #chartCanvas >
+        <canvas id="barChart"></canvas>
+    </ng-template> 
+
+    <div class="text-alarm" *ngIf="!noDataAvailable" >
+        <div class="col-12 d-flex p-0">
+            <div class="col-10 Alarm-total-rate p-0">Maximum Temperature</div>
+            <div class="col-2 count-alarms">{{maxtempcount}}</div>
+        </div>
+        <div class="col-12 d-flex p-0">
+            <div class="col-10 Alarm-total-rate p-0">Pre Alarms</div>
+            <div class="col-2 count-alarms">{{prealarmcount}}</div>
+        </div>
+        <div class="col-12 d-flex p-0">
+            <div class="col-10 Alarm-total-rate p-0">Rate of rise</div>
+            <div class="col-2 count-alarms">{{ratealarmcount}}</div>
+        </div>
+        <div class="col-12 d-flex p-0">
+            <div class="col-10 Alarm-total-rate p-0">Deviation Alarms</div>
+            <div class="col-2 count-alarms">{{deviationalarmcount}}</div>
+        </div>
+        <div class="col-12 d-flex p-0">
+            <div class="col-10 Alarm-total-rate p-0">Fibre Break Alarms</div>
+            <div class="col-2 count-alarms">{{fibrebreakalarmcount}}</div>
+        </div>
+        <div class="col-12 d-flex p-0">
+            <div class="col-10 Alarm-total-rate p-0">Minimum Temperature</div>
+            <div class="col-2 count-alarms">{{mintempcount}}</div>
+        </div>
+        <div class="col-12 d-flex p-0 mt-4">
+            <div class="col-10 Alarm-total-rate p-0">Total Alarms</div>
+            <div class="col-2 count-alarms">{{totalAlarms}}</div>
+        </div>
+
+      
+    </div>
+</div>
+               
+            
+        </div>
+        
+       
+    </div>
+</div>
+</mat-drawer-container>

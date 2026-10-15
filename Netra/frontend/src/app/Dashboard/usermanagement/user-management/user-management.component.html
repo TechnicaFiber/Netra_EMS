@@ -1,0 +1,119 @@
+<mat-drawer-container class="usermanagement">
+  <div class="container-fluid pl-0 pr-0 ">
+    <div  class="pl-0 layout-row">
+      <div class="sidebar" [class.collapsed]="!sidebarOpen">
+        <app-dts-side-panel
+          [usermanagementChecked]="usermanagementChecked"
+          (sidebarToggled)="onSidebarToggled($event)">
+        </app-dts-side-panel>
+      </div>
+      <div class="main">
+        
+          <app-dts-header [pageTitle]="currentTab"></app-dts-header>
+          <div class="container-fluid  shadow  bg-white rounded maindiv">
+            <div class="row">
+              <div class="col-8 pt-2">
+                <h3 class="title">User List</h3>
+              </div>
+              <div class="col-4  btn">
+                <button class="addbtn" (click)="updateUser('add',undefined)"  [disabled]="roleId === '3' || roleId === '2'" 
+                [ngClass]="{'disabled-button': roleId === '3' || roleId === '2'}">
+                  <img src="../../../assets/plusicon.png" class="plusicon">
+                  Add User
+                </button>
+              </div>
+             
+            </div>
+            <div [hidden]="hasData || isLoading">
+              <app-no-data-available [data]="pagename"></app-no-data-available>
+            </div>
+            <div class="tabledata col-12">
+              <table mat-table [dataSource]="dataSource" >
+              
+                  <ng-container matColumnDef="name">
+                    <mat-header-cell *matHeaderCellDef>User Name</mat-header-cell>
+                    <mat-cell *matCellDef="let element"  class="statuscell">{{ element.userName }}</mat-cell>
+                  </ng-container>
+                
+                  <ng-container matColumnDef="empid">
+                    <mat-header-cell *matHeaderCellDef>Employee Id</mat-header-cell>
+                    <mat-cell *matCellDef="let element"  class="statuscell" >{{ element.employeeId }}</mat-cell>
+                  </ng-container>
+                
+                  <ng-container matColumnDef="emailid">
+                    <mat-header-cell *matHeaderCellDef>Email</mat-header-cell>
+                    <mat-cell *matCellDef="let element" class="datacell"  matTooltip="{{ element.email }}"
+                    >{{ element.email| slice:0:45 }}...</mat-cell>
+                  </ng-container>
+                 
+                  
+                
+                  <ng-container matColumnDef="phonenumber">
+                    <mat-header-cell *matHeaderCellDef>Phone No.</mat-header-cell>
+                    <mat-cell *matCellDef="let element" class="statuscell">{{ element.phoneNumber }}</mat-cell>
+                  </ng-container>
+                
+                  <ng-container matColumnDef="role">
+                      <mat-header-cell *matHeaderCellDef>Role</mat-header-cell>
+                      <mat-cell *matCellDef="let element" class="statuscell">
+                       
+                        {{ element.role | titlecase }}
+                      </mat-cell>
+                    </ng-container>
+                    
+                
+                  <ng-container matColumnDef="status">
+                    <mat-header-cell *matHeaderCellDef>Status</mat-header-cell>
+                    <mat-cell *matCellDef="let element" class="statuscell">
+                       {{ element.isActive ? 'Active' : 'Inactive' }}
+                      </mat-cell>
+                  </ng-container>
+                  <ng-container matColumnDef="action">
+                    <mat-header-cell *matHeaderCellDef>Action</mat-header-cell>
+                    <mat-cell *matCellDef="let element">
+                      
+                        <button mat-icon-button class="menubutton p-0" [matMenuTriggerFor]="menu"
+                          aria-label="Example icon-button with a menu">
+                          <img src="../../../assets/action.svg">
+                               </button>
+                        <mat-menu #menu="matMenu">
+                          <button mat-menu-item (click)="updateUser('edit',element)">
+                            <span class="popupbtn">
+                              <img src="../../../assets/useredit.svg" class="usericons">EDIT USER
+                            </span>
+                          </button>
+                          <button mat-menu-item (click)="toggleUserStatus(element)">
+                            <span class="popupbtn"  >
+                              <img src="../../../assets/activateuser.svg" class="usericons">
+                               {{ element.isActive ? 'DEACTIVATE' : 'ACTIVATE' }}  USER</span>
+                          </button>
+                          <button mat-menu-item (click)="resetPassword(element)">
+                            <span class="popupbtn" >
+                              <img src="../../../assets/resetpswrdicon.png" class="usericons">
+                              RESET PASSWORD</span>
+                          </button>
+                          <button mat-menu-item (click)="onDeleteClick(element)">
+                            <span class="popupbtn">
+                              <img src="../../../assets/deleteuser.svg" class="usericons" >DELETE</span>
+                          </button>
+          
+                        </mat-menu>
+          
+                      
+                    </mat-cell>
+                  </ng-container>
+                
+                  <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
+                  <mat-row *matRowDef="let row; columns: displayedColumns;"></mat-row>
+               </table>
+                
+              </div>
+    
+           </div>
+        
+
+      
+      </div>
+    </div>
+  </div>
+</mat-drawer-container>

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New Alarm Notification</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; background-color: #f4f4f4; color: #333; }
+        .container { background-color: #fff; padding: 20px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        .header { background-color: #ff5733; color: white; padding: 10px; text-align: center; border-radius: 8px 8px 0 0; }
+        .content { margin-top: 20px; }
+        .footer { margin-top: 20px; text-align: center; font-size: 0.8em; color: #666; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>New Alarm Triggered</h1>
+        </div>
+        <div class="content">
+            <p>An alarm has been triggered with the following details:</p>
+            <ul>
+                <p>DTS Name: {{dtsName}}</p>
+                <p>Channel Name: {{channelName}}</p>
+                <p>Zone Name: {{zoneName}}</p>
+                <p>Type: {{alarmType}}</p>
+                <p>Value: {{alarmValue}}°C</p>
+                <p>Position: {{alarmPosition}} m</p>
+            </ul>
+            <p>Please take the necessary actions to address this alarm.</p>
+        </div>
+    </div>
+</body>
+</html>

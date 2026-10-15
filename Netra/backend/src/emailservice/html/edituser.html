@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Update Notification</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; background-color: #f4f4f4; color: #333; }
+        .container { background-color: #fff; padding: 20px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        .header { background-color: #4CAF50; color: white; padding: 10px; text-align: center; border-radius: 8px 8px 0 0; }
+        .content { margin-top: 20px; }
+        .footer { margin-top: 20px; text-align: center; font-size: 0.8em; color: #666; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>User Profile Updated</h1>
+        </div>
+        <div class="content">
+            <p>Dear User,</p>
+            <p>The following information in your profile has been updated:</p>
+            <ul>
+                {{#if userName}}<li>Username: {{userName}}</li>{{/if}}
+                {{#if email}}<li>Email: {{email}}</li>{{/if}}
+                {{#if phoneNumber}}<li>Phone Number: {{phoneNumber}}</li>{{/if}}
+                {{#if employeeId}}<li>Employee ID: {{employeeId}}</li>{{/if}}
+                {{#if roleName}}<li>Role: {{roleName}}</li>{{/if}}
+                {{#if newPassword}}<li>Password: {{newPassword}}</li>{{/if}}
+            </ul>
+            <p>If you did not request this change, please contact support immediately.</p>
+        </div>
+    </div>
+</body>
+</html>

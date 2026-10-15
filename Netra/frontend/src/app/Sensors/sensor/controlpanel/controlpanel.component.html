@@ -1,0 +1,119 @@
+<mat-drawer-container class="usermanagement">
+  <div class="container-fluid pl-0 layout-row">
+   
+      <div class="sidebar" [class.collapsed]="!sidebarOpen">
+        <app-dts-side-panel (sidebarToggled)="onSidebarToggled($event)"></app-dts-side-panel>
+      </div>
+
+      <div class="main"
+      >
+        <app-dts-header [pageTitle]="currentTab"></app-dts-header>
+        <div class="container-fluid  shadow  bg-white rounded ">
+          <div class="row">
+            <div class="col-12 main">
+              <div class="row device-list d-flex p-0">
+                <div class="col-10 first p-0">
+                  <h3>
+                    Device list
+                  </h3>
+                </div>
+               
+                 
+                  <div class="col-2 pt-2 btn">
+                    <button class=" btn-filter" (click)="openDialog()">
+                    <img src="../../../assets/plusicon.png" class="plusicon"> 
+                        Add
+                    </button>
+                  </div>
+                </div>
+             
+              <!-- Filter  -->
+               <div *ngIf="isFilterVisible">
+                    <div>
+                        <div class="control-panel">
+                            <div class="dropdown">
+                                <button class="btn btn-filter dropdown-toggle" type="button" id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                  <span class="placeholder-text"></span>
+                                  Control Panel
+                                </button>
+                                <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
+                                    <a class="dropdown-item"></a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+               </div>
+
+            <div class="p-0">
+             
+<div class="tabledata">
+  <table mat-table [dataSource]="dataSource">
+      <ng-container matColumnDef="name">
+        <mat-header-cell *matHeaderCellDef class="headercell">Name</mat-header-cell>
+        <mat-cell *matCellDef="let data" class="dtsname" [ngStyle]="{ 'padding-left.px': data.level ? (data.level === 3 ? 40 : data.level * 10) : 0}">
+          <mat-icon class="mat-icon-rtl-mirror" *ngIf="data.level < 2 && treeControl.isExpandable(data)" [style.visibility]="treeControl.isExpandable(data) ? 'visible' : 'hidden'"
+                    (click)="toggleAllChildren(data)">
+            {{ treeControl.isExpanded(data) ? 'expand_more' : 'chevron_right' }}
+          </mat-icon>
+          <span class="pl-2" *ngIf="data.name">{{ data.name }}</span>
+        </mat-cell>
+      </ng-container>
+
+      <ng-container matColumnDef="status">
+        <mat-header-cell *matHeaderCellDef >Status</mat-header-cell>
+        <mat-cell *matCellDef="let data" class="slaveid">{{data.status}}</mat-cell>
+      </ng-container>
+      <ng-container matColumnDef="type">
+        <mat-header-cell *matHeaderCellDef >Type</mat-header-cell>
+        <mat-cell *matCellDef="let data" class="slaveid">{{data.type}}</mat-cell>
+      </ng-container>
+
+      <ng-container matColumnDef="temperatureThreshold">
+        <mat-header-cell *matHeaderCellDef >Temperature</mat-header-cell>
+        <mat-cell *matCellDef="let data" class="slaveid">{{data.temperatureThreshold}}</mat-cell>
+      </ng-container>
+      <ng-container matColumnDef="humidityThreshold">
+        <mat-header-cell *matHeaderCellDef >Humidity</mat-header-cell>
+        <mat-cell *matCellDef="let data" class="slaveid">{{data.humidityThreshold}}</mat-cell>
+      </ng-container>
+
+      <ng-container matColumnDef="action">
+        <mat-header-cell *matHeaderCellDef >Action</mat-header-cell>
+        <mat-cell *matCellDef="let data" class="datacell">
+            <button mat-icon-button *ngIf="data.level === 0" class="menubutton p-0" [matMenuTriggerFor]="menu"
+            aria-label="Example icon-button with a menu">
+                                      <img src="../../../assets/more_3doticon.png" alt="" class="moreiconimg" >
+
+                 </button>
+
+                 <mat-menu #menu="matMenu">
+                  <button mat-menu-item (click)="updatePanelsensors('humidity',data)">
+                    <span class="popupbtn">
+                      <img src="../../../assets/useredit.svg" class="usericons pr-2">Edit Sensor
+                    </span>
+                  </button>
+                  <button mat-menu-item (click)="onDeleteClick('humidity',data)" >
+                    <span class="popupbtn">
+                      <img src="../../../assets/deleteuser.svg" class="usericons pr-2">Delete Sensor</span>
+                  </button>
+                 </mat-menu>
+
+        </mat-cell>
+      </ng-container>
+
+      <mat-header-row *matHeaderRowDef="['name','type','status','temperatureThreshold','humidityThreshold','action']"></mat-header-row>
+      <mat-row *matRowDef="let row;columns:['name','type','status','temperatureThreshold','humidityThreshold','action']"></mat-row>
+  </table>
+</div>           
+              </div>
+           
+              
+              
+
+            </div>
+          </div>
+        </div>
+      </div>
+    
+  </div>
+</mat-drawer-container>

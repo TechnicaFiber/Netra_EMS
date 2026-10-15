@@ -1,0 +1,31 @@
+
+<div class="container-fluid main p-0">
+  <div class="dashboard-container">
+      
+        <app-dts-side-panel    class="sidebar"
+        [class.collapsed]="!sidebarOpen" [dashboarChecked]="dashboarchecked"
+        (sidebarToggled)="onSidebarToggled($event)"></app-dts-side-panel>
+
+  
+        <div class="main-content"[class.expanded]="!sidebarOpen"  >
+         
+              <app-dts-header [pageTitle]="currentTab"></app-dts-header>
+              
+            <div class=" d-flex floor pt-2 ">
+              <div class=" floorimg " [ngClass]="{'col-9': showDtsDetails, 'col-12': !showDtsDetails}">
+                <app-floorimage (openDtsDetails)="openDtsDetails()"></app-floorimage>
+              </div>
+              <div class="col-3  details" *ngIf="showDtsDetails">
+                <app-dtsdetails></app-dtsdetails>
+              </div>
+            </div>
+            <div class="pt-10 empty"></div>
+            <div class="dtslist pt-3">
+              <app-dtslist></app-dtslist>
+            </div>
+            
+        
+            </div>
+        </div>
+       
+  </div>

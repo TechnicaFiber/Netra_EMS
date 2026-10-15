@@ -1,0 +1,45 @@
+.dropdown-toggle {
+    height: 37px;
+    border: 1px solid #CED8E0;
+    border-radius: 6px;
+    font-size: 13px;
+    background-color: #fff;
+    color: #364045;
+    max-width: 130px;
+    width: 130px;
+    text-align: left;  
+  }
+  
+  .dropdown-toggle::after {
+    float: right;
+    margin: 8px 0px;
+  }
+  
+  .drop-show {
+    padding: 4px;
+    width: max-content;
+    background-color: #FFF;
+    border: 1px solid #BABABA;
+    position: absolute;
+    z-index: 100;
+    margin-left: 1px;
+    -webkit-box-shadow: 0 6px 10px rgba(0, 0, 0, .15);
+    -moz-box-shadow: 0 6px 10px rgba(0, 0, 0, .15);
+    box-shadow: 0 6px 10px rgba(0, 0, 0, .15);
+    min-width: 130px;
+  }
+  
+  .drop-show label {
+    display: flex;
+    padding-left: 5px;
+    font-size: 13px;
+    cursor: pointer;
+  }
+  
+  .drop-show label input {
+    vertical-align: top;
+  }
+  
+  .drop-show label:hover {
+    background-color: #f7f7f7;
+  }

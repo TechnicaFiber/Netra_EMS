@@ -1,0 +1,182 @@
+.usermanagement{
+    height: 100vh;
+  width: 100%;
+  background-color: #F4F7FE;
+  overflow: hidden; 
+  box-sizing: border-box;
+  border-radius: 15px;
+  display: block;
+  }
+  .layout-row {
+    display: flex;
+    flex-direction: row;
+    height: 100%;
+    gap: 0;
+    min-width: 0; 
+  }
+  .sidebar {
+    flex: 0 0 190px;
+      transition: flex-basis 0.3s ease;
+    //   background: #fff;
+    //   border-right: 1px solid #eee;
+      border-radius: 8px; 
+      overflow-y: auto;
+    //   box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+  }
+  
+  .sidebar.collapsed {
+    flex-basis: 80px;
+    margin-right: 30px;;
+  }
+  .main {
+    flex: 1 1 auto;   
+    overflow: auto;     
+    padding-left: 25px;
+  
+  }
+
+.heading-report{
+    font-size: 20px;
+    font-weight: 700;
+    color: #2B3674;
+}
+
+.heading-name{
+    font-size: 12px;
+    color: #2B3674;
+    font-weight: 600;
+    padding-top: 12px;
+}
+
+.btn-group{
+    max-height:40px ;
+    border: 1px solid lightgrey;
+}
+.dropdown-menu{
+    font-size: 12px;
+}
+.dropdown-name{
+    display: inline-block;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 6ch;
+    }
+
+::ng-deep mat-form-field {
+        size: 5px !important;
+        height: 9.6vh;
+        margin-bottom: -25px;
+        border-radius: 4px;
+    }
+    
+::ng-deep .mdc-text-field--filled:not(.mdc-text-field--disabled) {
+        background-color: white;
+        border: 1px solid lightgray;
+        border-bottom: none;
+    }
+    .btn-stream.dropdown-toggle::after {
+        margin-bottom: 2px;
+       
+      }
+
+    .gobtn{
+        height: 4vh;
+        width: 5vw;
+        border: none;
+        background-color: #22304A;
+        color: white;
+        border-radius: 10px;
+    }
+
+    .chart{
+        max-height: 75vh;
+        max-width: 80vw;
+        display: flex;
+    justify-content: center; 
+    align-items: center; 
+    height: 100%;
+    }
+
+    .no-data-message{
+        font-size: 20px;
+        size: 50px;
+        display: flex;
+        justify-content: center; 
+        align-items: center; 
+        height: 100%;
+    }
+
+    .Alarm-total{
+        font-size: 14px;
+        font-weight: 500;
+    }
+    .Alarm-total-max{
+        font-size: 14px;
+        font-weight: 500;
+    }
+    .Alarm-total-pre{
+        font-size: 14px;
+        font-weight: 500;
+    }
+    .Alarm-total-rate{
+        font-size: 14px;
+        font-weight: 500;
+    }
+    .Alarm-total-deviation{
+        font-size: 14px;
+        font-weight: 500;
+    }
+    .count-alarms{
+        font-weight: 500;
+        font-size: 14px;
+    }
+    .count-alarms-max{
+        font-weight: 500;
+        font-size: 14px;
+    }
+    .count-alarms-pre{
+        font-weight: 500;
+        font-size: 14px;
+    }
+    .count-alarms-rate{
+        font-weight: 500;
+        font-size: 14px;
+    }
+    .count-alarms-deviation{
+        font-weight: 500;
+        font-size: 14px;
+    }
+    
+    .text-alarm {
+        opacity: 1; 
+        transition: opacity 5s ease-out ;
+    }
+::ng-deep .mat-mdc-form-field {
+  width: 180px !important;
+}
+
+::ng-deep .mat-mdc-text-field-wrapper {
+  height: 42px !important;
+}
+
+::ng-deep .mat-mdc-form-field-infix {
+  min-height: 42px !important;
+  padding-top: 8px !important;
+  padding-bottom: 8px !important;
+}
+
+::ng-deep .mat-mdc-input-element {
+  font-size: 14px !important;
+}
+
+::ng-deep .mat-datepicker-toggle {
+  transform: scale(0.85);
+}
+.error-msg {
+  font-size: 12px;
+  color: red;
+  margin-top: 6px;
+  max-width: 180px;   /* same width as button area */
+ white-space: nowrap;
+}

@@ -1,0 +1,43 @@
+<div class="container">
+
+  <div class="title p-0 fixed-header">
+    <div class="pl-2 pt-1"></div>
+
+    <div class="closebtndiv">
+      <button class="close-icon" [mat-dialog-close]="true">
+        <img src="../../../assets/closeicon_blue.png" class="closeimg">
+      </button>
+    </div>
+  </div>
+
+  <!-- Scroll wrapper -->
+  <div class="table-scroll">
+
+    <table class="alarm-table">
+
+      <thead>
+        <tr>
+          <th class="boxhead hooter-col">Hooter Name</th>
+          <th class="boxhead action-col">Action</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let hooter of hooters">
+          <td>{{ hooter.name }}</td>
+
+          <td>
+            <button class="icon-btn" (click)="muteHooter(hooter)">
+              <span class="material-icons"    [class.active-icon]="hooter.clicked">
+                {{ isBeeping ? 'volume_up' : 'volume_off' }}
+              </span>
+            </button>
+          </td>
+        </tr>
+      </tbody>
+
+    </table>
+
+  </div>
+
+</div>

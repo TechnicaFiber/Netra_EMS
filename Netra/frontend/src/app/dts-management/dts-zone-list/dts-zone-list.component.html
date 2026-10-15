@@ -1,0 +1,188 @@
+<mat-drawer-container class="dtsmanagement">
+    <div class="container-fluid pl-0 layout-row">
+   
+        <div class="sidebar" [class.collapsed]="!sidebarOpen">
+          <app-dts-side-panel (sidebarToggled)="onSidebarToggled($event)"></app-dts-side-panel>
+        </div>
+        <div class="main">
+          <div class="userheader">
+            <app-dts-header [pageTitle]="currentTab"></app-dts-header>
+          </div>
+          <div class="container-fluid  shadow  bg-white rounded dropdownspace ">
+            <div class="btn-group pt-3"   >
+              <span class="dtsnamecls">
+                <h4 class="dts">DTS</h4>
+                <button type="button"  class="btn btn-stream dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" >
+                  <img src="../../../../assets/greendtsicon.svg" alt="" class="dropdown-icon"> {{dtsName}}
+              </button>
+              <div class="dropdown-menu">
+                  <a *ngFor="let i of DTSlist" class="dropdown-item"  (click)="selectDts(i)">
+                  {{i.dtsName}}</a>
+              </div>
+              </span>
+                              
+
+                              </div>
+                              <div class="btn-group pt-3 pl-4"   >
+                                <span class="dtsnamecls">
+                                  <h4 class="dts">Channels </h4>
+
+                                  <button type="button"  class="btn btn-stream dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                    <img src="../../../../assets/greenChannelIcon.png" alt="" class="dropdown-icon"> {{channelName}}
+                                </button>
+                                <div class="dropdown-menu">
+                                    <a *ngFor="let i of Channelist" class="dropdown-item" (click)="selectChannel(i)" >
+                                       {{i.channelName}}</a>
+                                </div>
+                                </span>
+                               
+                              </div>
+            
+
+        </div>
+         <div class="container-fluid  shadow  bg-white rounded ">
+           
+       
+              <div class="d-flex justify-content-end align-items-center pt-2">
+                <button class="filterbtn" (click)="toggleComponents()">
+                  <img src="../../../assets/Filter.svg" class="plusicon">Filter
+                </button>
+              
+                <button class="addbtn" (click)="onUpdateClick('add', undefined)">
+                  <img src="../../../assets/plusicon.png" class="plusicon">Add Zone
+                </button>
+              </div>
+            <div class="row header-row mt-2" *ngIf="enableComponents">
+               
+       <div class="col-sm-9 col-md-9 filter-content-div">
+        <div class="d-flex align-items-center">
+          <h1 class="header1 mb-0 pr-3">Zones</h1>
+          <app-drop-down-contents [dropdownData]="zoneNamesList"></app-drop-down-contents>
+        </div>
+      </div>
+      
+                <div class="apply-clear-container ml-auto mr-3"> 
+                  <button class="apply-btn" (click)="onApplyClick()">Apply</button>
+                  <button class="clear-btn" (click)="clear()">Clear</button>
+              </div>
+              </div>
+            <div [hidden]="hasData || isLoading">
+                <app-no-data-available [data]="pagename"></app-no-data-available>
+              </div>
+            <div class="tabledata">
+              <table mat-table [dataSource]="dataSource">
+                <ng-container matColumnDef="zoneName">
+                    <mat-header-cell *matHeaderCellDef class="headercell">
+                        Name</mat-header-cell>
+                    <mat-cell
+                      *matCellDef="let element">
+                      <img
+                        src="../../../assets/Zonegreenicon.png"
+                        alt="DTS Image"
+                        class="dtsimage"
+                      />
+                      {{ element.zoneName }}</mat-cell
+                    >
+                  </ng-container>
+                <ng-container matColumnDef="dtsName">
+                    <mat-header-cell *matHeaderCellDef class="headercell"
+                      >DTS </mat-header-cell>
+                    <mat-cell
+                      *matCellDef="let element"
+                     >
+                      {{ element.dtsName }}
+                  </mat-cell>
+                  </ng-container>
+                <ng-container matColumnDef="channelName">
+                    <mat-header-cell *matHeaderCellDef class="headercell"
+                      >Channel Name</mat-header-cell
+                    >
+                    <mat-cell
+                      *matCellDef="let element"
+                   
+                      
+                    >
+                     
+                      {{ element.channelName }}</mat-cell
+                    >
+                  </ng-container>
+                  <ng-container matColumnDef="noOfSubZones">
+                    <mat-header-cell *matHeaderCellDef class="headercell"
+                      >Sub Zone</mat-header-cell
+                    >
+                    <mat-cell *matCellDef="let element">
+                      {{ element.subzoneCount }}
+                      <img src="../../../assets/add blue.png" 
+                      class="blueplusicon" 
+                      (click)=" addSubZones('add', element)">
+                    </mat-cell>
+                  </ng-container>
+                <ng-container matColumnDef="zoneStart">
+                  <mat-header-cell *matHeaderCellDef class="headercell"
+                    >Zone Start</mat-header-cell
+                  >
+                  <mat-cell *matCellDef="let element">
+                    {{ element.zoneStart }}
+
+                  </mat-cell>
+                </ng-container>
+                <ng-container matColumnDef="zoneStop">
+                    <mat-header-cell *matHeaderCellDef class="headercell"
+                      >Zone End</mat-header-cell
+                    >
+                    <mat-cell *matCellDef="let element">
+                      {{ element.zoneStop }}
+  
+                    </mat-cell>
+                  </ng-container>
+          
+               
+                <ng-container matColumnDef="status">
+                  <mat-header-cell *matHeaderCellDef class="headercell"
+                    >Status</mat-header-cell
+                  >
+                  <mat-cell *matCellDef="let element">
+                    <img
+                      [src]="getImageForStatus(element.alarmStatus)"
+                      [alt]="element.alarmStatus"
+                      class="status-image"
+                    />{{ element.alarmStatus  ? 'Alarm' : 'Active'}}</mat-cell
+                  >
+                </ng-container>
+                <ng-container matColumnDef="action">
+                  <mat-header-cell *matHeaderCellDef class="headercell">Action</mat-header-cell>
+                  <mat-cell *matCellDef="let element" class="action-cell">
+                    <button  mat-icon-button class="actionicon"  [matMenuTriggerFor]="menu"  
+                    aria-label="Example icon-button with a menu">
+                      <img src="../../../assets/more_3doticon.png" alt="" class="moreiconimg" >
+
+                    </button>
+                    <mat-menu #menu="matMenu">
+                      <button mat-menu-item (click)="onUpdateClick('edit',element)">
+                        <span class="popupbtn">
+                        Edit Zone
+                        </span>
+                      </button>
+                     
+                     
+                      <button mat-menu-item (click)="onDeleteZone(element)" >
+                        <span class="popupbtn">
+                        Delete Zone</span>
+                      </button>
+      
+                    </mat-menu>
+                  </mat-cell>
+                </ng-container>
+          
+                <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
+                <mat-row *matRowDef="let row; columns: displayedColumns"></mat-row>
+              </table>
+            </div>
+         
+         
+         </div>
+        </div>
+    
+    </div>
+  </mat-drawer-container>
+  

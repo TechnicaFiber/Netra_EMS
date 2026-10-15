@@ -1,0 +1,458 @@
+.usermanagement {
+  height: 100vh;
+  width: 100%;
+  background-color: #F4F7FE;
+  overflow: hidden;
+  box-sizing: border-box;
+  border-radius: 15px;
+  display: block;
+}
+.layout-row {
+  display: flex;
+  flex-direction: row;
+  height: 100%;
+  gap: 0;
+  min-width: 0;
+}
+.sidebar {
+  flex: 0 0 190px;
+  transition: flex-basis 0.3s ease;
+  border-radius: 8px;
+  overflow-y: auto;
+}
+.sidebar.collapsed {
+  flex-basis: 80px;
+  margin-right: 30px;
+}
+.main {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: auto;
+  padding-left: 25px;
+  box-sizing: border-box;
+}
+
+.heading {
+  font-weight: 500;
+}
+
+.btn {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+}
+.room-count {
+  font-size: 12px;
+  font-weight: 500;
+  color: #A3AED0;
+}
+
+.addbtn {
+  background-color: #22304A;
+  border-radius: 16px;
+  border: 1px solid #FFF;
+  width: 190px;
+  height: 54px;
+  padding: 10px 12px;
+  justify-content: center;
+  align-items: center;
+  color: #fff;
+  font-size: 14px;
+}
+.addbtn:disabled {
+  background-color: grey;
+  cursor: not-allowed;
+}
+.plusicon {
+  padding-right: 5px;
+}
+
+.roomsdata {
+  max-height: 640px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 8px 4px 16px;
+}
+.empty-state {
+  color: #A3AED0;
+  font-size: 13px;
+  text-align: center;
+  padding: 40px 0;
+}
+
+.room-card {
+  border: 1px solid rgba(60, 66, 87, 0.16);
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 20px;
+  background-color: #fff;
+}
+.room-legend {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  float: none;
+  font-size: 15px;
+  font-weight: 600;
+  color: #1A1A1A;
+  padding: 0 4px;
+}
+
+.removeroombtn {
+  background-color: #fff;
+  border: none;
+  color: #A3242F;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+}
+.usericons {
+  width: 14px;
+  height: 14px;
+}
+
+.camera-list-header {
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 4px;
+}
+.camera-list-title {
+  font-size: 13px;
+  font-weight: 500;
+  color: #22304A;
+}
+.addcamerabtn {
+  background-color: #22304A;
+  border-radius: 14px;
+  border: 1px solid #FFF;
+  height: 34px;
+  padding: 4px 14px;
+  justify-content: center;
+  align-items: center;
+  color: #fff;
+  font-size: 12px;
+}
+
+.camera-list {
+  padding: 4px 4px 0;
+}
+.empty-camera-state {
+  color: #A3AED0;
+  font-size: 12px;
+  padding: 10px 4px;
+}
+.camera-row {
+  display: flex;
+  align-items: center;
+  padding: 10px 12px;
+  border: 1px solid rgba(60, 66, 87, 0.16);
+  border-radius: 8px;
+  background-color: #F4F7FE;
+  margin-bottom: 8px;
+}
+.camera-row-name {
+  font-size: 12px;
+  font-weight: 500;
+  color: #1A1A1A;
+  flex: 1 1 40%;
+}
+.camera-row-ip {
+  font-size: 12px;
+  color: #A3AED0;
+  flex: 1 1 30%;
+}
+.camera-row-actions {
+  flex: 0 0 auto;
+  display: flex;
+  gap: 10px;
+}
+.iconbtn {
+  background: none;
+  border: none;
+  padding: 0;
+  display: flex;
+  align-items: center;
+}
+
+.camera-card {
+  border: 1px solid rgba(60, 66, 87, 0.16);
+  border-radius: 8px;
+  padding: 12px 16px;
+  background-color: #F4F7FE;
+}
+.camera-legend {
+  font-size: 13px;
+  font-weight: 500;
+  color: #22304A;
+  padding: 0 4px;
+}
+
+.field input, .field select {
+  line-height: 26px;
+  padding: 8px 16px;
+  padding-bottom: 2px;
+  width: 100%;
+  border: unset;
+  border-radius: 3px;
+  background-color: #ffffff;
+  box-shadow: rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px,
+    rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(60, 66, 87, 0.16) 0px 0px 0px 1px,
+    rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px,
+    rgba(0, 0, 0, 0) 0px 0px 0px 0px;
+  justify-content: right;
+  font-size: 12px;
+  margin-bottom: 4px;
+}
+.input-field-id {
+  width: 100%;
+  font-size: 12px;
+}
+.input-field-id:focus {
+  outline: none;
+}
+.boxhead {
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.actionbtn {
+  justify-content: right;
+}
+.savebtn {
+  background-color: #22304A;
+  border-radius: 16px;
+  border: 1px solid #FFF;
+  width: 120px;
+  height: 45px;
+  padding: 8px 12px;
+  justify-content: center;
+  align-items: center;
+  color: #fff;
+  margin-right: 10px;
+  font-size: 14px;
+}
+.savebtn:disabled {
+  background-color: grey;
+  cursor: not-allowed;
+}
+.occ-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.occ-input {
+  max-width: 160px;
+}
+.occbtn {
+  background-color: #22304A;
+  border-radius: 14px;
+  border: 1px solid #FFF;
+  height: 38px;
+  padding: 4px 18px;
+  color: #fff;
+  font-size: 13px;
+  cursor: pointer;
+}
+.occbtn:disabled {
+  background-color: grey;
+  cursor: not-allowed;
+}
+.occ-current {
+  font-size: 12px;
+  font-weight: 500;
+  color: #22304A;
+  padding-top: 4px;
+}
+.occ-hint {
+  font-size: 12px;
+  color: #A3AED0;
+  padding-top: 4px;
+}
+.occ-msg {
+  font-size: 12px;
+  color: #05CD99;
+  padding-top: 4px;
+}
+.occ-msg-error {
+  color: #E31A1A;
+}
+.cancelbtn {
+  background-color: #fff;
+  border-radius: 16px;
+  border: 1px solid #22304A;
+  width: 120px;
+  height: 45px;
+  padding: 8px 12px;
+  justify-content: center;
+  align-items: center;
+  color: black;
+  font-size: 14px;
+}
+.cancelbtn:disabled {
+  color: #A3AED0;
+  border-color: #A3AED0;
+  cursor: not-allowed;
+}
+
+.linebtn {
+  background-color: #fff;
+  border-radius: 12px;
+  border: 1px solid #22304A;
+  height: 28px;
+  padding: 2px 10px;
+  color: #22304A;
+  font-size: 11px;
+}
+
+// ---- Line calibration overlay ---- //
+.calib-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+.calib-panel {
+  background-color: #fff;
+  border-radius: 12px;
+  // Was 720px -- squeezing a real camera's native 1920x1080 (or similar)
+  // snapshot down to a 720px-wide box is a ~2.7x downscale, which is what
+  // made every camera's snapshot look soft/blurry in this dialog even
+  // though the captured JPEG itself is genuinely sharp (verified directly:
+  // downscaling display size, not image quality, was the actual cause).
+  // 1280px keeps a 16:9 snapshot close to its native size instead.
+  width: 1280px;
+  max-width: 95vw;
+  max-height: 95vh;
+  overflow-y: auto;
+  padding: 16px 20px;
+}
+.calib-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 15px;
+  font-weight: 600;
+  color: #1A1A1A;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(60, 66, 87, 0.16);
+}
+.closebtn {
+  background: none;
+  border: none;
+  color: #A3AED0;
+  font-size: 16px;
+}
+
+.calib-body {
+  padding-top: 12px;
+  // Centers .calib-image-wrap below, which is inline-block so it shrink-wraps
+  // to the snapshot's actual rendered size (see its own comment).
+  text-align: center;
+}
+.calib-status {
+  color: #A3AED0;
+  font-size: 12px;
+  text-align: center;
+  padding: 30px 0;
+}
+.calib-error {
+  color: #E31A1A;
+}
+
+.calib-image-wrap {
+  // inline-block + text-align:center on the parent (not width:100%) so
+  // this wrapper always shrink-wraps to the IMAGE's actual rendered size.
+  // The calibration dots below are positioned as percentages relative to
+  // this wrapper, not the <img> itself -- if the wrapper were wider than
+  // the image (e.g. a lower-res camera whose snapshot doesn't need to be
+  // scaled down to fit), dot placement would drift off the actual image.
+  position: relative;
+  display: inline-block;
+  max-width: 100%;
+  line-height: 0;
+}
+.calib-image {
+  // max-width (not width: 100%) so the image is only ever scaled DOWN to
+  // fit the panel, never stretched UP past its own native resolution --
+  // a camera with a genuinely lower-res stream would otherwise get blown
+  // up to fill the panel width and look blurry for the opposite reason.
+  max-width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 6px;
+  cursor: crosshair;
+}
+.calib-dot {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  margin-left: -6px;
+  margin-top: -6px;
+  border-radius: 50%;
+  background-color: #05CD99;
+  border: 2px solid #fff;
+  box-shadow: 0 0 3px rgba(0, 0, 0, 0.5);
+  pointer-events: none;
+}
+.calib-line {
+  position: absolute;
+  height: 3px;
+  background-color: #E31A1A;
+  transform-origin: 0 50%;
+  pointer-events: none;
+}
+// the already-saved line (blue, so it can't be confused with the red new line)
+.calib-arrow-layer {
+  position: absolute;
+  left: 0;
+  top: 0;
+  overflow: visible;
+  pointer-events: none;
+  .arrow-shaft {
+    stroke-width: 4;
+    stroke-linecap: round;
+    &.saved { stroke: #2563EB; }
+    &.fresh { stroke: #E31A1A; }
+  }
+  .arrow-head {
+    &.saved { fill: #2563EB; }
+    &.fresh { fill: #E31A1A; }
+  }
+  .arrow-label {
+    font: 700 13px sans-serif;
+    paint-order: stroke;
+    stroke: #fff;
+    stroke-width: 3px;
+    &.saved { fill: #2563EB; }
+    &.fresh { fill: #E31A1A; }
+  }
+  .arrow-label-out { opacity: 0.75; }
+}
+.calib-line-saved {
+  background-color: #2563EB;
+  box-shadow: 0 0 3px rgba(0, 0, 0, 0.5);
+}
+
+.calib-hint {
+  font-size: 12px;
+  color: #A3AED0;
+  padding-top: 8px;
+  margin-bottom: 0;
+}
+
+.calib-actions {
+  padding-top: 14px;
+  align-items: center;
+}
+.invert-toggle {
+  font-size: 12px;
+  color: #1A1A1A;
+  margin-right: auto;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}

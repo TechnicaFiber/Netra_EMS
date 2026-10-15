@@ -1,0 +1,104 @@
+
+<div class="container-fluid ">
+    <div class="row title">
+
+        <div class="title">
+            <button class="close-icon" [mat-dialog-close]="true">
+                <img src="../../../assets/closeicon_blue.png" alt="" class="closeimg" />
+            </button>
+            <div class="heading">
+                <h3>{{title}}</h3>
+            </div>
+        </div>
+    </div>
+<div class="formdiv">
+    <form [formGroup]="labelForm">
+      <div class="field">
+        <label class="boxhead">Name <span class="starlabel">*</span></label>
+        <input type="text" formControlName="name" />
+        <div *ngIf="labelForm.get('name')?.touched && labelForm.get('name')?.invalid" class="error-message">
+          Name is required.
+        </div>
+      </div>
+  
+   <!-- Left and Right in same row -->
+<div class="field-row">
+  <div class="field">
+    <label class="boxhead">Left <span class="starlabel">*</span></label>
+    <input type="number" formControlName="left" step="0.01"  (input)="restrictDecimals($event, 'left')" />
+    <div *ngIf="labelForm.get('left')?.touched && labelForm.get('left')?.invalid" class="error-message">
+      Left is required and must be ≥ 0.
+    </div>
+  </div>
+  <div class="field">
+    <label class="boxhead">Top <span class="starlabel">*</span></label>
+    <input type="number" formControlName="top" step="0.01"  (input)="restrictDecimals($event, 'top')"  />
+    <div *ngIf="labelForm.get('top')?.touched && labelForm.get('top')?.invalid" class="error-message">
+      Top is required and must be ≥ 0.
+    </div>
+  </div>
+</div>
+
+
+  
+  <!-- Width and Height in same row -->
+<div class="field-row">
+  <div class="field">
+    <label class="boxhead">Width <span class="starlabel">*</span></label>
+    <input type="number" formControlName="width" step="0.01"  (input)="restrictDecimals($event, 'width')" />
+    <div *ngIf="labelForm.get('width')?.touched && labelForm.get('width')?.invalid" class="error-message">
+      Width is required and must be ≥ 1.
+    </div>
+  </div>
+
+  <div class="field">
+    <label class="boxhead">Height <span class="starlabel">*</span></label>
+    <input type="number" formControlName="height" step="0.01"  (input)="restrictDecimals($event, 'height')"  />
+    <div *ngIf="labelForm.get('height')?.touched && labelForm.get('height')?.invalid" class="error-message">
+      Height is required and must be ≥ 1.
+    </div>
+  </div>
+</div>
+    
+      <div class="field">
+        <label class="boxhead">Font Size <span class="starlabel">*</span></label>
+        <input type="number" formControlName="fontsize" min="8" max="72" />
+        <div *ngIf="labelForm.get('fontsize')?.touched && labelForm.get('fontsize')?.invalid" class="error-message">
+          Font size is required.
+        </div>
+        <div *ngIf="labelForm.get('fontsize')?.errors?.['min']" class="error-message">
+          Font size must be at least 8.
+        </div>
+        <div *ngIf="labelForm.get('fontsize')?.errors?.['max']" class="error-message">
+          Font size cannot be more than 72.
+        </div>
+      </div>
+      
+      <div class="field">
+        <label class="boxhead">Font Color <span class="starlabel">*</span></label>
+        <input type="color" formControlName="colour" />
+        <div *ngIf="labelForm.get('colour')?.touched && labelForm.get('colour')?.invalid" class="error-message">
+          Font color is required.
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="boxhead">Link to Page</label>
+        <select formControlName="parentId">
+          <option [value]="null">None</option>
+          <option *ngFor="let page of flatPages" [value]="page.id">
+            {{ page.displayName }}
+          </option>
+        </select>
+      </div>
+      
+
+      
+      
+      <div class="buttondiv">
+        <button class="addbtn" (click)="submitForm()" type="button">Submit</button>
+        <button class="closebtn" type="button" (click)="onCancel()">Cancel</button>
+      </div>
+    </form>
+  </div>
+  </div>

@@ -1,0 +1,100 @@
+<div class="main">
+ 
+     <div class="col-12 ">
+             <div class="title">
+                <div class="heading pt-2">
+                    <span>Add Room</span>
+                </div>
+                <button class="close-icon " [mat-dialog-close]="true" >
+                    <img src="../../../assets/closeicon_blue.png" alt="" class="closeimg" >
+                </button>
+
+            </div>
+        </div>
+    
+
+<mat-stepper linear #stepper (selectionChange)="onStepChange($event)">
+    <mat-step [stepControl]="firstFormGroup"  >
+      <form  [formGroup]="firstFormGroup">
+        <ng-template matStepLabel>Room Info</ng-template>
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-6">
+                <div class="room-content">
+                    <div class="field pt-3">
+                      <label class="boxhead">Building Name</label>
+                      <select formControlName="buildingName" class="input-field-id">
+                        <option *ngFor="let building of buidings" [value]="building.name">
+                            {{ building.name }}
+                        </option>
+                    </select>
+                    <div class="error-message" *ngIf="firstFormGroup.get('buildingName')?.hasError('required') 
+                    && firstFormGroup.get('buildingName')?.touched">
+Building Name is required
+</div>
+                    </div>
+                    <div class="field pt-3">
+                      <label class="boxhead">Floor Name</label>
+                      <select formControlName="floor" class="input-field-id">
+                        <option *ngFor="let floor of floors"  [value]="floor.name">
+                            {{ floor.name }}
+                        </option>
+                    </select>
+                    <div class="error-message" *ngIf="firstFormGroup.get('floor')?.hasError('required') 
+                    && firstFormGroup.get('floor')?.touched">
+Floor Name is required
+</div>
+                    </div>
+                    <div class="field pt-3">
+                        <label class="boxhead">Room Name</label>
+                        <select formControlName="roomName" class="input-field-id">
+                          <option *ngFor="let room of rooms " [value]="room.name">
+                              {{ room.name }}
+                          </option>
+                      </select>  
+                      <div class="error-message" *ngIf="firstFormGroup.get('roomName')?.hasError('required') 
+                      && firstFormGroup.get('roomName')?.touched">
+Room Name is required
+</div>                 
+                     </div>
+                </div>
+            </div>
+            <div class="col-6">
+              <div *ngIf="imageselected" class="image">
+                <img class="img-room" [src]="imageselected"  alt="Selected Room Image" />
+                 
+              </div>
+            </div>
+        </div>
+    </div>    
+
+       
+        
+        <div>
+          <button class="btn-class"  (click)="validateFirstStep()" matStepperNext>Next</button>
+        </div>
+      </form>
+    </mat-step>
+
+    <mat-step [stepControl]="secondFormGroup" >
+        <ng-template matStepLabel class="secondstep">Add Sensors and camera</ng-template>
+        <div class="scrollable-container">
+          <app-addroomsensor [formGroup]="secondFormGroup" [roomData]="data?.roomData" (confirmSensors)="onConfirmSensors()"></app-addroomsensor>
+        </div>
+        <div>
+          <div class="btn">
+            <button class="btn-class"  matStepperPrevious>Back</button>
+                        <button class="btn-class ml-2"  matStepperNext  (click)="passText()" [disabled]="!isSaveEnabled" [ngClass]="{'not-allowed': !isSaveEnabled}">Save All</button>
+
+          </div>
+        
+         
+        </div>
+      </mat-step>
+   
+    
+   
+  </mat-stepper>
+
+</div>
+  

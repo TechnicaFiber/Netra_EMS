@@ -1,0 +1,25 @@
+<div class="container">
+    <div class="row">
+        <div class="col-12">
+            <div class="heading d-flex pt-3">
+                <div class="subheading">
+                    Reset
+                </div>
+                <div class="subheading">
+                    <button class="close-icon" [mat-dialog-close]="true">
+                        <img src="../../../assets/closeicon_blue.png" alt="" class="closeimg" >
+                    </button>
+                </div>
+            </div>
+            <div class="field pt-2">
+                <label class="boxhead">Add Comments</label>
+                <div class="comment">
+                    <textarea [(ngModel)]="comment" class=""></textarea>
+                </div>
+              </div>
+              <div class="button pt-2">
+                <button class="btn-save" (click)="saveComment()">Save</button>
+              </div>
+        </div>
+    </div>
+</div>

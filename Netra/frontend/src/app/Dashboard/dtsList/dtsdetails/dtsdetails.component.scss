@@ -1,0 +1,70 @@
+.container{
+    background-color: #fff;
+
+}
+.system-health{
+    background-color: #f8f5f5;
+    border-radius: 15px;
+    text-indent: 5%;
+    margin-bottom: 5px;
+    margin-right:5px;
+}
+.alarms{
+  background-color: #FA5E5E;
+    border-radius: 15px;
+    text-indent: 5%;
+    margin-bottom: 5px;
+    margin-right:5px;
+}
+.alarm{
+    background-color:#4c97ec;
+      border-radius: 15px;
+  }
+.system-text{
+    color: black;
+    font-weight: 500;
+    font-size: 12px;
+    text-wrap: wrap;
+}
+.system-textAlarm{
+  color: black;
+  font-weight: 500;
+  font-size: 14px;
+  text-wrap: wrap;
+}
+
+.system-status{
+    color: black;
+    font-size:23px;
+}
+
+
+.alarm-raised{
+    justify-content: space-between; 
+    display: flex
+}
+
+.alarm-type{
+    font-size:20px;
+    color: #4c97ec;
+}
+.individual{
+    overflow:auto;
+    max-height: 300px;
+
+
+}
+.individual::-webkit-scrollbar {
+    width: 0;
+  
+    background: transparent;
+  }
+  .dtsname{
+font-size: 16px;
+font-weight: 800;
+color: black;
+  }
+  .total{
+    overflow:auto;
+background-color: #ebebe9 ;
+  }

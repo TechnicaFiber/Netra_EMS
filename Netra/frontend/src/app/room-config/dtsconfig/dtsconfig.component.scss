@@ -1,0 +1,84 @@
+.addbtn{
+    background-color: #4318FF;
+    border-radius: 16px;
+    border: 1px solid #FFF;
+    width: 250px;
+    height: 50px;
+    padding: 8px 12px;
+    justify-content: center;
+    align-items: center;
+    color: #fff;
+  }
+  .field input, select, textarea {
+    line-height: 26px;
+    padding: 8px 16px;
+    padding-bottom: 2px;
+    width: 100%;
+    border: unset;
+    border-radius: 3px;
+    background-color: #ffffff;
+    box-shadow: rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px,
+      rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(60, 66, 87, 0.16) 0px 0px 0px 1px,
+      rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px,
+      rgba(0, 0, 0, 0) 0px 0px 0px 0px;
+    justify-content: right;  
+    font-size: 13px;
+    margin-bottom: 12px;
+  }
+  .boxhead{
+    font-size: 16px;
+    font-weight: 500;
+  }
+
+.plusicon{
+    padding-right: 5px;
+  }
+  .tree-node {
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    background-color: #f9f9f9;
+    margin-bottom: 10px;
+  }
+  
+  .tree-node-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  
+  .tree-node-header .left {
+    display: flex;
+    align-items: center;
+  }
+  
+  .tree-node-header .right {
+    display: flex;
+    align-items: center;
+  }
+  
+  .tree-node-header span {
+    margin-left: 10px;
+    font-weight: bold;
+  }
+  
+  .tree-node-content {
+    padding-left: 20px;
+  }
+  button.mat-icon-button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    margin: 0;
+    display: inline-flex;
+    align-items: center;
+  }
+  
+  .add-link {
+    color: blue;
+    cursor: pointer;
+    text-decoration: underline;
+    margin-top: 10px;
+    display: inline-block;
+  }

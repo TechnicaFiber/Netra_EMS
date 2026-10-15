@@ -1,0 +1,23 @@
+
+  .heading {
+    display: flex;
+    justify-content: space-between;
+    width: 100%; 
+}
+.close-icon {
+    background-color: #F4F7FE;
+    width: 30px;
+    height: 30px;
+    margin-right: 0%;
+    display: flex;
+    border-color: transparent;
+    justify-content: center;
+    align-self: flex-end;
+    position: absolute;
+    top: 0;
+    right: 0;
+  }
+    .closeimg {
+      width: 25px;
+      height: 25px;
+    }

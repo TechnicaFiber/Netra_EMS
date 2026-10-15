@@ -1,0 +1,86 @@
+
+
+.title{
+    font-size: 20px;
+    font-weight: 700;
+    color: #fff;
+}
+.header{
+  background-color: #22304A;
+}
+.navbar-welcome{
+    font-weight: 100;
+    font-size: 12px;
+}
+.btn-name{
+  border: none;
+  background-color: white;
+}
+
+
+.side-header {
+    border: 1px solid #dee2e6;
+    border-radius: 20px;
+    background-color: white;
+  }
+  .notification{
+    border-right: 1px solid lightgray;
+    margin-top: 5px;
+    height:28px;
+    position: relative;
+  }
+  .alert-button{
+    color: lightgray;
+    position: relative;
+       border: none;
+    background-color: transparent;
+    height: 3vh;
+    width: 1vh;
+    
+  }
+  .notification-count {
+    position: absolute;
+    top: -7px;
+    right: -10px;
+    background: rgba(255, 51, 0, 0.938);
+    color: white;
+    border-radius: 50%;
+    padding: 4px 6px;
+    font-size: 12px;
+}
+  .welcome-text{
+    color: lightgray;
+    font-size: 12px;
+  }
+ 
+  .name{
+    display: block;
+    text-transform: uppercase;
+  }
+ 
+  .user-image {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+  
+  .initials-circle {
+    width: 25px;
+    height: 25px;
+    border-radius: 50%;
+    background-color: #939fe7; 
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    font-size: 12px;
+    text-transform: uppercase;
+  }
+  
+
+  .path{
+    color: #707EAE;
+    font-size: 12px;
+  }

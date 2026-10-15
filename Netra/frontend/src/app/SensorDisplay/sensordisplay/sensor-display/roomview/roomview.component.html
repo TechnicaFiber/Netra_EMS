@@ -1,0 +1,52 @@
+<div class="container" *ngIf="!isMinimized">
+    <div class="row">
+      <div class="col-12">
+        <div class="camera-feed d-flex">
+          <div class="camera">
+            <h3>Camera</h3>
+          </div>
+  
+          <div class="closebtndiv col-2 pt-2 d-flex justify-content-end align-items-center gap-2">
+            <!-- Minimize -->
+            <button mat-icon-button class="minmax-btn" (click)="toggleMinimize()">
+              <mat-icon>minimize</mat-icon>
+            </button>
+  
+            <button class="close-icon" [mat-dialog-close]="true">
+              <img src="../../../assets/closeicon_blue.png" alt="" class="closeimg" />
+            </button>
+          </div>
+        </div>
+  
+        <div class="col-6 camera-live-feed pb-4">
+          <div *ngIf="loading" class="loading-overlay">
+            <mat-spinner diameter="30"></mat-spinner>
+            <p>Loading...</p>
+          </div>
+  
+          <video #videoElement id="videoElement" width="640" height="480" autoplay playsinline muted style="display:none;"></video>
+          <img
+            #cameraImage
+            id="cameraImage"
+            width="580"
+            height="320"
+            alt="Camera Stream"
+            style="display:none;"
+          />
+  
+          <div class="cam-div pt-1 pb-1 d-flex">
+            <span class="caminfo">Camera info: </span>
+            <a class="cam-link" *ngIf="!loading" [href]="linkforeachcam" target="_blank">
+              {{ linkforeachcam }}
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <div *ngIf="isMinimized" class="minimized-taskbar" (click)="toggleMinimize()">
+    <mat-icon>videocam</mat-icon>
+    <span>Camera Window</span>
+  </div>
+  

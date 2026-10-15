@@ -1,0 +1,205 @@
+<mat-drawer-container class="usermanagement">
+    <div class="container-fluid pl-0 layout-row">
+   
+      
+        <div class="sidebar" [class.collapsed]="!sidebarOpen">
+            <app-dts-side-panel (sidebarToggled)="onSidebarToggled($event)"></app-dts-side-panel>
+          </div>
+  
+        <div class="main"
+        >
+            <div class="header">
+                <app-dts-header></app-dts-header> 
+            </div>
+            <div class="heading-report pt-2 ml-2">
+            Alarm Reports
+            </div>
+           
+
+<div class="filter-card">
+
+  <div class="filter-container">
+
+    <!-- Date Range -->
+    <div class="filter-item">
+      <label>From Date</label>
+      <input type="date" [(ngModel)]="filters.fromDate" 
+      [max]="today"  (ngModelChange)="validateFields()" class="custom-input">
+    </div>
+ <div class="filter-item">
+      <label>To Date</label>
+      <input type="date" [(ngModel)]="filters.toDate"  
+      [max]="today"  (ngModelChange)="validateFields()" 
+      class="custom-input"    [min]="getMinToDate()"
+>
+    </div>
+    <!-- Time Range -->
+    <div class="filter-item">
+      <label>From Time</label>
+      <input type="time" [(ngModel)]="filters.fromTime" 
+        (ngModelChange)="validateFields()" class="custom-input">
+    </div>
+    <div class="filter-item">
+      <label>To Time</label>
+      <input type="time" [(ngModel)]="filters.toTime"   (ngModelChange)="validateFields()" class="custom-input">
+    </div>
+
+    <!-- Device Type -->
+    <div class="filter-item">
+      <label>Device Type</label>
+      <mat-select [(ngModel)]="filters.deviceType"   (ngModelChange)="validateFields()" class="custom-select"
+      (selectionChange)="onDeviceTypeChange()">
+        <mat-option [value]="null">None</mat-option>
+
+        <mat-option *ngFor="let d of deviceTypes" [value]="d">
+          {{ d }}
+        </mat-option>
+      </mat-select>
+    </div>
+
+    <!-- Device Name -->
+    <div class="filter-item">
+      <label>Device Name</label>
+      <mat-select [(ngModel)]="filters.deviceName"   (ngModelChange)="validateFields()" class="custom-select"
+      (selectionChange)="onDeviceSelect($event.value)">
+        <mat-option [value]="null">None</mat-option>
+
+       <mat-option *ngFor="let d of deviceNames" [value]="d">
+  {{ d.dtsName || d.name || d.sensorName }}
+</mat-option>
+      </mat-select>
+    </div>
+
+    <!-- Channel -->
+    <div class="filter-item">
+      <label>Channel</label>
+<app-filter-dropdown [dropdownData]="channels"
+  [disabled]="!isDTS()" 
+  (selectionChanged)="onChannelDropdownChange($event)"
+   ></app-filter-dropdown>
+</div>
+
+    <!-- Zone -->
+    <div class="filter-item">
+      <label>Zone</label>
+
+      <app-filter-dropdown 
+  [dropdownData]="zones"
+  [disabled]="!isDTS()" 
+  (selectionChanged)="onZoneDropdownChange($event)">
+</app-filter-dropdown>
+    </div>
+
+    <!-- Alarm Type -->
+    <div class="filter-item">
+      <label>Alarm Type</label>
+    
+      <app-filter-dropdown 
+  [dropdownData]="alarmTypesDropdown"
+  (selectionChanged)="onAlarmTypeDropdownChange($event)">
+</app-filter-dropdown>
+    </div>
+
+    <!-- Current Status -->
+    <div class="filter-item">
+      <label>Current Status</label>
+
+<app-filter-dropdown 
+  [dropdownData]="currentStatusDropdown"
+  (selectionChanged)="onCurrentStatusDropdownChange($event)">
+</app-filter-dropdown>
+    </div>
+
+    <!-- Alarm Action -->
+    <div class="filter-item">
+      <label>Alarm Action</label>
+
+<app-filter-dropdown 
+  [dropdownData]="alarmActionDropdown"
+  (selectionChanged)="onAlarmActionDropdownChange($event)">
+</app-filter-dropdown>
+</div>
+
+    <!-- Escalated To -->
+    <div class="filter-item">
+      <label>Escalated To</label>
+
+<app-filter-dropdown 
+  [dropdownData]="escalatedToDropdown"
+  (selectionChanged)="onEscalatedToDropdownChange($event)">
+</app-filter-dropdown>
+</div>
+
+ 
+
+  </div>
+</div>
+<div class="button-section">
+
+  <div class="button-row">
+    <button class="apply-btn" (click)="applyFilter()">Apply</button>
+    <button class="clear-btn" (click)="clearFilter()">Clear</button>
+  </div>
+
+  <div class="error-msg" *ngIf="validationError">
+    {{ validationError }}
+  </div>
+
+</div> 
+
+<div class="view-toggle">
+  <mat-radio-group [(ngModel)]="selectedView" (change)="onViewChange()">
+    
+    <mat-radio-button value="type" >Alarm Type</mat-radio-button>
+    
+    <mat-radio-button value="status">Alarm Status</mat-radio-button>
+  
+  </mat-radio-group>
+</div>
+   <div class="charts-wrapper">
+  <div class="chart-card">
+    <div class="loader-overlay" *ngIf="isLoading">
+    <div class="loader"></div>
+  </div>
+       <div class="no-data" *ngIf="!alarmSummary?.length">
+      No data available
+    </div>
+    <canvas id="barChart"></canvas>
+  </div>
+
+  <div class="chart-card">
+    <div class="loader-overlay" *ngIf="isLoading">
+    <div class="loader"></div>
+  </div>
+    
+     <div class="pie-container">
+   <div class="no-data" *ngIf="!alarmSummary?.length">
+      No data available
+    </div>
+        <div class="pie-chart-wrapper">
+  <canvas id="pieChart"></canvas>
+</div>
+
+<div class="summary-box" *ngIf="alarmSummary?.length">
+
+  <div class="summary-row" *ngFor="let item of alarmSummary">
+    <span>{{ item.label }}</span>
+    <span>{{ item.value }}</span>
+  </div>
+
+  <hr>
+
+  <div class="summary-row total">
+    <span>Total Alarms</span>
+    <span>{{ totalAlarms }}</span>
+  </div>
+
+</div>
+     </div>
+  
+  </div>
+</div>   
+       
+    </div>
+</div>
+</mat-drawer-container>

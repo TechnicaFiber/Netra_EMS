@@ -1,0 +1,119 @@
+.maindiv {
+  min-height: 400px;
+  position: relative;
+}
+.heading {
+  font-size: 16px;
+  font-weight: 600;
+  color: #22304A;
+}
+.close-icon {
+  background: transparent;
+  border: none;
+  font-size: 26px;
+  line-height: 1;
+  color: #22304A;
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  cursor: pointer;
+}
+.hint {
+  font-size: 12px;
+  color: #5b6474;
+  max-width: 640px;
+  line-height: 1.5;
+}
+.alert-msg {
+  font-size: 13px;
+  padding: 10px 12px;
+  border-radius: 4px;
+  margin-bottom: 12px;
+}
+.alert-msg.err {
+  background: #fdecea;
+  color: #a12622;
+}
+.loading {
+  font-size: 13px;
+  color: #5b6474;
+  padding: 40px 0;
+  text-align: center;
+}
+.editor-row {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+}
+.line-canvas {
+  background: #111;
+  border: 1px solid #d7dde3;
+  border-radius: 4px;
+  max-width: 100%;
+  cursor: crosshair;
+}
+.controls {
+  width: 220px;
+  flex: none;
+  display: flex;
+  flex-direction: column;
+}
+.side-block {
+  margin: 12px 0;
+}
+.side-block label {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  color: #5b6474;
+  display: block;
+  margin-bottom: 6px;
+}
+.side-choice {
+  display: flex;
+  gap: 8px;
+}
+.side-choice button {
+  flex: 1;
+  padding: 6px 4px;
+  font-size: 12px;
+  border: 1px solid #d7dde3;
+  border-radius: 4px;
+  background: #fff;
+  cursor: pointer;
+  text-transform: capitalize;
+}
+.side-choice button.active {
+  border-color: #22304A;
+  background: #22304A;
+  color: #fff;
+}
+.savebtn {
+  background-color: #22304A;
+  color: #fff;
+  border-color: transparent;
+  border-radius: 3px;
+  font-size: 12px;
+  height: 32px;
+  margin-bottom: 10px;
+}
+.savebtn:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+.closebtn {
+  background-color: #ffffff;
+  color: #000;
+  border-color: #22304A;
+  border-style: solid;
+  border-radius: 3px;
+  font-size: 12px;
+  height: 30px;
+  margin-bottom: 10px;
+}
+.status {
+  font-size: 12px;
+  color: #16a34a;
+  margin-top: 4px;
+}

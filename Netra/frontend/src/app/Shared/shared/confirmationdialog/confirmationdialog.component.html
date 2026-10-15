@@ -1,0 +1,25 @@
+<div class="maindiv  container-fluid pl-3">
+  
+    <div class="row successheader" >
+        <div class="d-flex justify-content-left ">
+          <h3 class="heading pl-3 pt-2">{{header}}</h3>
+      
+        <div class="justify-content-end">
+          <button class="close-icon" [mat-dialog-close]="true">
+              <img src="../../../assets/closeicon_blue.png" alt="" class="closeimg" >
+          </button>     
+        </div>
+    </div>
+      </div>
+    
+    <div class="message">
+    <p >{{msg}}</p>
+</div>
+    <div class="col-sm-12">
+        <button  type="submit"  [mat-dialog-close]="true"  (click)="onclose()"class="closebtn" >Cancel</button>
+   
+        <button  type="submit"  class="savebtn" (click)="onConfirmClick()">Confirm</button>
+    </div>
+</div>
+
+

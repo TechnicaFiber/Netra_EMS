@@ -1,0 +1,136 @@
+<mat-drawer-container class="usermanagement">
+  <div class="container-fluid pl-0 layout-row">
+      
+   
+    <div class="sidebar" [class.collapsed]="!sidebarOpen">
+      <app-dts-side-panel (sidebarToggled)="onSidebarToggled($event)"></app-dts-side-panel>
+    </div>
+    <div class="main">
+        <app-dts-header [pageTitle]="currentTab"></app-dts-header>
+        <div class="container-fluid shadow bg-white rounded">
+          <div class="row pr-0 pt-2">
+              <div class="col-9">
+                  <h3 class="title">Mapping List</h3>
+              </div>
+              <div class="col-3 mr-0 btn">
+                  <button class="addbtn" (click)="addCameraDevice(undefined,'add')">
+                     <img src="../../../assets/plusicon.png" class="plusicon">Add Camera Mapping</button>
+              </div>
+          </div>
+
+          <!-- Table Data -->
+          <div class="tabledata">
+              <table mat-table [dataSource]="dataSource">
+                <ng-container matColumnDef="deviceType">
+                  <mat-header-cell *matHeaderCellDef class="headercell"
+                    >Device Type</mat-header-cell
+                  >
+                  <mat-cell
+                    *matCellDef="let element"
+                    class="dtsname"
+                  >
+                    {{ element.deviceType  }}</mat-cell
+                  >
+                </ng-container>
+
+                <ng-container matColumnDef="deviceName">
+                  <mat-header-cell *matHeaderCellDef class="headercell"
+                    >Device Name</mat-header-cell
+                  >
+                  <mat-cell *matCellDef="let element"  class="dtsname">
+                    {{ element.deviceName  }}
+                  </mat-cell>
+                </ng-container>
+
+                 <ng-container matColumnDef="channel">
+                  <mat-header-cell *matHeaderCellDef class="headercell"
+                    >Channel</mat-header-cell
+                  >
+                  <mat-cell
+                    *matCellDef="let element"
+                    class="dtsname"
+                  >
+                    {{element.channel}}</mat-cell
+                  >
+                </ng-container> 
+              
+              
+                <ng-container matColumnDef="channelLength">
+                  <mat-header-cell *matHeaderCellDef class="headercell text-center">
+                    <div class="channel-length-header">
+                      <div class="main-title">Channel Length (m)</div>
+                      <div class="sub-title d-flex justify-content-between px-2">
+                        <span>From</span>
+                        <span>To</span>
+                      </div>
+                    </div>
+                  </mat-header-cell>
+                  <mat-cell *matCellDef="let element" class="dtsname">
+                    <div class=" sub-data d-flex justify-content-between px-2">
+                      <span>{{ element.fromLength }}</span>
+                      <span>{{ element.toLength }}</span>
+                    </div>
+                  </mat-cell>
+                </ng-container>
+                
+                
+                
+                <ng-container matColumnDef="camera">
+                  <mat-header-cell *matHeaderCellDef class="headercell"
+                    >Camera</mat-header-cell
+                  >
+                  <mat-cell
+                    *matCellDef="let element"
+                    class="dtsname"
+                  >
+                    {{element.camera}}</mat-cell
+                  >
+                </ng-container> 
+                <ng-container matColumnDef="preset">
+                  <mat-header-cell *matHeaderCellDef class="headercell"
+                    >Preset</mat-header-cell
+                  >
+                  <mat-cell
+                    *matCellDef="let element"
+                    class="dtsname"
+                  >
+                    {{element.preset}}</mat-cell
+                  >
+                </ng-container> 
+             
+
+
+                <ng-container matColumnDef="action">
+                  <mat-header-cell *matHeaderCellDef  class="headercell">Action</mat-header-cell>
+                  <mat-cell *matCellDef="let element"> 
+                    
+                      <button mat-icon-button class="menubutton p-0" [matMenuTriggerFor]="menu"
+                        aria-label="Example icon-button with a menu">
+                        <img src="../../../assets/more_3doticon.png" alt="" class="moreiconimg" >
+
+                             </button>
+                      <mat-menu #menu="matMenu">
+                        <button mat-menu-item (click)="editCameraDevice(element,'edit')">
+                          <span class="popupbtn">
+                            <img src="../../../assets/useredit.svg" class="usericons pr-2">Edit Camera Mapping
+                          </span>
+                        </button>
+                        <button mat-menu-item (click)="onDeleteClick(element)" >
+                          <span class="popupbtn">
+                            <img src="../../../assets/deleteuser.svg" class="usericons pr-2">Delete Camera Mapping</span>
+                        </button>
+                      </mat-menu>          
+                  </mat-cell> 
+              </ng-container>
+
+                <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
+                <mat-row *matRowDef="let row; columns: displayedColumns"></mat-row>
+              </table>
+            </div>
+
+        </div>
+    </div>
+      
+  </div>
+</mat-drawer-container>
+

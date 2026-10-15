@@ -1,0 +1,263 @@
+<mat-drawer-container class="usermanagement">
+  <div class="container-fluid pl-0 layout-row">
+    
+      <div class="sidebar" [class.collapsed]="!sidebarOpen">
+        <app-dts-side-panel (sidebarToggled)="onSidebarToggled($event)"></app-dts-side-panel>
+      </div>
+      <div class="main"
+      >
+        <app-dts-header [pageTitle]="currentTab"></app-dts-header>
+
+        <div class="col-12 d-flex m-0 p-0 label">
+          <div class="col-1 d-flex">
+            <div class="red-circle"></div>
+           <div class="ml-1">Alarm</div> 
+          </div>
+          <div class="col-1 d-flex">
+            <div class="green-circle"></div>
+           <div class="ml-1">Normal</div> 
+          </div>
+          <div class="col-1 d-flex m-0 p-0">
+            <div class="yellow-circle"></div>
+           <div class="ml-1">Fault</div> 
+          </div>
+          <div class="col-2 d-flex m-0 p-0">
+            <div class="grey-circle"></div>
+           <div class="ml-1 d-flex">Connection Failure</div> 
+          </div>
+        </div>
+
+        <div class="container-fluid shadow bg-white rounded"></div>
+
+        <!-- <p> -->
+
+        <table class="table table-bordered mt-2">
+          <thead>
+            <tr>
+              <th class="col-2" scope="col">Compartment</th>
+              <th scope="col">Fire Rakshak</th>
+              <th scope="col">Humidity Sensor</th>
+              <th scope="col">Smoke Panel</th>
+              <th scope="col">Camera</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let detail of paginatedRoomDetails">
+              <th scope="row" class="first-row">
+                <div class="room-content pt-3">
+                  <button class="borderless-button">
+                    <div class="content" (click)="roomdialog(detail.room,'undefined')"
+                      [matTooltip]="detail.room.buildingName  + '/' + detail.room.floorName"
+ matTooltipPosition="above">
+                      {{ detail.room.roomName }}
+                    </div>
+                  </button>
+                 
+                  <div
+                    class="roomcol-camera d-flex"
+                    *ngFor="let camera of detail.cameras"
+                  >
+                   
+                  </div>
+                </div>
+              </th>
+
+              <td >              
+                <div *ngIf="detail.fireRakshak.fibreBreaks.length > 0">
+                  <div
+                    *ngFor="let fibre of detail.fireRakshak.fibreBreaks"
+                    [ngClass]="{
+                      'active-cell': fibre.status == 'Fibre Break',
+                      'fault-cell': fibre.status == 'Fault'
+                    }"
+                    class="insidecontent m-0 p-2"
+                  >
+                  <div class="humidityname">
+                    <span class="zonename"
+                      >{{ fibre.channelName }}</span
+                    >
+                  </div>
+                  <div class="humidityname">
+                    <span class="zonename"
+                      >{{ fibre.status }}</span
+                    >
+                  </div>
+              </div>
+                </div>
+
+                <div *ngIf="detail.fireRakshak.zones.length > 0; else noData" >
+                  <div
+                    *ngFor="let fire of detail.fireRakshak.zones"
+                    class="insidecontent m-0 p-2"
+                    [ngClass]="{
+                      'normal-cell': fire.status === 'Normal',
+                      'grey-cell': fire.status === 'Connection Failure',
+                      'active-cell': fire.status !== 'Connection Failure' && fire.status !== 'Normal' && fire.status?.length > 0
+                    }"
+                    
+                  >
+                    <div class="humidityname">
+                      <span class="zonename"
+                        >{{ fire.zoneName }} - {{ fire.channelName }}</span
+                      >
+                    </div>
+                    <div
+                      class="humidityname"
+                      *ngIf="fire.status != 'Connection Failure'"
+                    >
+                      <span> {{ fire.maximumTemperature }} &deg;C </span>
+                    </div>
+                    <div class="humidityname" *ngIf="fire.status == 'Connection Failure'" >
+                      <span>{{ fire.status }}</span>
+                    </div>
+              
+                        </div>
+                </div>
+                <ng-template #noData>
+                  <div class="no-data pt-2">Not Available</div>
+                </ng-template>
+
+             
+              </td>
+
+              <td>
+                <div
+                  *ngIf="detail.humiditySensors.length > 0; else noData"
+                  class=" m-0"
+                >
+                  <div
+                    *ngFor="let humiditysensor of detail.humiditySensors"
+                    class="insidecontent m-0 p-2"
+                    [ngClass]="gethumidityStatusClass(humiditysensor)"
+                  >
+                    <div class="humidityname d-flex">
+                      <span class="zonename">{{ humiditysensor.name }}</span>
+                    </div>
+                    <div
+                      class="humidityname d-flex"
+                      *ngIf="humiditysensor.status == 'Connection Failure'"
+                    >
+                      <span class="zonename">{{ humiditysensor.status }}</span>
+                    </div>
+
+                    <div
+                      class="humidityname d-flex"
+                      *ngIf="humiditysensor.status !== 'Connection Failure'"
+                    >
+                      <span> {{ humiditysensor.latestHumidity }} % RH</span>
+                    </div>
+                    <div class="humidityname d-flex"  *ngIf="humiditysensor.status !== 'Connection Failure'">
+                      <span> {{ humiditysensor.latestTemperature }} &deg;C </span>
+                    </div>
+                  
+                
+                        </div>
+                </div>
+                <ng-template #noData>
+                  <div class="no-data pt-2">Not available</div>
+                </ng-template>
+              </td>
+
+              <!-- smokesensor -->
+              <td>
+                <div *ngIf="detail.smokePanels.length >0;else noData" class="m-0">
+                  <div *ngFor="let smokepanel of detail.smokePanels" class="insidecontent m-0  ">
+                    <div class="smokePanel pb-2 pt-1">
+                      <span class="zonename">{{smokepanel.name}}</span>
+                    </div>
+                    <div class="insidecontent" *ngFor="let smokesensordata of smokepanel.smokeSensors" 
+                    [ngClass]="{
+                      'status-normal': smokesensordata.status ==='Normal',
+                      'status-red': smokesensordata.status ==='Fire',
+                      'status-grey': smokesensordata.status === 'Connection Failure',
+                      'status-fault': ![
+                        'Normal',
+                        'Fire',
+                        'Connection Failure'
+                      ].includes(smokesensordata.status)
+                    }"
+                    >
+                      <div class="humidityname">
+                        <span class="zonename">{{smokesensordata.name}}</span>
+                      </div>
+                      <div class="humidityname">
+                        <span class="zonename">{{smokesensordata.status}}</span>
+                      </div>
+                    </div>
+                   
+                      
+                  </div>
+                </div>
+                <ng-template #noData>
+                  <div class="no-data pt-2">Not available</div>
+                </ng-template>
+              </td>
+
+              <td class="p-0 m-0">
+                <div *ngIf="detail.cameras.length > 0; else noData">
+                  <div
+                    *ngFor="let camera of detail.cameras"
+                    class="insidecontent m-0 p-2"
+                    [ngClass]="
+                      camera.status === 'Connection Failure'
+                        ? 'grey-cell'
+                        : 'normal-cell'
+                    "
+                  >
+                    <div class="camera">
+                      <span class="zonename">{{ camera.name }}</span>
+                    </div>
+                    <div class="camera d-flex" *ngIf="camera.Type === 'Api'">
+                      <span> {{ camera.MaxTemp }} &deg;C</span>
+                    </div>
+                  
+                    <div class="camera">
+                      <span class="zonename">{{ camera.status }}</span>
+                    </div>
+                  </div>
+                </div>
+                <ng-template #noData>
+                  <div class="no-data pt-2">Not Available</div>
+                </ng-template>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="col-12 pt-2">
+ 
+  <div class="col-12">
+    <div class="pagination">
+      <nav aria-label="Page navigation">
+        <ul class="pagination">
+          <li class="page-item" [class.disabled]="currentPage === 1">
+            <a class="page-link" (click)="goToPage(currentPage - 1)"
+              >Previous</a
+            >
+          </li>
+          <li
+            class="page-item"
+            *ngFor="let page of [].constructor(totalPages()); let i = index"
+            [class.active]="currentPage === i + 1"
+          >
+            <a class="page-link" (click)="goToPage(i + 1)">{{ i + 1 }}</a>
+          </li>
+          <li
+            class="page-item"
+            [class.disabled]="currentPage === totalPages()"
+          >
+            <a class="page-link" (click)="goToPage(currentPage + 1)"
+              >Next</a
+            >
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+
+        </div>
+     
+      </div>
+ 
+  </div>
+</mat-drawer-container>

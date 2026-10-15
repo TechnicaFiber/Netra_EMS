@@ -1,0 +1,124 @@
+<mat-drawer-container class="usermanagement">
+    <div class="container-fluid pl-0 layout-row">
+      
+      
+        <div class="sidebar" [class.collapsed]="!sidebarOpen">
+          <app-dts-side-panel (sidebarToggled)="onSidebarToggled($event)"></app-dts-side-panel>
+        </div>
+
+        <div class="main"
+        >
+          
+            <app-dts-header [pageTitle]="currentTab"></app-dts-header>
+            <div class="container-fluid  shadow  bg-white rounded ">
+              <div class="row pt-2 pr-0">
+                <div class="col-10 ">
+                  <h3 class="title">Hooter List</h3>
+                </div>
+                <div class="col-2  btn">
+                 
+                   <button class="addbtn" (click)="addHooter('add',undefined)">
+                     <img src="../../../assets/plusicon.png" class="plusicon">
+
+                    Add Hooter</button> 
+                </div>
+               
+              </div>
+              <div [hidden]="hasData || isLoading">
+                <app-no-data-available [data]="pagename"></app-no-data-available>
+              </div>
+              <div class="tabledata" *ngIf="hasData">
+                <table mat-table [dataSource]="dataSource" >
+                
+                  <ng-container matColumnDef="name">
+                    <mat-header-cell *matHeaderCellDef>Name</mat-header-cell>
+                    <mat-cell *matCellDef="let element" >{{ element.name }}</mat-cell>
+                  </ng-container>
+                
+                   <ng-container matColumnDef="ipAddress">
+                    <mat-header-cell *matHeaderCellDef>Ip Address</mat-header-cell>
+                    <mat-cell *matCellDef="let element" >{{ element.ipAddress }}</mat-cell>
+                  </ng-container>
+                 
+<<<<<<< HEAD
+                  <ng-container matColumnDef="dts">
+                    <mat-header-cell *matHeaderCellDef>DTS</mat-header-cell>
+                    <mat-cell *matCellDef="let element" >{{element.dts   }}</mat-cell>
+
+                  </ng-container>
+
+                   <ng-container matColumnDef="smokesensor">
+                    <mat-header-cell *matHeaderCellDef>Smoke Sensor</mat-header-cell>
+                    <mat-cell *matCellDef="let element" >
+  {{ element.smokeSensor }}                    </mat-cell>
+
+                  </ng-container>
+
+                   <ng-container matColumnDef="humiditysensor">
+                    <mat-header-cell *matHeaderCellDef>Humidity Sensor</mat-header-cell>
+                    <mat-cell *matCellDef="let element" >
+ {{ element.humiditySensor }}                    </mat-cell>
+
+                  </ng-container>
+                
+=======
+                  <!-- <ng-container matColumnDef="dts">
+                    <mat-header-cell *matHeaderCellDef>DTS</mat-header-cell>
+                    <mat-cell *matCellDef="let element" >{{ element.dts }}</mat-cell>
+
+                  </ng-container> -->
+
+                   <!-- <ng-container matColumnDef="smokesensor">
+                    <mat-header-cell *matHeaderCellDef>Smoke Sensor</mat-header-cell>
+                    <mat-cell *matCellDef="let element" >{{ element.smokeSensor }}</mat-cell>
+
+                  </ng-container> -->
+
+                   <!-- <ng-container matColumnDef="humiditysensor">
+                    <mat-header-cell *matHeaderCellDef>Humidity Sensor</mat-header-cell>
+                    <mat-cell *matCellDef="let element" >{{ element.humiditySensor }}</mat-cell>
+
+                  </ng-container>
+                 -->
+>>>>>>> 5cdaa0661d25269d4296bfe3c72ebf2bcd8233b8
+                   <ng-container matColumnDef="action">
+                    <mat-header-cell *matHeaderCellDef>Action</mat-header-cell>
+                    <mat-cell *matCellDef="let element"> 
+                      
+                        <button mat-icon-button class="menubutton p-0" [matMenuTriggerFor]="menu"
+                          aria-label="Example icon-button with a menu">
+                          <img src="../../../assets/more_3doticon.png" alt="" class="moreiconimg" >
+
+                               </button>
+                        <mat-menu #menu="matMenu">
+                          <button mat-menu-item (click)="updateHooter('edit',element)">
+                            <span class="popupbtn">
+                              <img src="../../../assets/useredit.svg" class="usericons pr-2">Edit Hooter
+                            </span>
+                          </button>
+                          <button mat-menu-item (click)="onDeleteClick(element)" >
+                            <span class="popupbtn">
+                              <img src="../../../assets/deleteuser.svg" class="usericons pr-2">Delete Hooter
+                            </span>
+                          </button>
+          
+                        </mat-menu>
+          
+                      
+                    </mat-cell> 
+                </ng-container>
+                
+                  <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
+                  <mat-row *matRowDef="let row; columns: displayedColumns;"></mat-row>
+               </table> 
+                </div>
+      
+             </div>
+          
+  
+        
+        </div>
+      
+    </div>
+  </mat-drawer-container>
+

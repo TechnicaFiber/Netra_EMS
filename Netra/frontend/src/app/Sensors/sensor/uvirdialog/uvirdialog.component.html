@@ -1,0 +1,45 @@
+<div class="container">
+    <div class="row">
+        <div class="col-12">
+            <div class="title">
+                <div class="heading pt-2">
+                    <span>UV_IR Sensor</span>
+                </div>
+                <button class="close-icon pt-2" [mat-dialog-close]="true" >
+                    <img src="../../../assets/closeicon_blue.png" alt="" class="closeimg" >
+                </button>
+
+            </div>
+            <div class="field pt-3">
+                <label class="boxhead">Name of the sensor</label>
+               <input type="text" class="input-field-id" >
+            </div>
+
+            <div class="field-set">
+                <fieldset class="border rounded-3 p-3">
+                  <legend class="connectivity-details float-none w-auto px-2">
+                     Connectivity Details
+                  </legend>
+                  <div class="url-content d-flex">
+                    <div class="col-4 p-0">
+                      <span>IP Address</span>
+                    </div>
+                    <input type="text" class="input-field-id" >
+                  </div>
+                  <div class="username-content d-flex pt-2">
+                    <div class="col-4 p-0">
+                      <span>Port</span>
+                    </div>
+                    <input type="text" class="input-field-id" >
+                  </div>
+                  
+               </fieldset>
+              </div>
+    
+               <div class="actionbtn pt-3 pb-3 d-flex">
+                <button class="savebtn">Save</button>
+                <button class="cancelbtn" [mat-dialog-close]="true">Cancel</button>
+               </div>
+            </div>
+        </div>
+    </div>

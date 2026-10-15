@@ -1,0 +1,45 @@
+
+<div class="container-fluid ">
+    <div class="row">
+
+        <div class="title">
+            <button class="close-icon" [mat-dialog-close]="true">
+                <img src="../../../assets/closeicon_blue.png" alt="" class="closeimg" />
+            </button>
+            <div class="heading">
+            </div>
+        </div>
+    </div>
+    <div class="formdiv pt-3">
+        <form [formGroup]="inoutPoints">
+          
+           
+          
+            <div class="field pt-2 ">
+                
+                    <label class="boxhead">Sensor Name </label><br>
+                    <input class="input" type="text" name = "zonestop" 
+                        formControlName="name" >
+                        <div *ngIf="inoutPoints.get('in')?.touched && inoutPoints.get('in')?.invalid"
+                        class="error-message">
+                         Please enter In value
+                      </div>
+                
+               
+                 
+                
+            </div>
+          
+        
+       
+        </form>
+    </div>   
+ <div class="row buttondiv pt-2 pb-4">
+                    <button class="addbtn" (click)="onSaveClick()">Save</button>
+                    <button class="closebtn" (click)="onCancel()">Cancel</button>
+                    
+                  </div>
+   
+</div>
+
+
