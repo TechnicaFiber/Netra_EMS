@@ -8,6 +8,7 @@
 | `tanmay`   | Tanmay         |
 | `siddhika` | Siddhika       |
 | `shranya`  | Shranya        |
+| `shranya_v2` | Shranya      |
 
 ## Rules
 
@@ -22,7 +23,7 @@ The **Branch guard** check (`.github/workflows/branch-guard.yml`) fails on any p
 ```bash
 git clone https://github.com/TechnicaFiber/Netra_EMS.git
 cd Netra_EMS
-git checkout <your-branch>        # tanmay / siddhika / shranya
+git checkout <your-branch>        # tanmay / siddhika / shranya / shranya_v2
 git pull origin master            # get the latest approved code
 # ...edit files in AI/ or Netra/...
 git add AI/ Netra/

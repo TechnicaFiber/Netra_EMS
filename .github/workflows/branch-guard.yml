@@ -1,13 +1,13 @@
 name: Branch guard
 
 # Rules (owners live in .github/branch-owners.json):
-#  - each developer pushes only to their own branch (tanmay / siddhika / shranya)
+#  - each developer pushes only to their own branch (tanmay / siddhika / shranya / shranya_v2)
 #  - developers may only change files under AI/ or Netra/
 #  - only the admin decides what is merged into master (via pull request)
 
 on:
   push:
-    branches: [tanmay, siddhika, shranya]
+    branches: [tanmay, siddhika, shranya, shranya_v2]
   pull_request:
     branches: [master]
 
