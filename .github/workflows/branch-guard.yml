@@ -1,0 +1,79 @@
+name: Branch guard
+
+# Rules (owners live in .github/branch-owners.json):
+#  - each developer pushes only to their own branch (tanmay / siddhika / shranya)
+#  - developers may only change files under AI/ or Netra/
+#  - only the admin decides what is merged into master (via pull request)
+
+on:
+  push:
+    branches: [tanmay, siddhika, shranya]
+  pull_request:
+    branches: [master]
+
+permissions:
+  contents: read
+
+jobs:
+  guard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Check branch owner and changed paths
+        env:
+          EVENT: ${{ github.event_name }}
+          ACTOR: ${{ github.actor }}
+          PUSH_BRANCH: ${{ github.ref_name }}
+          PUSH_BEFORE: ${{ github.event.before }}
+          PUSH_SHA: ${{ github.sha }}
+          PR_AUTHOR: ${{ github.event.pull_request.user.login }}
+          PR_BRANCH: ${{ github.event.pull_request.head.ref }}
+          PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+          CFG=.github/branch-owners.json
+          # Always judge against master's copy of the rules, so a branch can't loosen them.
+          git show origin/master:$CFG > /tmp/owners.json 2>/dev/null || cp $CFG /tmp/owners.json
+          CFG=/tmp/owners.json
+
+          if [ "$EVENT" = "pull_request" ]; then
+            USER="$PR_AUTHOR"; BRANCH="$PR_BRANCH"
+            FILES=$(git diff --name-only "$PR_BASE_SHA...$PR_HEAD_SHA")
+          else
+            USER="$ACTOR"; BRANCH="$PUSH_BRANCH"
+            if [ "$PUSH_BEFORE" = "0000000000000000000000000000000000000000" ]; then
+              FILES=$(git diff --name-only "$(git merge-base origin/master "$PUSH_SHA")" "$PUSH_SHA")
+            else
+              FILES=$(git diff --name-only "$PUSH_BEFORE" "$PUSH_SHA")
+            fi
+          fi
+
+          if jq -e --arg u "$USER" '.admin | index($u)' "$CFG" >/dev/null; then
+            echo "Admin $USER - no restrictions."
+            exit 0
+          fi
+
+          FAIL=0
+          if ! jq -e --arg b "$BRANCH" --arg u "$USER" '(.branches[$b] // []) | index($u)' "$CFG" >/dev/null; then
+            echo "::error::$USER is not allowed to push to branch '$BRANCH'. Use your own branch."
+            FAIL=1
+          fi
+
+          mapfile -t ALLOWED < <(jq -r '.allowed_paths[]' "$CFG")
+          while IFS= read -r f; do
+            [ -z "$f" ] && continue
+            ok=0
+            for p in "${ALLOWED[@]}"; do
+              case "$f" in "$p"*) ok=1 ;; esac
+            done
+            if [ $ok -eq 0 ]; then
+              echo "::error file=$f::Changes are only allowed inside: ${ALLOWED[*]}"
+              FAIL=1
+            fi
+          done <<< "$FILES"
+
+          exit $FAIL
