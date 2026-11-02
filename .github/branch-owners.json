@@ -2,8 +2,8 @@
   "admin": ["TechnicaFiber"],
   "allowed_paths": ["AI/", "Netra/"],
   "branches": {
-    "tanmay": ["FILL_TANMAY_GITHUB_USERNAME"],
+    "tanmay": ["TanmayShri31"],
     "siddhika": ["FILL_SIDDHIKA_GITHUB_USERNAME"],
-    "shranya": ["FILL_SHRANYA_GITHUB_USERNAME"]
+    "shranya": ["shranya14"]
   }
 }
