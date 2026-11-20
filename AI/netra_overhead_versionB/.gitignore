@@ -1,0 +1,13 @@
+# secrets - never commit camera passwords
+configs/secrets.json
+# models: ONNX (~120 MB) and TensorRT engines (device-specific) are not stored in git
+models/**/*.onnx
+models/**/*.engine
+models/**/*.pt
+# built parser library (build it with: make -C parser)
+parser/*.so
+# run output
+logs/
+ai_fps.txt
+__pycache__/
+*.pyc

@@ -1,0 +1,28 @@
+# Same as pgie_rfdetr_seg_nano_312_b4.txt, for 6 cameras: the ONNX has a FIXED batch of 6.
+# (Export: tools/export_rfdetr_seg_nano_onnx.py 6.)  Measured on the Orin NX: 6 cameras run at AI 10-12 fps.
+[property]
+gpu-id=0
+net-scale-factor=0.003921568627
+model-color-format=0
+onnx-file=../../models/rfdetr_seg_nano/rfdetr_seg_n_ds_b6.onnx
+model-engine-file=../../models/rfdetr_seg_nano/rfdetr_seg_n_ds_b6.onnx_b6_gpu0_fp16.engine
+labelfile-path=../labels_person.txt
+batch-size=6
+network-mode=2
+interval=0
+gie-unique-id=1
+infer-dims=3;312;312
+maintain-aspect-ratio=0
+symmetric-padding=0
+process-mode=1
+network-type=3
+num-detected-classes=1
+cluster-mode=4
+output-instance-mask=1
+segmentation-threshold=0.5
+output-blob-names=output
+parse-bbox-instance-mask-func-name=NvDsInferParseRfdetrSegMask
+custom-lib-path=../../parser/libnvdsparse_rfdetr_seg_mask.so
+
+[class-attrs-all]
+pre-cluster-threshold=0.15

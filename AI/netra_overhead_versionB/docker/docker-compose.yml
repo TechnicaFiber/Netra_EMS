@@ -1,0 +1,24 @@
+# NETRA overhead counter, version B - Jetson. STATUS: not tested yet.
+#   docker compose -f docker/docker-compose.yml up        (from the repository root)
+# Display on the Jetson screen: run  xhost +local:  once on the host. Without a screen add --no-display.
+services:
+  netra-overhead:
+    image: netra-overhead:B
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    runtime: nvidia
+    network_mode: host               # RTSP cameras + NETRA WebSocket on port 8600
+    restart: unless-stopped
+    environment:
+      - DISPLAY=${DISPLAY:-:0}
+      - NETRA_WS_PORT=8600
+      # - AI_VIDEO_INTERNAL_TOKEN=...   # if set, NETRA must send it as header x-ai-video-token
+    volumes:
+      - /tmp/.X11-unix:/tmp/.X11-unix
+      - ../models:/app/models                                   # ONNX + TensorRT engine (engine built on first start)
+      - ../configs/secrets.json:/app/configs/secrets.json:ro    # camera logins
+      - ../configs/sites:/app/configs/sites:ro                  # site configs (lines can change without a rebuild)
+      - ../logs:/app/logs                                       # results
+    command: ["--config", "configs/sites/overhead_4cams.json",
+              "--pgie-config", "configs/pgie/pgie_rfdetr_seg_nano_312_b4.txt", "--camera-ntp"]

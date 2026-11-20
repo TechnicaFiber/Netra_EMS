@@ -1,0 +1,8 @@
+# Python packages (pip). Tested versions on the Jetson Orin NX (Python 3.10.12, JetPack 6 / L4T R36.5, DeepStream 7.1).
+numpy==1.26.4
+opencv-python-headless==4.10.0.84   # paths.png + the teammate's code (cv2); any 4.x works. The Jetson venv had opencv-python 5.0.0.93
+websockets==16.1.1                  # NETRA WebSocket output
+# NOT from PyPI - install separately (see README / docker/Dockerfile):
+#   pyds 1.2.0        DeepStream Python bindings (wheel from NVIDIA deepstream_python_apps v1.2.0, cp310 aarch64)
+#   PyGObject (gi)    apt: python3-gi python3-gst-1.0 gir1.2-gst-plugins-base-1.0
+#   GTK for the reset button window: apt gir1.2-gtk-3.0
