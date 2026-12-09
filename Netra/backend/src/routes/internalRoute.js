@@ -4,6 +4,7 @@ const { fetchCameraStreamUrl, getCameraById } = require('../camera/onvif');
 const Camera = require('../models/camera');
 const CrowdRoom = require('../models/crowdRoom');
 const CrowdRoomCamera = require('../models/crowdRoomCamera');
+const aiConfig = require('../crowdCounting/aiConfig');
 
 router.get('/camera/:cameraId/rtsp-url', async (req, res) => {
   const expected = process.env.AI_VIDEO_INTERNAL_TOKEN || '';
@@ -102,6 +103,30 @@ router.get('/rooms', async (req, res) => {
   } catch (error) {
     console.error('Error resolving room config for AI-video layer:', error);
     return res.status(500).json({ success: false, message: 'Failed to resolve room config.' });
+  }
+});
+
+// What the crowd-counting AI program (netra_overhead) counts: the cameras added to Crowd Counting rooms,
+// with their RTSP address, IP and counting line. See src/crowdCounting/aiConfig.js.
+// The answer holds camera passwords (inside the RTSP addresses), so it is given ONLY to a program on this
+// same machine (the AI container uses the host network), plus the token check when a token is set.
+function isLocalRequest(req) {
+  const addr = (req.socket && req.socket.remoteAddress) || "";
+  return addr === "127.0.0.1" || addr === "::1" || addr === "::ffff:127.0.0.1";
+}
+
+router.get('/crowd/ai-config', async (req, res) => {
+  const expected = process.env.AI_VIDEO_INTERNAL_TOKEN || '';
+  const supplied = req.get('x-ai-video-token') || '';
+  if (!isLocalRequest(req) || (expected && supplied !== expected)) {
+    return res.status(403).json({ success: false, message: 'Forbidden' });
+  }
+  try {
+    const cfg = await aiConfig.build({ summary: req.query.summary === '1' });
+    return res.json({ success: true, ...cfg });
+  } catch (error) {
+    console.error('Error building the crowd-counting config for the AI program:', error.message);
+    return res.status(500).json({ success: false, message: 'Failed to build the crowd-counting config.' });
   }
 });
 

@@ -11,5 +11,9 @@ router.use("/crowd-counting", jwtAuthenticate);
 router.get("/crowd-counting/state", controller.getState);
 router.post("/crowd-counting/reset-counts", isUserOrAdmin, controller.resetCounts);
 router.post("/crowd-counting/set-occupancy", isUserOrAdmin, controller.setOccupancy);
+// counting lines (Configure Line): read all, save one; the picture to draw on
+router.get("/crowd-counting/line-config", controller.getLineConfig);
+router.post("/crowd-counting/line-config", isUserOrAdmin, controller.saveLineConfig);
+router.post("/crowd-counting/camera/:id/snapshot", isUserOrAdmin, controller.cameraSnapshot);
 
 module.exports = router;

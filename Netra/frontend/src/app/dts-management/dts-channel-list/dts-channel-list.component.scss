@@ -299,3 +299,10 @@ text-align: center;
   cursor: default;
   pointer-events: none; 
 }
+.loadconfigbtn{
+  width: 170px;
+  &:disabled{
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}

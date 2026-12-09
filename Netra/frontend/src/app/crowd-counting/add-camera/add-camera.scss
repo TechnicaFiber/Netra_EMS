@@ -305,6 +305,16 @@
   font-size: 11px;
 }
 
+.line-missing {
+  color: #B54708;
+  background-color: #FFF4E5;
+  border-radius: 10px;
+  padding: 1px 8px;
+  margin-right: 8px;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
 // ---- Line calibration overlay ---- //
 .calib-overlay {
   position: fixed;

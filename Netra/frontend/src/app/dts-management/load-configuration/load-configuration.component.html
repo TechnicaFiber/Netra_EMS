@@ -1,0 +1,68 @@
+<div class="container">
+  <div class="row title">
+    <div class="title">
+      <button class="close-icon" (click)="onCancel()">
+        <img src="../../../assets/closeicon_blue.png" alt="" class="closeimg" />
+      </button>
+      <div class="heading">
+        <h3>{{ title }}</h3>
+      </div>
+    </div>
+  </div>
+
+  <div class="formdiv">
+    <div class="target">
+      <span class="target-label">DTS</span>
+      <span class="target-value">{{ data.dtsName }}</span>
+    </div>
+
+    <p class="hint" *ngIf="data.mode === 'channel'">
+      Select the FRCM channels Excel sheet. <b>ChannelId</b> is the DTS channel number: an existing channel with that
+      number is updated, otherwise it is added. Rows with <b>Enabled = FALSE</b> are skipped.
+    </p>
+    <p class="hint" *ngIf="data.mode === 'zone'">
+      Select the FRCM zones Excel sheet. Zones are matched by <b>ChannelId</b> and <b>ZoneId</b>: an existing zone with
+      that number is updated, otherwise it is added. Rows with <b>Enabled = FALSE</b> or Start and End both 0 are
+      skipped. Load the channels first.
+    </p>
+    <p class="columns">Columns: {{ columnList }}</p>
+
+    <div class="field">
+      <label class="boxhead">{{ data.mode === 'channel' ? 'Channels' : 'Zones' }} Excel Sheet</label>
+      <label class="starlabel">*</label><br />
+      <label class="file-picker">
+        <input type="file" accept=".xlsx,.xls,.csv" (change)="onFileSelected($event)" hidden />
+        <span class="file-button">Choose File</span>
+        <span class="file-name">{{ fileName || 'No file selected' }}</span>
+      </label>
+      <button type="button" class="link-btn" (click)="downloadTemplate()">Download template</button>
+    </div>
+
+    <div class="summary" *ngIf="rows.length > 0 && errors.length === 0">
+      {{ rows.length }} {{ itemLabel }}(s) to apply
+      <ng-container *ngIf="data.mode === 'zone'"> across {{ channelsInSheet }} channel(s)</ng-container>.
+      <span class="skipped" *ngIf="skippedDisabled > 0">{{ skippedDisabled }} disabled row(s) skipped.</span>
+      <span class="skipped" *ngIf="skippedUnconfigured > 0">
+        {{ skippedUnconfigured }} unconfigured zone(s) skipped.
+      </span>
+    </div>
+
+    <div class="error-box" *ngIf="missingColumns.length > 0">
+      <b>Required column(s) missing:</b> {{ missingColumns.join(', ') }}
+    </div>
+
+    <div class="error-box" *ngIf="errors.length > 0">
+      <b>Configuration not applied:</b>
+      <ul>
+        <li *ngFor="let e of errors">{{ e }}</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="row buttondiv pb-3">
+    <button class="addbtn" (click)="apply()" [disabled]="rows.length === 0 || isApplying">
+      {{ isApplying ? 'Applying...' : 'Apply Configuration' }}
+    </button>
+    <button class="closebtn" (click)="onCancel()">Cancel</button>
+  </div>
+</div>

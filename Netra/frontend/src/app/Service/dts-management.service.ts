@@ -74,7 +74,15 @@ export class DtsManagementService {
   }
   deleteZone(payload:any){
     return this.httpClient.post(`${this.baseURL}/zone/delete`,payload,
-    { headers: this.headers }) 
+    { headers: this.headers })
+  }
+  loadChannelConfiguration(payload:any){
+    return this.httpClient.post(`${this.baseURL}/config/load/channels`,payload,
+    { headers: this.headers })
+  }
+  loadZoneConfiguration(payload:any){
+    return this.httpClient.post(`${this.baseURL}/config/load/zones`,payload,
+    { headers: this.headers })
   }
   getSubzone(payload:any){
     return this.httpClient.post(`${this.baseURL}/subzone/list`,payload,

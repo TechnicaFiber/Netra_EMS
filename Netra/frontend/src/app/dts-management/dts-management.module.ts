@@ -39,6 +39,7 @@ import { SensorNamesComponent } from './sensor-names/sensor-names.component';
 import { StaticLabelComponent } from './static-label/static-label.component';
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatTooltipModule } from '@angular/material/tooltip';
+import { LoadConfigurationComponent } from './load-configuration/load-configuration.component';
 @NgModule({
   declarations: [
     AddDtsComponent,
@@ -58,6 +59,7 @@ import { MatTooltipModule } from '@angular/material/tooltip';
     PointDetailsComponent,
     SensorNamesComponent,
     StaticLabelComponent,
+    LoadConfigurationComponent,
   ],
   imports: [
     CommonModule,

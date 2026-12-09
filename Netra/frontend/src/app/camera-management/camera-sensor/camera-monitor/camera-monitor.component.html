@@ -76,8 +76,6 @@
                                             <i class="fa fa-video-camera pr-2 mt-1" [ngClass]="isCameraStreaming(node) ? 'streaming' : 'not-streaming'"></i>
                                             {{ node.name }}
                                           </button>
-                                          <i class="fa fa-crop pl-2" aria-hidden="true" title="Configure counting line"
-                                             (click)="openCountingLineDialog(node, $event)"></i>
                                         </div>
                                       
                                       </span>
@@ -115,8 +113,6 @@
                                            </i>
                                            {{ camera.name }}
                                          </button>
-                                         <i class="fa fa-crop pl-2" aria-hidden="true" title="Configure counting line"
-                                            (click)="openCountingLineDialog(camera, $event)"></i>
                                         </div>
                                         
                                       </div>

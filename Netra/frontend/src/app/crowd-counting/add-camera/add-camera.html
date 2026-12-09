@@ -50,10 +50,7 @@
                     <label class="boxhead">Number of Cameras</label>
                     <select class="input-field-id" [(ngModel)]="room.cameraCount" name="cameraCount{{ i }}"
                       (ngModelChange)="onCameraCountChange(room)">
-                      <option [value]="1">1</option>
-                      <option [value]="2">2</option>
-                      <option [value]="3">3</option>
-                      <option [value]="4">4</option>
+                      <option *ngFor="let n of cameraChoices" [ngValue]="n" [disabled]="n < room.cameras.length">{{ n }}</option>
                     </select>
                   </div>
                 </div>
@@ -95,8 +92,9 @@
                 <div class="camera-row" *ngFor="let camera of room.cameras; let j = index">
                   <span class="camera-row-name">{{ camera.name || ('Camera ' + (j + 1)) }}</span>
                   <span class="camera-row-ip">{{ camera.ip }}<span *ngIf="camera.port">:{{ camera.port }}</span></span>
+                  <span class="line-missing" *ngIf="!camera.hasLine" title="The AI does not count this camera until its line is set">Line not set</span>
                   <span class="camera-row-actions">
-                    <!-- Configure Line is switched off: counting lines are set only in the AI program -->
+                    <button class="linebtn" (click)="openLineCalibration(camera)">Configure Line</button>
                     <button class="iconbtn" (click)="startEditCamera(room, j)" title="Edit">
                       <img src="../../../assets/useredit.svg" class="usericons" alt="">
                     </button>

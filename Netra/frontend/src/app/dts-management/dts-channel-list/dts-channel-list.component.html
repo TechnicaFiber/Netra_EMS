@@ -32,7 +32,11 @@
               <button class="filterbtn" (click)="toggleComponents()">
                 <img src="../../../assets/Filter.svg" class="plusicon">Filter
               </button>
-            
+
+              <button class="filterbtn loadconfigbtn" (click)="openLoadConfiguration()" [disabled]="!deviceId">
+                Load Configuration
+              </button>
+
               <button class="addbtn" (click)="updateChannel('add', undefined)">
                 <img src="../../../assets/plusicon.png" class="plusicon">Add Channel
               </button>

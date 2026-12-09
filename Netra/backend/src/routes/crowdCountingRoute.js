@@ -6,6 +6,9 @@ const CrowdRoom = require("../models/crowdRoom");
 const CrowdRoomCamera = require("../models/crowdRoomCamera");
 const Camera = require("../models/camera");
 const CameraDetails = require("../models/cameraDetail");
+const CrowdCameraLine = require("../models/crowdCameraLine");
+const aiLink = require("../crowdCounting/aiLink");
+const { assignedCameraCount, MAX_AI_CAMERAS, MAX_ROOM_CAMERAS } = require("../crowdCounting/aiConfig");
 
 router.use("/crowd-counting", jwtAuthenticate);
 
@@ -25,7 +28,14 @@ router.post("/crowd-counting/room/list", async (req, res) => {
       ],
       order: [["id", "ASC"]],
     });
-    res.json({ success: true, rooms: rooms.map((room) => room.toJSON()) });
+    // hasLine: the camera has a counting line (without one the AI program does not count it)
+    const withLine = new Set((await CrowdCameraLine.findAll({ attributes: ["cameraId"] })).map((l) => l.cameraId));
+    const shaped = rooms.map((room) => {
+      const r = room.toJSON();
+      r.roomCameras = (r.roomCameras || []).map((rc) => ({ ...rc, hasLine: withLine.has(rc.cameraId) }));
+      return r;
+    });
+    res.json({ success: true, rooms: shaped, maxAiCameras: MAX_AI_CAMERAS });
   } catch (error) {
     console.error("Error listing crowd-counting rooms:", error);
     res.status(500).json({ success: false, message: error.message });
@@ -61,11 +71,24 @@ router.post("/crowd-counting/room/create", isUserOrAdmin, async (req, res) => {
 
 router.post("/crowd-counting/room/update", isUserOrAdmin, async (req, res) => {
   try {
-    const { id, name } = req.body;
+    const { id, name, maxCameras } = req.body;
     const room = await CrowdRoom.findOne({ where: { id, isDeleted: false } });
     if (!room) return res.status(404).json({ success: false, message: "Room not found" });
+    const nameChanged = !!name && name !== room.name;
     if (name) room.name = name;
+    if (maxCameras !== undefined && maxCameras !== null) {
+      const n = Number(maxCameras);
+      if (!Number.isInteger(n) || n < 1 || n > MAX_ROOM_CAMERAS) {
+        return res.status(400).json({ success: false, message: `Number of cameras must be 1 to ${MAX_ROOM_CAMERAS}` });
+      }
+      const inRoom = await CrowdRoomCamera.count({ where: { crowdRoomId: room.id } });
+      if (n < inRoom) {
+        return res.status(400).json({ success: false, message: `This room already has ${inRoom} cameras` });
+      }
+      room.maxCameras = n;
+    }
     await room.save();
+    if (nameChanged) aiLink.reloadConfig();
     res.json({ success: true, room });
   } catch (error) {
     console.error("Error updating crowd-counting room:", error);
@@ -78,6 +101,7 @@ router.post("/crowd-counting/room/remove", isUserOrAdmin, async (req, res) => {
     const { id } = req.body;
     await CrowdRoom.update({ isDeleted: true }, { where: { id } });
     await CrowdRoomCamera.destroy({ where: { crowdRoomId: id } });
+    aiLink.reloadConfig();
     res.json({ success: true });
   } catch (error) {
     console.error("Error removing crowd-counting room:", error);
@@ -91,8 +115,28 @@ router.post("/crowd-counting/room/camera/add", isUserOrAdmin, async (req, res) =
     if (!crowdRoomId || !cameraId) {
       return res.status(400).json({ success: false, message: "crowdRoomId and cameraId are required" });
     }
-    const resolvedIndex = displayIndex || ((await CrowdRoomCamera.count({ where: { crowdRoomId } })) + 1);
+    const room = await CrowdRoom.findOne({ where: { id: crowdRoomId, isDeleted: false } });
+    if (!room) return res.status(404).json({ success: false, message: "Room not found" });
+    const inRoom = await CrowdRoomCamera.count({ where: { crowdRoomId } });
+    if (inRoom >= room.maxCameras) {
+      return res.status(400).json({ success: false, message: `This room is set to ${room.maxCameras} cameras` });
+    }
+    const elsewhere = await CrowdRoomCamera.findOne({
+      where: { cameraId },
+      include: [{ model: CrowdRoom, where: { isDeleted: false }, required: true }],
+    });
+    if (elsewhere) {
+      return res.status(409).json({ success: false, message: "This camera is already in a crowd-counting room" });
+    }
+    if ((await assignedCameraCount()) >= MAX_AI_CAMERAS) {
+      return res.status(400).json({
+        success: false,
+        message: `Crowd counting can use at most ${MAX_AI_CAMERAS} cameras in total (all rooms together)`,
+      });
+    }
+    const resolvedIndex = displayIndex || inRoom + 1;
     const link = await CrowdRoomCamera.create({ crowdRoomId, cameraId, displayIndex: resolvedIndex });
+    aiLink.reloadConfig();
     res.json({ success: true, link });
   } catch (error) {
     console.error("Error adding camera to crowd-counting room:", error);
@@ -136,6 +180,7 @@ router.post("/crowd-counting/room/camera/remove", isUserOrAdmin, async (req, res
   try {
     const { id } = req.body; // CrowdRoomCamera row id
     await CrowdRoomCamera.destroy({ where: { id } });
+    aiLink.reloadConfig();
     res.json({ success: true });
   } catch (error) {
     console.error("Error removing camera from crowd-counting room:", error);
