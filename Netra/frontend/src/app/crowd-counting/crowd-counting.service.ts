@@ -15,7 +15,12 @@ export interface CrowdCamera {
   // match against THIS, never ip:port, or every camera shows permanently
   // inactive.
   rtspHostPort: string | null;
+  hasLine: boolean; // a counting line is set (without one the AI program does not count this camera)
 }
+
+// "Number of Cameras" choices for a room. The AI program counts at most 6 cameras in total.
+export type RoomCameraCount = 1 | 2 | 3 | 4 | 5 | 6;
+export const ROOM_CAMERA_CHOICES: RoomCameraCount[] = [1, 2, 3, 4, 5, 6];
 
 export interface CrowdRoom {
   id: number;       // CrowdRoom row id (backend PK)
@@ -24,7 +29,7 @@ export interface CrowdRoom {
   // GET /internal/rooms in internalRoute.js, which is what hands this
   // config to video-cpp (replacing a hand-edited rooms.json).
   roomId: string;
-  cameraCount: 1 | 2 | 3 | 4; // UI-only cap on how many cameras this room can hold; not persisted
+  cameraCount: RoomCameraCount; // how many cameras this room can hold (saved as CrowdRoom.maxCameras)
   cameras: CrowdCamera[];
 }
 
@@ -64,12 +69,14 @@ export class CrowdCountingConfigService {
             ip: rc.Camera && rc.Camera.CameraDetail ? rc.Camera.CameraDetail.ip : null,
             port: rc.Camera && rc.Camera.CameraDetail ? rc.Camera.CameraDetail.port : null,
             rtspHostPort: rc.rtspHostPort || null,
+            hasLine: !!rc.hasLine,
           }));
+        const saved = Number(r.maxCameras) || 4;
         return {
           id: r.id,
           name: r.name,
           roomId: r.roomId,
-          cameraCount: Math.max(1, Math.min(4, cameras.length || 2)) as 1 | 2 | 3 | 4,
+          cameraCount: Math.max(cameras.length, Math.min(6, Math.max(1, saved))) as RoomCameraCount,
           cameras,
         };
       });
@@ -100,6 +107,13 @@ export class CrowdCountingConfigService {
   updateRoom(id: number, name: string) {
     return firstValueFrom(
       this.http.post(`${environment.apiUrl}/crowd-counting/room/update`, { id, name })
+    );
+  }
+
+  // Saves the room's "Number of Cameras", so it stays as chosen after adding cameras or reloading the page.
+  updateRoomCameraCount(id: number, maxCameras: number) {
+    return firstValueFrom(
+      this.http.post(`${environment.apiUrl}/crowd-counting/room/update`, { id, maxCameras })
     );
   }
 

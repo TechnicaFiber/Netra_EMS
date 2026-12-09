@@ -14,6 +14,7 @@ import { filterData } from 'src/app/Shared/shared/drop-down-contents/drop-down-c
 import { RoomviewComponent } from 'src/app/SensorDisplay/sensordisplay/sensor-display/roomview/roomview.component';
 import { SocketService } from 'src/app/Service/socket.service';
 import { SuccessmessageComponent } from 'src/app/Shared/shared/successmessage/successmessage.component';
+import { LoadConfigurationComponent } from '../load-configuration/load-configuration.component';
 export interface DTS{
   port :string;
   createdAt:string;
@@ -200,6 +201,25 @@ selectChannel(element:any){
     }
   }
 
+openLoadConfiguration(){
+  const loadDialogRef = this.dialog.open(LoadConfigurationComponent, {
+    width:'40%',
+    height:'auto',
+    data:{
+      mode:'zone',
+      deviceId:this.deviceId,
+      dtsName:this.dtsName
+    },
+    disableClose: true
+  })
+  loadDialogRef.componentInstance.saveClicked.subscribe(() => {
+    if (this.channelId) {
+      this.getZoneList();
+    } else {
+      this.getChannellist();
+    }
+  });
+}
 onUpdateClick(updateType:any,i:any){
   const updateDialogRef = this.dialog.open(AddZoneComponent, {
     width:'35%',

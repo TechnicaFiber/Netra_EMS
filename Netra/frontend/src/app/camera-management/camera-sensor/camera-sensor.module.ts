@@ -18,7 +18,6 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import {MatRadioModule} from '@angular/material/radio';
 import {MatExpansionModule} from '@angular/material/expansion';
 import { CameraMonitorComponent } from './camera-monitor/camera-monitor.component';
-import { CountingLineDialogComponent } from './counting-line-dialog/counting-line-dialog.component';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import {MatSliderModule} from '@angular/material/slider';
 import { MatTabsModule } from '@angular/material/tabs';
@@ -34,7 +33,6 @@ import { MatCheckboxModule } from '@angular/material/checkbox';
     AddCameraComponent,
     // EditCameraComponent,
     CameraMonitorComponent,
-    CountingLineDialogComponent,
   ],
   imports: [
     CommonModule,

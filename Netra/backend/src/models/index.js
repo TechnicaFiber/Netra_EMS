@@ -34,6 +34,7 @@ const Hooter = require('./hooter');
 const HooterMapping = require('./hooterMapping');
 const CrowdRoom = require('./crowdRoom');
 const CrowdRoomCamera = require('./crowdRoomCamera');
+const CrowdCameraLine = require('./crowdCameraLine');
 
 
 Role.belongsToMany(Privilege, { through: RolePrivilege});
@@ -113,5 +114,6 @@ module.exports = {
     CameraView,
     Hooter,
     CrowdRoom,
-    CrowdRoomCamera
+    CrowdRoomCamera,
+    CrowdCameraLine
 }

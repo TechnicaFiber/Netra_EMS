@@ -10,7 +10,6 @@ import { MatDialog } from '@angular/material/dialog';
 import { ConfirmationdialogComponent } from 'src/app/Shared/shared/confirmationdialog/confirmationdialog.component';
 import { SocketService } from 'src/app/Service/socket.service';
 import { RoomviewComponent } from 'src/app/SensorDisplay/sensordisplay/sensor-display/roomview/roomview.component';
-import { CountingLineDialogComponent } from '../counting-line-dialog/counting-line-dialog.component';
 // Onvif camera video is delivered by the backend camera service over WebRTC.
 import { OnDestroy, Inject, PLATFORM_ID } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
@@ -203,14 +202,8 @@ this.setupWebRTCPlayer(video, boxIndex, cameraId);
 
   hasChild = (_: number, node: any) => !!node.children && node.children.length > 0;
 
-  openCountingLineDialog(camera: any, event: Event) {
-    event.stopPropagation();
-    this.dialog.open(CountingLineDialogComponent, {
-      width: '820px',
-      data: { cameraId: camera.id, cameraName: camera.name },
-      disableClose: false
-    });
-  }
+  // (The counting-line icon that was here is gone: counting lines are set in
+  //  Crowd Counting > Add Room & Camera > Configure Line.)
 
   
 selectCamera(camera: any) {

@@ -7,6 +7,8 @@ import {
   CrowdCamera,
   CrowdRoom,
   CrowdCountingConfigService,
+  ROOM_CAMERA_CHOICES,
+  RoomCameraCount,
 } from '../crowd-counting.service';
 
 // Page-local UI state on top of the shared CrowdRoom shape -- editingIndex/
@@ -39,6 +41,7 @@ export class AddCameraComponent implements OnInit {
   sidebarOpen = true;
 
   rooms: RoomFormState[] = [];
+  readonly cameraChoices = ROOM_CAMERA_CHOICES;
   availableCameras: AvailableCamera[] = [];
   loadError: string | null = null;
 
@@ -97,7 +100,7 @@ export class AddCameraComponent implements OnInit {
         id: res.room.id,
         name,
         roomId,
-        cameraCount: 2,
+        cameraCount: (Number(res.room?.maxCameras) || 4) as RoomCameraCount,
         cameras: [],
         editingIndex: null,
         draftCameraId: null,
@@ -122,11 +125,16 @@ export class AddCameraComponent implements OnInit {
     }
   }
 
-  onCameraCountChange(room: RoomFormState) {
-    // Cameras are only ever added one at a time via "Add Camera" -- this
-    // just stops the cap from being set below how many are already saved.
-    if (Number(room.cameraCount) < room.cameras.length) {
-      room.cameraCount = room.cameras.length as 1 | 2 | 3 | 4;
+  // The chosen "Number of Cameras" is saved in the backend right away, so it stays as chosen
+  // after adding cameras or reloading the page (before, it fell back to the number of cameras added).
+  async onCameraCountChange(room: RoomFormState) {
+    let n = Number(room.cameraCount);
+    if (n < room.cameras.length) n = room.cameras.length;   // not below the cameras already in the room
+    room.cameraCount = n as RoomCameraCount;
+    try {
+      await this.configService.updateRoomCameraCount(room.id, n);
+    } catch (err: any) {
+      this.loadError = err?.error?.message || 'Could not save the number of cameras -- check the backend is reachable.';
     }
   }
 
@@ -159,11 +167,14 @@ export class AddCameraComponent implements OnInit {
         await this.configService.removeCameraFromRoom(existing.linkId);
         await this.configService.addCameraToRoom(room.id, room.draftCameraId, room.editingIndex + 1);
       }
+      this.loadError = null;
       await this.refreshRoom(room);
       room.editingIndex = null;
       room.draftCameraId = null;
-    } catch {
-      this.loadError = 'Could not save that camera -- check the backend is reachable.';
+    } catch (err: any) {
+      // e.g. "Crowd counting can use at most 6 cameras in total (all rooms together)"
+      this.loadError = err?.error?.message || 'Could not save that camera -- check the backend is reachable.';
+      await this.refreshRoom(room);
     }
   }
 
@@ -304,13 +315,13 @@ export class AddCameraComponent implements OnInit {
 
   // Best effort: if the backend can't be reached, or the camera has no saved line, nothing is shown.
   private loadSavedLine(camera: CrowdCamera) {
-    if (!camera.rtspHostPort) return;
-    const key = camera.rtspHostPort;
+    const key = String(camera.cameraId);
     this.http.get<any>(`${environment.apiUrl}/crowd-counting/line-config`).subscribe({
       next: (cfg) => {
         const l = cfg?.[key];
         if (l && this.calibrating === camera) {
           this.savedLine = { p1: { x: l.x1, y: l.y1 }, p2: { x: l.x2, y: l.y2 }, invert: !!l.invert };
+          this.calibInvert = !!l.invert;   // a new line keeps the saved IN / OUT direction unless changed
         }
       },
       error: () => {},
@@ -399,19 +410,21 @@ export class AddCameraComponent implements OnInit {
 
     this.http
       .post(`${environment.apiUrl}/crowd-counting/line-config`, {
-        // rtspHostPort, NOT ip:port -- CameraDetail.port is the ONVIF/HTTP
-        // management port, not the RTSP port the lines are keyed by
-        // per-camera state by (this was why saved lines never matched and
-        // every camera fell back to the default line).
-        camera_ip: camera.rtspHostPort,
+        // the line belongs to the Netra camera (kept when the camera moves to another room);
+        // the backend then tells the AI program to read its cameras and lines again
+        camera_id: camera.cameraId,
         p1: { x: p1.x, y: p1.y },
         p2: { x: p2.x, y: p2.y },
         invert: this.calibInvert,
       })
       .subscribe({
-        next: () => this.closeCalibration(),
-        error: () => {
-          this.calibError = 'Could not save the line -- is the backend reachable?';
+        next: () => {
+          this.closeCalibration();
+          const room = this.rooms.find((r) => r.cameras.some((c) => c.cameraId === camera.cameraId));
+          if (room) void this.refreshRoom(room);   // updates the "Line not set" marks
+        },
+        error: (err) => {
+          this.calibError = err?.error?.message || 'Could not save the line -- is the backend reachable?';
         },
       });
   }

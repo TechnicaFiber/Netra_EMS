@@ -26,13 +26,15 @@ const internalRoutes = require("./src/routes/internalRoute");
 const crowdCountingRoutes = require("./src/routes/crowdCountingRoute");
 const crowdCountingLiveRoutes = require("./src/routes/crowdCountingLiveRoute");
 const crowdCounting = require("./src/crowdCounting");
+const configImportRoutes = require("./src/routes/configImportRoute");
 require("dotenv").config();
 const serveIndex = require('serve-index');
 const PORT = process.env.PORT || 3000;
 
 const app = express();
 app.use(cors());
-app.use(express.json());
+// Larger limit so "Load Configuration" can post many zones in one request
+app.use(express.json({ limit: "10mb" }));
 
 // initializeDatabase();
 
@@ -85,6 +87,7 @@ app.use(hooter)
 app.use("/internal", internalRoutes);
 app.use(crowdCountingRoutes);
 app.use(crowdCountingLiveRoutes);
+app.use(configImportRoutes);
 // app.use("/uploads", express.static("uploads"));
 // const scheduler = require("./src/utils/scheduler");
 app.use('/uploads',

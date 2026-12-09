@@ -14,6 +14,7 @@ import { filterData } from 'src/app/Shared/shared/drop-down-contents/drop-down-c
 import { SocketService } from 'src/app/Service/socket.service';
 import { RoomviewComponent } from 'src/app/SensorDisplay/sensordisplay/sensor-display/roomview/roomview.component';
 import { SuccessmessageComponent } from 'src/app/Shared/shared/successmessage/successmessage.component';
+import { LoadConfigurationComponent } from '../load-configuration/load-configuration.component';
 export interface channelListData {
  channelName:string,
  channelLength:number,
@@ -167,6 +168,21 @@ updateChannel(updateType:any,i:any){
 
   })
   updateDialogRef.componentInstance.saveClicked.subscribe((result) => {
+    this.onGetChannelList();
+  });
+}
+openLoadConfiguration(){
+  const loadDialogRef = this.dialog.open(LoadConfigurationComponent, {
+    width:'40%',
+    height:'auto',
+    data:{
+      mode:'channel',
+      deviceId:this.deviceId,
+      dtsName:this.dtsName
+    },
+    disableClose: true
+  })
+  loadDialogRef.componentInstance.saveClicked.subscribe(() => {
     this.onGetChannelList();
   });
 }
