@@ -10,6 +10,8 @@ by itself whenever it is running. One JSON object per text message, with a "type
   this program -> NETRA   hello    session_id (new at every start) + the cameras: camera_ip, name
                           counts   about once a second, per camera: camera_ip, name, active, fps, in, out, epoch
   NETRA -> this program   reset_counts   {"camera_ips": [...]} or {"camera_ips": null} = all cameras
+                          reload_config  rooms / cameras / counting lines changed in NETRA: the program
+                                         starts again and reads them (only when run with --netra-config)
 
 A camera is identified by its IP (the host of its RTSP address). "in" / "out" are the running counts
 shown on screen for that camera; "epoch" goes up by 1 each time that camera is reset by NETRA.
@@ -238,6 +240,12 @@ class NetraWsServer:
             msg = json.loads(raw)
         except (TypeError, ValueError):
             return
+        if isinstance(msg, dict) and msg.get("type") == "reload_config":
+            if _reload_handler is not None:
+                _reload_handler("NETRA says its crowd-counting config changed")
+            else:
+                log.info("reload_config ignored: this run reads its cameras from a site file, not from NETRA")
+            return
         if not isinstance(msg, dict) or msg.get("type") != "reset_counts":
             return                                 # unknown types are ignored
         ips = msg.get("camera_ips")
@@ -253,6 +261,13 @@ class NetraWsServer:
 # ----------------------------------------------------------------- the call app.py makes
 
 _server = None
+_reload_handler = None
+
+
+def set_reload_handler(fn):
+    """fn(reason) is called (from the WebSocket thread) when NETRA sends reload_config."""
+    global _reload_handler
+    _reload_handler = fn
 
 
 def camera_ip(uri):

@@ -1,0 +1,27 @@
+# NETRA overhead counter, version B - Jetson. STATUS: not tested yet.
+#   docker compose -f docker/docker-compose.yml up        (from the repository root)
+# Display on the Jetson screen: run  xhost +local:  once on the host. Without a screen add --no-display.
+services:
+  netra-overhead:
+    image: netra-overhead:B
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+      additional_contexts:
+        debs: /home/nvidia/docker_debs         # only the DeepStream 7.1 .deb (hard link of ~/deepstream-7.1_7.1.0-1_arm64.deb), read at build time
+    runtime: nvidia
+    network_mode: host               # RTSP cameras + NETRA WebSocket on port 8600
+    restart: "no"                    # TESTING: no auto-start (would block the normal run.sh). Set unless-stopped when Docker replaces run.sh
+    environment:
+      - DISPLAY=${DISPLAY:-:0}
+      - NETRA_WS_PORT=8600
+      # - AI_VIDEO_INTERNAL_TOKEN=...   # if set, NETRA must send it as header x-ai-video-token
+    volumes:
+      - /tmp/.X11-unix:/tmp/.X11-unix
+      - ../models_docker:/app/models                            # TESTING: own COPY of models/ so the container never overwrites the engine of the normal run
+      - ../configs/secrets.json:/app/configs/secrets.json:ro    # camera logins
+      - ../configs/sites:/app/configs/sites:ro                  # site configs (lines can change without a rebuild)
+      - ../logs:/app/logs                                       # results
+    command: ["--config", "configs/sites/overhead_6cams.json",
+              "--pgie-config", "configs/pgie/pgie_rfdetr_seg_nano_312_b6.txt",
+              "--ai-fps", "10", "--grid", "2x3", "--camera-ntp", "--run-tag", "_docker"]

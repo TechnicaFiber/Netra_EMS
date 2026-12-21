@@ -142,3 +142,74 @@ def parse_start_occ(items, rooms):
             _fail(f"--start-occ {it!r}: no room called {key!r}")
         out[match[0]["room_id"]] = n
     return out
+
+
+# ----------------------------------------------------------------------------------------- config from NETRA
+# The cameras to count, their counting lines and rooms come from NETRA (Crowd Counting > Add Room & Camera):
+#   GET <url>            -> {"success": true, "fingerprint": "...", "skipped": [...],
+#                            "rooms": [{"room_id", "name", "cameras": [{"camera_id", "name", "ip", "rtsp_url",
+#                                                                       "line": {x1, y1, x2, y2}, "invert"}]}]}
+#   GET <url>?summary=1  -> {"fingerprint": "...", "cameras": N}   (fast: to notice changes)
+# rtsp_url already holds the camera login (NETRA keeps it): never print it without mask_url().
+# The site JSON (--config), when given too, still supplies the pipeline and display settings.
+
+def fetch_netra(url, token="", summary=False, timeout=60):
+    """GET the crowd-counting config from NETRA. Raises ConfigError when NETRA cannot be reached."""
+    import urllib.request
+    import urllib.error
+    full = url + ("&" if "?" in url else "?") + "summary=1" if summary else url
+    req = urllib.request.Request(full, headers={"x-ai-video-token": token} if token else {})
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            data = json.loads(resp.read().decode("utf-8"))
+    except urllib.error.HTTPError as e:
+        _fail(f"NETRA answered {e.code} for {url}")
+    except (urllib.error.URLError, OSError, ValueError) as e:
+        _fail(f"NETRA not reachable at {url} ({e})")
+    if not isinstance(data, dict) or "fingerprint" not in data:
+        _fail(f"unexpected answer from {url}")
+    return data
+
+
+def from_netra(data, base_path=None):
+    """NETRA's answer -> the same dict as load() (each camera is its own door). Rooms without cameras are
+    left out; the result may have no cameras at all (then there is nothing to count yet)."""
+    base = {}
+    if base_path:
+        try:
+            with open(base_path) as fh:
+                base = json.load(fh)
+        except (OSError, json.JSONDecodeError) as e:
+            _fail(f"{base_path}: {e}")
+    pipe = dict(PIPELINE_DEFAULTS)
+    pipe.update(base.get("pipeline", {}))
+    rooms, cams, seen_name = [], [], set()
+    for room in data.get("rooms") or []:
+        rid = str(room.get("room_id") or "")
+        if not rid:
+            continue
+        rname = room.get("name") or rid
+        rcams = []
+        for n, cam in enumerate(room.get("cameras") or [], start=1):
+            cid = str(cam.get("camera_id") or "")
+            url = cam.get("rtsp_url") or ""
+            line = cam.get("line") or {}
+            if not cid or not url:
+                continue
+            if not all(isinstance(line.get(k), (int, float)) and 0.0 <= line[k] <= 1.0 for k in ("x1", "y1", "x2", "y2")):
+                continue
+            name = cam.get("name") or cid
+            if name in seen_name:                      # names must be unique (logs / screen)
+                name = f"{name}-{cid}"
+            seen_name.add(name)
+            c = {"name": name, "camera_id": cid, "door_id": f"{rid}-D{n}", "door_name": name,
+                 "room_id": rid, "room_name": rname, "uri": url,
+                 "line": {k: float(line[k]) for k in ("x1", "y1", "x2", "y2")},
+                 "invert": bool(cam.get("invert", False))}
+            rcams.append(c)
+            cams.append(c)
+        if rcams:
+            rooms.append({"room_id": rid, "name": rname, "start_occupancy": 0, "cameras": rcams})
+    return {"site_id": "netra", "path": "NETRA", "pipeline": pipe, "display": dict(base.get("display", {})),
+            "rooms": rooms, "cameras": cams, "fingerprint": data.get("fingerprint", ""),
+            "skipped": data.get("skipped") or []}

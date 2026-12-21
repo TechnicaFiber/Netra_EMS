@@ -3,3 +3,4 @@ logs
 configs/secrets.json
 models/**/*.engine
 **/__pycache__
+models_docker
