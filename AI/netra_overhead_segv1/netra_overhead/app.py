@@ -3,6 +3,7 @@ and writes the results when it stops."""
 import logging
 import os
 import sys
+import threading
 import time
 
 # The RF-DETR mask reader (parser .so) must hand over the WHOLE mask of each person (rectangle = tight box around
@@ -29,15 +30,16 @@ log = logging.getLogger("netra_overhead")
 
 
 class App:
-    def __init__(self, args, pyds):
+    def __init__(self, args, pyds, site=None):
         self.args, self.pyds = args, pyds
+        self.reload_reason = None          # set when NETRA's config changed: main() starts the program again
         self.mux_w, self.mux_h = PIPELINE.mux_width, PIPELINE.mux_height
         self.run_stamp = time.strftime("%Y-%m-%d_%H-%M-%S")
         self.log_dir = os.path.abspath(args.log_dir)
         os.makedirs(self.log_dir, exist_ok=True)
 
         try:
-            self.site = site_config.load(args.config, args.secrets)
+            self.site = site if site is not None else site_config.load(args.config, args.secrets)
             occ = site_config.parse_start_occ(args.start_occ, self.site["rooms"])
         except site_config.ConfigError as e:
             sys.exit(f"[CONFIG] ERROR: {e}")
@@ -117,13 +119,94 @@ def _bus_call(bus, message, loop):
     return True
 
 
+# ------------------------------------------------------------------------------------- config from NETRA
+NETRA_WAIT_S = 15          # how often to ask again while NETRA is not reachable or has no cameras to count
+NETRA_CHECK_S = 30         # how often to check whether NETRA's config changed (in case a message was missed)
+
+
+def _netra_token():
+    return os.environ.get("AI_VIDEO_INTERNAL_TOKEN", "")
+
+
+def wait_for_netra(args):
+    """Ask NETRA for the cameras to count until it answers with at least one camera."""
+    last_msg = None
+    while True:
+        try:
+            data = site_config.fetch_netra(args.netra_config, _netra_token())
+            site = site_config.from_netra(data, args.config)
+            for s in site["skipped"]:
+                log.warning("[NETRA] camera %s (%s, room %s) is not counted: %s", s.get("name"), s.get("camera_id"),
+                            s.get("room_id"), s.get("reason"))
+            if site["cameras"]:
+                return site
+            msg = "NETRA has no camera with a counting line in a Crowd Counting room yet -- waiting"
+        except site_config.ConfigError as e:
+            msg = f"{e} -- waiting"
+        if msg != last_msg:
+            log.info("[NETRA] %s (asking again every %d s)", msg, NETRA_WAIT_S)
+            last_msg = msg
+        time.sleep(NETRA_WAIT_S)
+
+
+class NetraWatcher:
+    """While counting: starts the program again when NETRA's config changes -- told by NETRA over the
+    WebSocket ("reload_config"), or noticed by comparing the config fingerprint every NETRA_CHECK_S seconds.
+    A camera that had no RTSP address at the start (camera off) is looked for again every 5 minutes."""
+
+    def __init__(self, app, loop):
+        self.app, self.loop = app, loop
+        self.busy = False
+        self.ticks = 0
+
+    def request_reload(self, reason):
+        """Thread-safe: stop the main loop; main() then starts the program again with the new config."""
+        def _quit():
+            if self.app.reload_reason is None:
+                self.app.reload_reason = reason
+                log.info("[NETRA] %s -- restarting with the new cameras / lines", reason)
+                self.loop.quit()
+            return False
+        GLib.idle_add(_quit)
+
+    def install(self):
+        GLib.timeout_add_seconds(NETRA_CHECK_S, self._tick)
+
+    def _tick(self):
+        if not self.busy:
+            self.busy = True
+            self.ticks += 1
+            threading.Thread(target=self._check, name="netra-config-check", daemon=True).start()
+        return True
+
+    def _check(self):
+        try:
+            site = self.app.site
+            data = site_config.fetch_netra(self.app.args.netra_config, _netra_token(), summary=True, timeout=20)
+            if data.get("fingerprint") != site.get("fingerprint"):
+                self.request_reload("the crowd-counting config changed in NETRA")
+                return
+            missing = [s for s in site.get("skipped", []) if "RTSP" in str(s.get("reason", ""))]
+            if missing and self.ticks % 10 == 0:
+                fresh = site_config.from_netra(site_config.fetch_netra(self.app.args.netra_config, _netra_token()))
+                if len(fresh["cameras"]) > len(site["cameras"]):
+                    self.request_reload("a camera that was not reachable at the start is reachable now")
+        except site_config.ConfigError as e:
+            log.debug("[NETRA] config check skipped: %s", e)
+        except Exception:  # noqa: BLE001 - the check must never stop the counting
+            log.exception("[NETRA] config check failed")
+        finally:
+            self.busy = False
+
+
 def main(argv=None):
     args = parse_args(argv)
     logging.basicConfig(level=getattr(logging, str(args.log_level).upper(), logging.INFO), format="%(message)s",
                         stream=sys.stdout)
     import pyds                        # DeepStream Python bindings (only importable on a DeepStream machine)
 
-    app = App(args, pyds)
+    site = wait_for_netra(args) if args.netra_config else None
+    app = App(args, pyds, site)
     log.info("[VERSION] netra_overhead %s: RF-DETR-Seg nano masks, Kalman-linked IDs, line counting", __version__)
     log.info("[CONFIG] %s: site %s, %d room(s), %d cameras, detector %s", app.site["path"], app.site["site_id"],
              len(app.rooms), len(app.cams), args.pgie_config)
@@ -143,6 +226,10 @@ def main(argv=None):
     bus.connect("message", _bus_call, loop)
     controls = Controls(app, loop)
     controls.install()
+    if args.netra_config:
+        watcher = NetraWatcher(app, loop)
+        watcher.install()
+        netra_ws.set_reload_handler(watcher.request_reload)
 
     log.info("Starting pipeline...")
     pipeline.set_state(Gst.State.PLAYING)
@@ -154,4 +241,9 @@ def main(argv=None):
         pipeline.set_state(Gst.State.NULL)
         app.finish()
         netra_ws.stop()
+    if app.reload_reason:
+        # start again as a new process: a clean pipeline with the new cameras (NETRA keeps the room totals)
+        sys.stdout.flush()
+        os.execv(sys.executable, [sys.executable, "-m", "netra_overhead"] +
+                 (list(argv) if argv is not None else sys.argv[1:]))
     return 0

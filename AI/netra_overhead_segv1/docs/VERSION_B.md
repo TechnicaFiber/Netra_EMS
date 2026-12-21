@@ -53,4 +53,22 @@ V4_DEC_EXTRA=8 V4_TILE_TABLE=1 OH_MASK_ONLY=1 V4_NO_TRACKER=1 OVERHEAD_KEEP_OBJ=
 ## Equivalence test
 The same raw recordings were replayed with the research pipeline (version-B switches) and with this package, using every frame (`--replay-fast`), AI 15 and no display. The two `events.csv` files were compared with `tools/compare_events.py`.
 
-Result: see the section added after the test run (20 Nov 2026).
+### Result (20 Nov 2026, Jetson Orin NX)
+
+**Recording:** `bench/recordings/2026-11-18_15-02-50_nano_B_pose2`. This is 4 raw camera files of 336 s each, with real people walking. The replay config is `tests/replay_eqtest_2026-11-18_15-02-50.json`.
+
+| Camera | Research pipeline IN / OUT | This package IN / OUT | events.csv | passages.csv |
+|---|---|---|---|---|
+| camera9 (C1) | 12 / 9 | 12 / 9 | byte-identical | byte-identical |
+| camera4 (C2) | 11 / 10 | 11 / 10 | byte-identical | byte-identical |
+| camera5 (C3) | 9 / 9 | 9 / 9 | byte-identical | byte-identical |
+| camera6 (C4) | 10 / 9 | 10 / 9 | byte-identical | byte-identical |
+
+**detections.csv:** about 4,650 rows (every mask, every frame). Only 1 confidence value differs: 0.190 vs 0.189.
+
+**GPU run-to-run noise:**
+- The research pipeline run twice gave identical files.
+- The first run of this package after a Jetson restart had small confidence differences (±0.001) in many rows. Those changed some ID numbers, but not a single crossing time or direction.
+- The second run of the package matched the research pipeline as in the table above.
+
+**Live:** 4 cameras, AI 15, display on, 20 Nov 2026 12:25. It ran at 14.8–15.3 fps on all cameras with delays of 0.4–0.9 s, and the NETRA WebSocket and RESET button were working.

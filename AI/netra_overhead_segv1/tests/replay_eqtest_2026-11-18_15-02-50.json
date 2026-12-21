@@ -1,0 +1,77 @@
+{
+  "site_id": "replay-eqtest-2026-11-18_15-02-50",
+  "version": 1,
+  "pipeline": {
+    "ai_fps": 15,
+    "queue_mode": "full",
+    "queue_size": 1,
+    "debug_overlay": true,
+    "blur": false
+  },
+  "display": {},
+  "rooms": [
+    {
+      "room_id": "OH",
+      "name": "Overhead test",
+      "start_occupancy": 0,
+      "doors": [
+        {
+          "door_id": "OH-D1",
+          "name": "Door (camera9 overhead, .55)",
+          "cameras": [
+            {
+              "camera_id": "CAM-55",
+              "name": "camera9",
+              "rtsp_url": "file:///home/nvidia/Desktop/ai-video-layer-v4_overhead/bench/recordings/2026-11-18_15-02-50_nano_B_pose2/camera9_2026-11-18_15-02-50.mkv",
+              "mode": "overhead",
+              "line": {"x1": 0.238542, "y1": 0.5, "x2": 0.767708, "y2": 0.557407},
+              "invert": false
+            }
+          ]
+        },
+        {
+          "door_id": "OH-D2",
+          "name": "Door (camera4 overhead, .51)",
+          "cameras": [
+            {
+              "camera_id": "CAM-51",
+              "name": "camera4",
+              "rtsp_url": "file:///home/nvidia/Desktop/ai-video-layer-v4_overhead/bench/recordings/2026-11-18_15-02-50_nano_B_pose2/camera4_2026-11-18_15-02-50.mkv",
+              "mode": "overhead",
+              "line": {"x1": 0.35, "y1": 0.5, "x2": 0.85, "y2": 0.5},
+              "invert": false
+            }
+          ]
+        },
+        {
+          "door_id": "OH-D3",
+          "name": "Door (camera5 overhead, .52)",
+          "cameras": [
+            {
+              "camera_id": "CAM-52",
+              "name": "camera5",
+              "rtsp_url": "file:///home/nvidia/Desktop/ai-video-layer-v4_overhead/bench/recordings/2026-11-18_15-02-50_nano_B_pose2/camera5_2026-11-18_15-02-50.mkv",
+              "mode": "overhead",
+              "line": {"x1": 0.278125, "y1": 0.57, "x2": 0.782031, "y2": 0.593611},
+              "invert": false
+            }
+          ]
+        },
+        {
+          "door_id": "OH-D4",
+          "name": "Door (camera6 overhead, .53)",
+          "cameras": [
+            {
+              "camera_id": "CAM-53",
+              "name": "camera6",
+              "rtsp_url": "file:///home/nvidia/Desktop/ai-video-layer-v4_overhead/bench/recordings/2026-11-18_15-02-50_nano_B_pose2/camera6_2026-11-18_15-02-50.mkv",
+              "mode": "overhead",
+              "line": {"x1": 0.153125, "y1": 0.595, "x2": 0.688281, "y2": 0.589444},
+              "invert": false
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

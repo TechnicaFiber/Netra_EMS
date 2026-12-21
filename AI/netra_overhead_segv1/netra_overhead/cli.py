@@ -6,6 +6,8 @@ Typical runs (from the package folder):
     live, 6 cameras:   ... --config configs/sites/overhead_6cams.json --pgie-config configs/pgie/..._b6.txt
     replay recordings as fast as possible, no window (accuracy tests):
                        ... --config <site with file:// urls> --replay-fast --no-display
+    cameras, rooms and lines from NETRA (the installed service):
+                       ... --netra-config http://127.0.0.1:3000/internal/crowd/ai-config                            --config configs/sites/overhead_6cams.json (pipeline/display settings only)                            --pgie-config configs/pgie/..._b6.txt --pgie-batch 6
 """
 import argparse
 import os
@@ -18,7 +20,12 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 def parse_args(argv=None):
     p = argparse.ArgumentParser(prog="netra_overhead",
                                 description="NETRA overhead people counter, version B (RF-DETR-Seg nano masks)")
-    p.add_argument("--config", required=True, help="site JSON (rooms -> doors -> cameras), see configs/sites/")
+    p.add_argument("--config", default=None,
+                   help="site JSON (rooms -> doors -> cameras), see configs/sites/. With --netra-config only its "
+                        "pipeline and display settings are used")
+    p.add_argument("--netra-config", default=os.environ.get("NETRA_CONFIG_URL") or None, metavar="URL",
+                   help="read cameras, rooms and counting lines from NETRA, e.g. "
+                        "http://127.0.0.1:3000/internal/crowd/ai-config (or $NETRA_CONFIG_URL)")
     p.add_argument("--secrets", default=os.environ.get("NETRA_SECRETS", os.path.join(ROOT, "configs", "secrets.json")),
                    help="camera logins JSON (default configs/secrets.json or $NETRA_SECRETS)")
     p.add_argument("--pgie-config", required=True, help="nvinfer config of the detector, see configs/pgie/")
@@ -39,4 +46,7 @@ def parse_args(argv=None):
     p.add_argument("--run-tag", default="", help="suffix of this run's result folders, e.g. _live4")
     p.add_argument("--person-class-id", type=int, default=0, help="class id of 'person' in the detector output")
     p.add_argument("--log-level", default=os.environ.get("NETRA_LOG_LEVEL", "INFO"))
-    return p.parse_args(argv)
+    args = p.parse_args(argv)
+    if not args.config and not args.netra_config:
+        p.error("give --netra-config URL (cameras from NETRA) or --config SITE.json")
+    return args
